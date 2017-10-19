@@ -1,3 +1,14 @@
-<h2 id="title">Welcome to Ember</h2>
+{{od-ddpicker
+  start=(readonly from)
+  startPlaceholder="Pick Up"
+  end=(readonly to)
+  endPlaceholder="Drop Off"
+  minDate=(readonly minDate)
+  applyAction=(action "setDate")
+  applyAfterRange=true
+  horizontalPosition="center"
+}}
 
-{{outlet}}
+<footer>
+Date from {{from}} to {{to}}
+</footer>

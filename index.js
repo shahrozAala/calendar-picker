@@ -2,5 +2,5 @@
 'use strict';
 
 module.exports = {
-  name: 'od-datepicker'
+  name: 'calendar-picker'
 };

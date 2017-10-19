@@ -1,0 +1,38 @@
+{{#basic-dropdown
+  disabled=disabled
+  onOpen=onOpen
+  onClose=onClose
+  onFocus=onFocus
+  destination=destination
+  horizontalPosition=horizontalPosition
+  verticalPosition=verticalPosition
+  renderInPlace=renderInPlace
+  as |dd|}}
+  {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger"}}
+    <input type="text" readonly value={{moment-format selected}}>
+  {{/dd.trigger}}
+  {{#dd.content dropdown=dd defaultClass="od-ddpicker-content"}}
+    <button class="ember-power-calendar-nav-control" onclick={{action 'changeCenter' -1 'month'}}>‹</button>
+    <button class="ember-power-calendar-nav-control" onclick={{action 'changeCenter' 1 'month'}}>›</button>
+    {{#liquid-bind monthRange as |calendars|}}
+      {{#power-calendar-range
+        center=calendars.start
+        locale=locale
+        onCenterChange=onStartCenterChange
+        selected=monthRange
+        onSelect=(action 'onSelect') as |cal|}}
+        {{cal.nav externalCal=startCalendar}}
+        {{cal.days}}
+      {{/power-calendar-range}}
+      {{#power-calendar-range
+        center=calendars.end
+        locale=locale
+        onCenterChange=onEndCenterChange
+        selected=monthRange
+        onSelect=(action 'onSelect') as |cal|}}
+        {{cal.nav externalCal=endCalendar}}
+        {{cal.days}}
+      {{/power-calendar-range}}
+    {{/liquid-bind}}
+  {{/dd.content}}
+{{/basic-dropdown}}
