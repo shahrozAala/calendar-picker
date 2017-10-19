@@ -29,6 +29,10 @@
   border-left: none;
 }
 
+.ember-power-calendar-day--other-month + .ember-power-calendar-day {
+  border-left: 1px solid rgba(0,0,0,.05);
+}
+
 .ember-power-calendar-week:first-of-type .ember-power-calendar-day, {
   border-top: 1px solid rgba(0,0,0,.05);
 }
@@ -65,4 +69,17 @@
     font-weight: bold;
     color: #464646;
   }
+}
+
+.od-ddpicker-nav {
+  display: flex;
+  font-weight: 100;
+  font-family: serif;
+  width: 100%;
+  justify-content: space-between;
+  padding: 8px 8px;
+  position: absolute;
+  font-size: 24px;
+  color: #464646;
+  z-index: 999;
 }

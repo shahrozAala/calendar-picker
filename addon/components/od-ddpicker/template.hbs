@@ -12,26 +12,36 @@
     <input type="text" readonly value={{moment-format selected}}>
   {{/dd.trigger}}
   {{#dd.content dropdown=dd defaultClass="od-ddpicker-content"}}
-    <button class="ember-power-calendar-nav-control" onclick={{action 'changeCenter' -1 'month'}}>‹</button>
-    <button class="ember-power-calendar-nav-control" onclick={{action 'changeCenter' 1 'month'}}>›</button>
+    <nav class="od-ddpicker-nav">
+      <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" onclick={{action 'changeCenter' -1 'month'}}>‹</button>
+      <button class="ember-power-calendar-nav-control od-ddpicker-nav-right" onclick={{action 'changeCenter' 1 'month'}}>›</button>
+    </nav>
     {{#liquid-bind monthRange as |calendars|}}
       {{#power-calendar-range
         center=calendars.start
         locale=locale
-        onCenterChange=onStartCenterChange
-        selected=monthRange
+        selected=range
+        externalCal=startCalendar
+        onCenterChange=(action (mut calendars))
+        minRange=3
         onSelect=(action 'onSelect') as |cal|}}
-        {{cal.nav externalCal=startCalendar}}
-        {{cal.days}}
+        <div class="ember-power-calendar-nav-title">
+          {{moment-format cal.center 'MMMM YYYY'}}
+        </div>
+        {{cal.days minDate=minDate maxDate=maxDate}}
       {{/power-calendar-range}}
       {{#power-calendar-range
         center=calendars.end
         locale=locale
-        onCenterChange=onEndCenterChange
-        selected=monthRange
+        selected=range
+        minRange=3
+        externalCal=endCalendar
+        onCenterChange=(action (mut calendars))
         onSelect=(action 'onSelect') as |cal|}}
-        {{cal.nav externalCal=endCalendar}}
-        {{cal.days}}
+        <div class="ember-power-calendar-nav-title">
+          {{moment-format cal.center 'MMMM YYYY'}}
+        </div>
+        {{cal.days minDate=minDate maxDate=maxDate}}
       {{/power-calendar-range}}
     {{/liquid-bind}}
   {{/dd.content}}

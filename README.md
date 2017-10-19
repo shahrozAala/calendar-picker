@@ -12,10 +12,10 @@ This README outlines the details of collaborating on this Ember addon.
 
 [] single calendar
 [] single date pick
-[] ranged date pick
+[X] ranged date pick
   [] same day range pick
-  [] minimum range
-[] computed min/max dates
+  [X] minimum range
+[X] computed min/max dates
 [] selected output
   [] optionally auto update after first apply
   [] readonly

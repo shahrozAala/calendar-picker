@@ -28,32 +28,34 @@ export default Component.extend({
 
   init() {
     this._super(...arguments);
+
     next(this, () => {
-      this.send('updateMonthRange');
+      this._initMonthRange();
     });
   },
 
+  _initMonthRange() {
+    let start = moment(this.get('start'));
+    let minDate = moment(this.get('minDate'));
+    let monthRange = this.get('monthRange');
+    let startMonth = null;
+
+    if(start.isValid()){
+      startMonth = start;
+    } else if(minDate.isValid()){
+      startMonth = minDate;
+    } else {
+      startMonth = moment();
+    }
+
+    let startMonthDate = startMonth.startOf('month');
+    let endMonthDate = startMonthDate.clone().add(1, 'month');
+
+    this.set('monthRange.start', startMonthDate);
+    this.set('monthRange.end', endMonthDate);
+  },
+
   actions: {
-
-    updateMonthRange() {
-      let start = moment(this.get('start'));
-      let minDate = moment(this.get('minDate'));
-      let monthRange = this.get('monthRange');
-      let startMonth = null;
-
-      if(start.isValid()){
-        startMonth = start;
-      } else if(minDate.isValid()){
-        startMonth = minDate;
-      } else {
-        startMonth = moment();
-      }
-
-      let startMonthDate = startMonth.startOf('month');
-
-      this.set('monthRange.start', startMonthDate);
-      this.set('monthRange.start', startMonthDate.add(1, 'month'));
-    },
 
     onSelect(date, calendar) {
       this.set('range', date.moment);
@@ -68,9 +70,8 @@ export default Component.extend({
     },
 
     changeCenter(amount, type){
-      this.startCalendar.actions.changeCenter(this.startCalendar.center.add(type, amount), this.startCalendar);
-      this.endCalendar.actions.changeCenter(this.endCalendar.center.add(type, amount), this.endCalendar);
-      this.send('updateMonthRange');
+      this.set('monthRange.start', this.get('startCalendar.center').clone().add(type, amount));
+      this.set('monthRange.end', this.get('endCalendar.center').clone().add(type, amount));
     }
   }
 });
