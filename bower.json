@@ -1,0 +1,6 @@
+{
+  "name": "@outdoorsyco/calendar-picker",
+  "dependencies": {
+    "moment-range": "^2.2.0"
+  }
+}

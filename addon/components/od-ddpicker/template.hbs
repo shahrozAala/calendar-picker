@@ -8,9 +8,13 @@
   verticalPosition=verticalPosition
   renderInPlace=renderInPlace
   as |dd|}}
-  {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger"}}
-    <input type="text" readonly value={{moment-format selected}}>
-  {{/dd.trigger}}
+  {{#if hasBlock}}
+    {{yield dd}}
+  {{else}}
+    {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger"}}
+      <input type="text" readonly value={{moment-format selected}}>
+    {{/dd.trigger}}
+  {{/if}}
   {{#dd.content dropdown=dd defaultClass="od-ddpicker-content"}}
     <nav class="od-ddpicker-nav">
       <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" onclick={{action 'changeCenter' -1 'month'}}>‹</button>
@@ -23,25 +27,37 @@
         selected=range
         externalCal=startCalendar
         onCenterChange=(action (mut calendars))
-        minRange=3
+        minRange=minRange
         onSelect=(action 'onSelect') as |cal|}}
         <div class="ember-power-calendar-nav-title">
           {{moment-format cal.center 'MMMM YYYY'}}
         </div>
-        {{cal.days minDate=minDate maxDate=maxDate}}
+        {{cal.days
+          minDate=minDate
+          maxDate=maxDate
+          showDaysAround=showDaysAround
+          disabledDates=disabledDates
+          specialDays=specialDays
+        }}
       {{/power-calendar-range}}
       {{#power-calendar-range
         center=calendars.end
         locale=locale
         selected=range
-        minRange=3
+        minRange=minRange
         externalCal=endCalendar
         onCenterChange=(action (mut calendars))
         onSelect=(action 'onSelect') as |cal|}}
         <div class="ember-power-calendar-nav-title">
           {{moment-format cal.center 'MMMM YYYY'}}
         </div>
-        {{cal.days minDate=minDate maxDate=maxDate}}
+        {{cal.days
+          minDate=minDate
+          maxDate=maxDate
+          showDaysAround=showDaysAround
+          disabledDates=disabledDates
+          specialDays=specialDays
+        }}
       {{/power-calendar-range}}
     {{/liquid-bind}}
   {{/dd.content}}

@@ -1,14 +1,19 @@
-{{od-ddpicker
+{{#od-ddpicker
   start=(readonly from)
-  startPlaceholder="Pick Up"
   end=(readonly to)
-  endPlaceholder="Drop Off"
   minDate=(readonly minDate)
   applyAction=(action "setDate")
   applyAfterRange=true
   horizontalPosition="center"
-}}
-
-<footer>
-Date from {{from}} to {{to}}
-</footer>
+  sameDayRange=true
+  specialDays=specialDays
+as |dd|}}
+<form class="form-inline">
+  <div class="form-group">
+  {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger-custom"}}
+    <input readonly class="form-control text-center" value={{if from (moment-format from 'DD-MM-YYYY')}} placeholder="Pick Up">
+    <input readonly class="form-control text-center" value={{if to (moment-format to 'DD-MM-YYYY')}} placeholder="Drop Off">
+  {{/dd.trigger}}
+  </div>
+</form>
+{{/od-ddpicker}}

@@ -19,7 +19,7 @@ This README outlines the details of collaborating on this Ember addon.
 [] selected output
   [] optionally auto update after first apply
   [] readonly
-[] days / weeks
+[] special days
   [] array of {typeName, typeClass, evalFunction, isDisabled}
 [] modular design
   [] input box

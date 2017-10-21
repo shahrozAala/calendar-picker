@@ -19,11 +19,13 @@ export default Component.extend({
   rangeApplied: false,
   startCalendar: null,
   endCalendar: null,
+  showDaysAround: true,
+  sameDayRange: false,
+  allowDisabledInRange: false,
 
   monthRange: EmberObject.create({
     start: null,
-    end: null,
-    month: null,
+    end: null
   }),
 
   init() {
@@ -58,15 +60,31 @@ export default Component.extend({
   actions: {
 
     onSelect(date, calendar) {
-      this.set('range', date.moment);
+      let allowDisabledInRange = this.get('allowDisabledInRange');
+      let disabledDates = this.get('disabledDates');
 
-      if(this.get('applyAfterRange') && !(date.moment.start && date.moment.end)) {
-        return false;
+      // Check and prevent selecting date ranges when there are disabled days in between
+      if(!allowDisabledInRange && disabledDates && date.moment && date.moment.end) {
+        debugger;
+        let disabledDatesBetween = disabledDates.filter((dd) =>
+          dd.isBetween(date.moment.start, date.moment.end)
+        );
+
+        if(disabledDatesBetween.length){
+          // ToDO: replace alert with optional/customizable message
+          alert('Sorry, selecting dates with unavailable days in between is not allowed');
+          this.set('range', null);
+          return false;
+        }
       }
 
+      this.set('range', date.moment);
+
       let applyAction = this.get('applyAction');
-      assert('Must pass a "applyAction" action', typeof applyAction === "function");
-      applyAction(...arguments);
+      if(applyAction) {
+        assert('Must pass a "applyAction" action', typeof applyAction === "function");
+        applyAction(...arguments);
+      }
     },
 
     changeCenter(amount, type){

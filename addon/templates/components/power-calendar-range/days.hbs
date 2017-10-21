@@ -1,0 +1,20 @@
+<div class="ember-power-calendar-row ember-power-calendar-weekdays">
+  {{#each weekdaysNames as |wdn|}}
+    <div class="ember-power-calendar-weekday">{{wdn}}</div>
+  {{/each}}
+</div>
+
+<div class="ember-power-calendar-day-grid" onkeydown={{action "onKeyDown" calendar}}>
+  {{#each weeks key='id' as |week|}}
+    <div class="ember-power-calendar-row ember-power-calendar-week" data-missing-days={{week.missingDays}}>
+      {{#each week.days key='id' as |day|}}
+        {{od-ddpicker/day-button
+          day=day
+          click=(action calendar.actions.select day calendar)
+          focus=(action 'onFocusDay' day)
+          blur=(action 'onBlurDay')
+        }}
+      {{/each}}
+    </div>
+  {{/each}}
+</div>

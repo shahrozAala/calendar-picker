@@ -21,6 +21,10 @@
   border-left: 1px solid rgba(0,0,0,.05);
 }
 
+.ember-power-calendar-day:disabled {
+  opacity: 0.4;
+}
+
 .ember-power-calendar-day:not(.ember-power-calendar-day--other-month) {
   border-right: 1px solid rgba(0,0,0,.05);
 }
