@@ -10,22 +10,20 @@ This README outlines the details of collaborating on this Ember addon.
 
 ## Todo:
 
-[] single calendar
-[] single date pick
-[X] ranged date pick
-  [X] same day range pick
-  [X] minimum range
-[X] computed min/max dates
-[X] selected output
-  [X] optionally auto update after first apply
-  [X] readonly
-[]X special days
-  [X] array of {typeName, typeClass, evalFunction, isDisabled}
-[X] modular design
-  [X] input box
-  [] basic dropdown
-  [] calendar(s)
-[] mobile support
+- [ ] single calendar
+- [ ] single date pick
+- [x] ranged date pick
+  - [x] same day range pick
+  - [x] minimum range
+- [x] computed min/max dates
+  - [x] selected output
+  - [x] optionally auto update after first apply
+  - [x] readonly
+- [x] special days
+  - [x] array of {typeName, typeClass, evalFunction, isDisabled}
+- [x] modular design
+  - [x] input box
+- [ ] mobile support
 
 ## Running
 
