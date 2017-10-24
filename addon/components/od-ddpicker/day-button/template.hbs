@@ -1,5 +1,10 @@
 {{#if hasBlock}}
   {{yield day publicAPI}}
 {{else}}
-  {{day.number}}
+  {{#if day.isSameDay}}
+    <span>{{day.number}}</span>
+  {{else}}
+    {{day.number}}
+  {{/if}}
+
 {{/if}}

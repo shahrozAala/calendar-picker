@@ -22,8 +22,8 @@ export default PowerCalendarRangeDays.extend({
             startDate = day;
           }
           if((prevDay && !prevDay.clone().add(1, 'day').isSame(day, 'day')) || isLastDay) {
-            ranges.push(moment.range(startDate, day));
-            startDate = null;
+            ranges.push(moment.range(startDate, isLastDay ? day : prevDay));
+            startDate = day;
           }
           prevDay = day;
         }
@@ -50,8 +50,8 @@ export default PowerCalendarRangeDays.extend({
             startDate = day;
           }
           if((prevDay && !prevDay.clone().add(1, 'day').isSame(day, 'day')) || isLastDay) {
-            ranges.push(moment.range(startDate, day));
-            startDate = null;
+            ranges.push(moment.range(startDate, isLastDay ? day : prevDay));
+            startDate = day;
           }
           prevDay = day;
         }
@@ -70,7 +70,8 @@ export default PowerCalendarRangeDays.extend({
       specialDays.forEach((sd) => {
         if(sd.id === day.id){
           day.name = sd.name;
-          day.class = sd.class;
+          day.class = `${sd.class} special-day`;
+          day.isSpecial = true;
           day.isDisabled = sd.isDisabled;
         }
       });
@@ -80,9 +81,13 @@ export default PowerCalendarRangeDays.extend({
       this.get('specialRanges').concat(this.get('disabledRanges')).forEach((range, i, ranges) => {
         let currentDay = moment(day.date);
         if(currentDay.isSame(range.start, 'day')){
-          day.class += ' same-day-start';
+          day.class = typeof day.class === 'string' ? day.class + ' same-day-start' : 'same-day-start';
+          day.isSameDay = true;
+          day.isDisabled = false;
         } else if (currentDay.isSame(range.end, 'day')) {
-          day.class += ' same-day-end';
+          day.class = typeof day.class === 'string' ? day.class + ' same-day-end' : 'same-day-end';
+          day.isSameDay = true;
+          day.isDisabled = false;
         }
       });
     }

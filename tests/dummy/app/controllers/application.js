@@ -9,7 +9,7 @@ export default Controller.extend({
 
   minDate: new Date(),
 
-  disabledDates: computed(function() {
+/*  disabledDates: computed(function() {
     let fromDate = moment().add(5, 'days');
     let toDate = fromDate.clone().add(3, 'days');
     let disabledRange = moment().range(fromDate, toDate);
@@ -24,11 +24,11 @@ export default Controller.extend({
     );
 
     return disabledRange.concat(secondDisabledRange);
-  }),
+  }),*/
 
   specialDays: computed(function() {
-    let fromDate = moment().add(15, 'days');
-    let toDate = fromDate.clone().add(7, 'days');
+    let fromDate = moment().add(20, 'days');
+    let toDate = fromDate.clone().add(4, 'days');
     let rentedRange = moment().range(fromDate, toDate);
 
     return rentedRange.toArray('days').map((day) => {
@@ -36,7 +36,7 @@ export default Controller.extend({
         id: day.format('YYYY-MM-DD'),
         name: 'Rental',
         class: 'rented-day',
-        isDisabled: true
+        isDisabled: false
       }
     });
   }),

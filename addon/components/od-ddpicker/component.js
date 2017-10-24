@@ -1,6 +1,8 @@
 import Component from '@ember/component';
 import { default as EmberObject, computed } from '@ember/object';
 import { next } from '@ember/runloop';
+import { isEmpty } from '@ember/utils';
+import { isArray } from '@ember/array'
 import { assert } from '@ember/debug';
 import layout from './template';
 import moment from 'moment';
@@ -22,6 +24,8 @@ export default Component.extend({
   showDaysAround: true,
   sameDayRange: false,
   allowDisabledInRange: false,
+  disabledDates: [],
+  specialDays: [],
 
   monthRange: EmberObject.create({
     start: null,
@@ -65,13 +69,15 @@ export default Component.extend({
       let specialDays = this.get('specialDays');
 
       // Check and prevent selecting date ranges when there are disabled days in between
-      if(!allowDisabledInRange && ( disabledDates || specialDays ) && date.moment && date.moment.end) {
+      if(!allowDisabledInRange &&
+        ( isArray(disabledDates) && !isEmpty(disabledDates) || isArray(specialDays) && !isEmpty(specialDays)) &&
+        (date.moment && date.moment.end)) {
         let disabledSpecialDays = specialDays ? specialDays.filter((sd) =>
           moment(sd.id, 'YYYY-MM-DD').isBetween(date.moment.start, date.moment.end)
         ) : null;
 
         let disabledDatesBetween = disabledDates ? disabledDates.filter((dd) =>
-          dd.isBetween(date.moment.start, date.moment.end)
+          moment(dd, 'YYYY-MM-DD').isBetween(date.moment.start, date.moment.end)
         ) : null;
 
         if((disabledDatesBetween && disabledDatesBetween.length) || (disabledSpecialDays && disabledSpecialDays.length)){

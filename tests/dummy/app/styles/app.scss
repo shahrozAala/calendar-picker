@@ -1,6 +1,13 @@
 @import 'bootstrap';
 @import "calendar-picker";
 
+.ember-application {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin-top: 80px;
+}
+
 .rented-day {
   background-color: #ff7070;
   color: #FFF;

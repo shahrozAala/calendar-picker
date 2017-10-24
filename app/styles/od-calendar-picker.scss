@@ -51,6 +51,72 @@
   color: #464646;
 }
 
+.ember-power-calendar-day--selected.ember-power-calendar-day.same-day-start,
+.ember-power-calendar-day--selected.ember-power-calendar-day.same-day-end {
+  background-color: #44852B;
+  color: #FFF;
+}
+
+.ember-power-calendar-day.same-day-start,
+.ember-power-calendar-day.same-day-end {
+  background: transparent;
+  position: relative;
+  color: #666;
+
+  &::before {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+  }
+
+  > span {
+    position: relative;
+    z-index: 99;
+  }
+}
+
+.ember-power-calendar-day.same-day-start {
+  &::before {
+    border-width: 0 0 52px 52px;
+    border-color: transparent transparent #ff7070 transparent;
+  }
+}
+
+.ember-power-calendar-day.same-day-end {
+  &::before {
+    border-width: 52px 52px 0 0;
+    border-color: #ff7070 transparent transparent transparent;
+  }
+}
+
+.ember-power-calendar-day[disabled]:not(.special-day),
+.ember-power-calendar-day[disabled]:not(.same-day-start)
+.ember-power-calendar-day[disabled]:not(.same-day-end) {
+  background-color: #F5F5F5;
+  color: #999;
+}
+
+.ember-power-calendar-day.same-day-start[disabled] {
+  background-color: #FFF;
+  &::before {
+    border-width: 0 0 52px 52px;
+    border-color: transparent transparent #f5f5f5 transparent;
+  }
+}
+
+.ember-power-calendar-day.same-day-end[disabled] {
+  background-color: #FFF;
+  &::before {
+    border-width: 52px 52px 0 0;
+    border-color: #f5f5f5 transparent transparent transparent;
+  }
+}
+
 .ember-power-calendar-day--range-start,
 .ember-power-calendar-day--range-end {
   background-color: #44852B;
