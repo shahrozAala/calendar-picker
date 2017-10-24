@@ -1,12 +1,71 @@
 import PowerCalendarRangeDays from 'ember-power-calendar/components/power-calendar-range/days';
 import layout from '../../templates/components/power-calendar-range/days';
+import { computed } from '@ember/object';
 
 export default PowerCalendarRangeDays.extend({
   layout,
 
+  disabledRanges: computed('disabledDates', function() {
+    let ranges = [];
+    let disabledDates = this.get('disabledDates');
+
+    if(disabledDates){
+      let prevDay = null;
+      let startDate = null;
+
+      disabledDates.forEach((dd, i, dates) => {
+        let day = moment(dd);
+        let isLastDay = (i === dates.length -1);
+
+        if(day.isValid) {
+          if(startDate === null) {
+            startDate = day;
+          }
+          if((prevDay && !prevDay.clone().add(1, 'day').isSame(day, 'day')) || isLastDay) {
+            ranges.push(moment.range(startDate, day));
+            startDate = null;
+          }
+          prevDay = day;
+        }
+      });
+    }
+
+    return ranges;
+  }),
+
+  specialRanges: computed('specialDays', function() {
+    let ranges = [];
+    let specialDays = this.get('specialDays');
+
+    if(specialDays) {
+      let prevDay = null;
+      let startDate = null;
+
+      specialDays.forEach(({ id }, i, dates) => {
+        let day = moment(id);
+        let isLastDay = (i === dates.length -1);
+
+        if(day.isValid) {
+          if(startDate === null) {
+            startDate = day;
+          }
+          if((prevDay && !prevDay.clone().add(1, 'day').isSame(day, 'day')) || isLastDay) {
+            ranges.push(moment.range(startDate, day));
+            startDate = null;
+          }
+          prevDay = day;
+        }
+      });
+    }
+
+    return ranges;
+  }),
+
   buildDay(dayMoment) {
     let day = this._super(...arguments);
     let specialDays = this.get('specialDays');
+    let allowSameDayRange = this.get('sameDayRange');
+
     if(specialDays) {
       specialDays.forEach((sd) => {
         if(sd.id === day.id){
@@ -16,6 +75,18 @@ export default PowerCalendarRangeDays.extend({
         }
       });
     }
+
+    if(allowSameDayRange) {
+      this.get('specialRanges').concat(this.get('disabledRanges')).forEach((range, i, ranges) => {
+        let currentDay = moment(day.date);
+        if(currentDay.isSame(range.start, 'day')){
+          day.class += ' same-day-start';
+        } else if (currentDay.isSame(range.end, 'day')) {
+          day.class += ' same-day-end';
+        }
+      });
+    }
+
     return day;
   }
 });

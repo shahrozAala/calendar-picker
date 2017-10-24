@@ -62,15 +62,19 @@ export default Component.extend({
     onSelect(date, calendar) {
       let allowDisabledInRange = this.get('allowDisabledInRange');
       let disabledDates = this.get('disabledDates');
+      let specialDays = this.get('specialDays');
 
       // Check and prevent selecting date ranges when there are disabled days in between
-      if(!allowDisabledInRange && disabledDates && date.moment && date.moment.end) {
-        debugger;
-        let disabledDatesBetween = disabledDates.filter((dd) =>
-          dd.isBetween(date.moment.start, date.moment.end)
-        );
+      if(!allowDisabledInRange && ( disabledDates || specialDays ) && date.moment && date.moment.end) {
+        let disabledSpecialDays = specialDays ? specialDays.filter((sd) =>
+          moment(sd.id, 'YYYY-MM-DD').isBetween(date.moment.start, date.moment.end)
+        ) : null;
 
-        if(disabledDatesBetween.length){
+        let disabledDatesBetween = disabledDates ? disabledDates.filter((dd) =>
+          dd.isBetween(date.moment.start, date.moment.end)
+        ) : null;
+
+        if((disabledDatesBetween && disabledDatesBetween.length) || (disabledSpecialDays && disabledSpecialDays.length)){
           // ToDO: replace alert with optional/customizable message
           alert('Sorry, selecting dates with unavailable days in between is not allowed');
           this.set('range', null);

@@ -2,17 +2,19 @@
   start=(readonly from)
   end=(readonly to)
   minDate=(readonly minDate)
+  minRange=3
   applyAction=(action "setDate")
   applyAfterRange=true
-  horizontalPosition="center"
+  horizontalPosition="auto"
   sameDayRange=true
+  disabledDates=disabledDates
   specialDays=specialDays
 as |dd|}}
 <form class="form-inline">
   <div class="form-group">
   {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger-custom"}}
-    <input readonly class="form-control text-center" value={{if from (moment-format from 'DD-MM-YYYY')}} placeholder="Pick Up">
-    <input readonly class="form-control text-center" value={{if to (moment-format to 'DD-MM-YYYY')}} placeholder="Drop Off">
+    <input class="form-control text-center" value={{if from (moment-format from 'DD-MM-YYYY')}} placeholder="Pick Up">
+    <input class="form-control text-center" value={{if to (moment-format to 'DD-MM-YYYY')}} placeholder="Drop Off">
   {{/dd.trigger}}
   </div>
 </form>
