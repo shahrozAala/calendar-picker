@@ -4,10 +4,10 @@ import moment from 'moment';
 
 export default Controller.extend({
 
-  from: null,
-  to: null,
+  from: moment().add(7, 'day'),
+  to: moment().add(10, 'day'),
 
-  minDate: new Date(),
+  minDate: moment(),
 
 /*  disabledDates: computed(function() {
     let fromDate = moment().add(5, 'days');
@@ -26,7 +26,7 @@ export default Controller.extend({
     return disabledRange.concat(secondDisabledRange);
   }),*/
 
-  specialDays: computed(function() {
+/*  specialDays: computed(function() {
     let fromDate = moment().add(20, 'days');
     let toDate = fromDate.clone().add(4, 'days');
     let rentedRange = moment().range(fromDate, toDate);
@@ -36,10 +36,10 @@ export default Controller.extend({
         id: day.format('YYYY-MM-DD'),
         name: 'Rental',
         class: 'rented-day',
-        isDisabled: false
+        isDisabled: true
       }
     });
-  }),
+  }),*/
 
   actions: {
     setDate(date) {

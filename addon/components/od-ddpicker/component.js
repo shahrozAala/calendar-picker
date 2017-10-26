@@ -24,18 +24,28 @@ export default Component.extend({
   showDaysAround: true,
   sameDayRange: false,
   allowDisabledInRange: false,
+  matchTriggerWidth: false,
+  closeAfterApply: true,
+  animateAfterApply: true,
   disabledDates: [],
   specialDays: [],
+  animateOnApply: false,
+  animOptions: {
+    bgHex: '#44852B',
+    colorHex: '#FFF',
+    duration: 150
+  },
 
-  monthRange: EmberObject.create({
-    start: null,
-    end: null
-  }),
+  monthRange: moment.range(null,null),
 
   init() {
     this._super(...arguments);
 
     next(this, () => {
+      let start = this.get('start');
+      let end = this.get('end');
+      this.set('range', moment.range(start,end));
+
       this._initMonthRange();
     });
   },
@@ -57,16 +67,20 @@ export default Component.extend({
     let startMonthDate = startMonth.startOf('month');
     let endMonthDate = startMonthDate.clone().add(1, 'month');
 
-    this.set('monthRange.start', startMonthDate);
-    this.set('monthRange.end', endMonthDate);
+    this.set('monthRange', moment.range(startMonthDate, endMonthDate));
   },
 
   actions: {
+
+    onClose() {
+      return true;
+    },
 
     onSelect(date, calendar) {
       let allowDisabledInRange = this.get('allowDisabledInRange');
       let disabledDates = this.get('disabledDates');
       let specialDays = this.get('specialDays');
+      let applyAction = this.get('applyAction');
 
       // Check and prevent selecting date ranges when there are disabled days in between
       if(!allowDisabledInRange &&
@@ -90,16 +104,40 @@ export default Component.extend({
 
       this.set('range', date.moment);
 
-      let applyAction = this.get('applyAction');
       if(applyAction) {
+        if(this.get('applyAfterRange') && isEmpty(date.moment.end)) {
+          return false;
+        }
+
         assert('Must pass a "applyAction" action', typeof applyAction === "function");
         applyAction(...arguments);
+
+        if(this.get('closeAfterApply')) {
+          //ToDo: Improve by getting a real referece to the publicAPI
+          if(this.get('animateOnApply')){
+            let animOptions = this.get('animOptions');
+            assert('You need to pass a valid animOptions object',
+              animOptions && animOptions.bgHex && animOptions.colorHex && animOptions.duration
+            );
+            next(this, () => {
+              $('.ember-power-calendar-day--selected').velocity({
+                backgroundColor: animOptions.bgHex, color: animOptions.colorHex
+              }, animOptions.duration, () => {
+                this.get('childViews')[0].get('publicAPI.actions').close();
+              });
+            });
+          } else {
+            this.get('childViews')[0].get('publicAPI.actions').close();
+          }
+        }
       }
     },
 
     changeCenter(amount, type){
-      this.set('monthRange.start', this.get('startCalendar.center').clone().add(type, amount));
-      this.set('monthRange.end', this.get('endCalendar.center').clone().add(type, amount));
+      let rangeStart = this.get('startCalendar.center').clone().add(type, amount);
+      let rangeEnd = this.get('endCalendar.center').clone().add(type, amount);
+
+      this.set('monthRange', moment.range(rangeStart, rangeEnd));
     }
   }
 });

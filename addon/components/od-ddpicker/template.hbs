@@ -1,26 +1,34 @@
 {{#basic-dropdown
   disabled=disabled
   onOpen=onOpen
-  onClose=onClose
+  onClose=(if onClose onClose (action 'onClose'))
   onFocus=onFocus
   destination=destination
   horizontalPosition=horizontalPosition
   verticalPosition=verticalPosition
   renderInPlace=renderInPlace
+  matchTriggerWidth=matchTriggerWidth
   as |dd|}}
   {{#if hasBlock}}
     {{yield dd}}
   {{else}}
-    {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger"}}
-      <input type="text" readonly value={{moment-format selected}}>
-    {{/dd.trigger}}
+    <form class="form-inline">
+      <div class="form-group">
+      {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger"}}
+        <input class="form-control text-center" readonly value={{if range.from (moment-format range.from 'DD-MM-YYYY')}} placeholder="Pick Up">
+      {{/dd.trigger}}
+      {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger"}}
+        <input class="form-control text-center" readonly value={{if range.to (moment-format range.to 'DD-MM-YYYY')}} placeholder="Drop Off">
+      {{/dd.trigger}}
+      </div>
+    </form>
   {{/if}}
-  {{#dd.content dropdown=dd defaultClass="od-ddpicker-content"}}
+  {{#dd.content dropdown=dd defaultClass="od-ddpicker-content slide-fade"}}
     <nav class="od-ddpicker-nav">
       <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" onclick={{action 'changeCenter' -1 'month'}}>‹</button>
       <button class="ember-power-calendar-nav-control od-ddpicker-nav-right" onclick={{action 'changeCenter' 1 'month'}}>›</button>
     </nav>
-    {{#liquid-bind monthRange as |calendars|}}
+    {{#liquid-bind monthRange class="od-ddpicker-liquid-content" as |calendars|}}
       {{#power-calendar-range
         center=calendars.start
         locale=locale
@@ -41,26 +49,28 @@
           sameDayRange=sameDayRange
         }}
       {{/power-calendar-range}}
-      {{#power-calendar-range
-        center=calendars.end
-        locale=locale
-        selected=range
-        minRange=minRange
-        externalCal=endCalendar
-        onCenterChange=(action (mut calendars))
-        onSelect=(action 'onSelect') as |cal|}}
-        <div class="ember-power-calendar-nav-title">
-          {{moment-format cal.center 'MMMM YYYY'}}
-        </div>
-        {{cal.days
-          minDate=minDate
-          maxDate=maxDate
-          showDaysAround=showDaysAround
-          disabledDates=disabledDates
-          specialDays=specialDays
-          sameDayRange=sameDayRange
-        }}
-      {{/power-calendar-range}}
+      {{#if doubleCalendar}}
+        {{#power-calendar-range
+          center=calendars.end
+          locale=locale
+          selected=range
+          minRange=minRange
+          externalCal=endCalendar
+          onCenterChange=(action (mut calendars))
+          onSelect=(action 'onSelect') as |cal|}}
+          <div class="ember-power-calendar-nav-title">
+            {{moment-format cal.center 'MMMM YYYY'}}
+          </div>
+          {{cal.days
+            minDate=minDate
+            maxDate=maxDate
+            showDaysAround=showDaysAround
+            disabledDates=disabledDates
+            specialDays=specialDays
+            sameDayRange=sameDayRange
+          }}
+        {{/power-calendar-range}}
+      {{/if}}
     {{/liquid-bind}}
   {{/dd.content}}
 {{/basic-dropdown}}

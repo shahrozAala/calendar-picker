@@ -141,6 +141,20 @@
   }
 }
 
+.ember-power-calendar-day[disabled]:not(.special-day),
+.ember-power-calendar-day[disabled]:not(.same-day-start) .ember-power-calendar-day[disabled]:not(.same-day-end) {
+  animation: breathing 1s ease-out infinite alternate;
+  background-color: #44852B;
+  color: #FFF;
+  opacity: 1;
+}
+
+@keyframes breathing {
+  50% {
+    background-color: #D8E6D3;
+  }
+}
+
 .od-ddpicker-nav {
   display: flex;
   font-weight: 100;
@@ -152,4 +166,41 @@
   font-size: 24px;
   color: #464646;
   z-index: 999;
+}
+
+@keyframes drop-fade-below {
+  0%   {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+@keyframes drop-fade-above {
+  0%   {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+.slide-fade {
+  will-change: transform, opacity;
+  &.ember-basic-dropdown-content--below.ember-basic-dropdown--transitioning-in {
+    animation: drop-fade-below .15s;
+  }
+  &.ember-basic-dropdown-content--below.ember-basic-dropdown--transitioning-out {
+    animation: drop-fade-below .15s reverse;
+  }
+  &.ember-basic-dropdown-content--above.ember-basic-dropdown--transitioning-in {
+    animation: drop-fade-above .15s;
+  }
+  &.ember-basic-dropdown-content--above.ember-basic-dropdown--transitioning-out {
+    animation: drop-fade-above .15s reverse;
+  }
 }

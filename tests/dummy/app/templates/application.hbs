@@ -4,8 +4,11 @@
   minDate=(readonly minDate)
   applyAction=(action "setDate")
   applyAfterRange=true
+  closeAfterApply=true
+  animateOnApply=true
   horizontalPosition="auto"
   sameDayRange=true
+  doubleCalendar=true
   disabledDates=disabledDates
   specialDays=specialDays
 as |dd|}}
@@ -13,6 +16,8 @@ as |dd|}}
   <div class="form-group">
   {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger-custom"}}
     <input class="form-control text-center" value={{if from (moment-format from 'DD-MM-YYYY')}} placeholder="Pick Up">
+  {{/dd.trigger}}
+  {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger-custom"}}
     <input class="form-control text-center" value={{if to (moment-format to 'DD-MM-YYYY')}} placeholder="Drop Off">
   {{/dd.trigger}}
   </div>

@@ -10,9 +10,10 @@ This README outlines the details of collaborating on this Ember addon.
 
 ## Todo:
 
-- [ ] single calendar
 - [ ] single date pick
-- [x] ranged date pick
+- [ ] picker independent
+- [x] single ranged calendar pick
+- [x] double ranged calendar pick
   - [x] same day range pick
   - [x] minimum range
 - [x] computed min/max dates
