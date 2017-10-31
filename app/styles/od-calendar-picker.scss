@@ -1,11 +1,26 @@
+@media (max-width: 767px) {
+  .ember-basic-dropdown-wormhole + .od-ddpicker-content {
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+}
+
 .od-ddpicker-content {
   border: 1px solid #F2F2F2;
   border-radius: 3px;
   box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  margin-top: 8px;
 
   .liquid-child {
     display: flex;
+
+    @media (max-width: 767px) {
+      flex-direction: column;
+    }
   }
+
 }
 
 .ember-power-calendar {
@@ -141,19 +156,6 @@
   }
 }
 
-.ember-power-calendar-day[disabled]:not(.special-day),
-.ember-power-calendar-day[disabled]:not(.same-day-start) .ember-power-calendar-day[disabled]:not(.same-day-end) {
-  animation: breathing 1s ease-out infinite alternate;
-  background-color: #44852B;
-  color: #FFF;
-  opacity: 1;
-}
-
-@keyframes breathing {
-  50% {
-    background-color: #D8E6D3;
-  }
-}
 
 .od-ddpicker-nav {
   display: flex;

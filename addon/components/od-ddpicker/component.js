@@ -9,6 +9,7 @@ import moment from 'moment';
 
 export default Component.extend({
   layout,
+  classNames: ["od-ddpicker"],
 
   range: null,
   start: null,
@@ -122,7 +123,7 @@ export default Component.extend({
             next(this, () => {
               $('.ember-power-calendar-day--selected').velocity({
                 backgroundColor: animOptions.bgHex, color: animOptions.colorHex
-              }, animOptions.duration, () => {
+              }, animOptions.duration, { mobileHA: false }, () => {
                 this.get('childViews')[0].get('publicAPI.actions').close();
               });
             });

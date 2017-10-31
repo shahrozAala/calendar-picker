@@ -19,3 +19,11 @@
   color: #FFF;
   opacity: 1 !important;
 }
+
+.form-group {
+  display: flex !important;
+
+  .od-ddpicker-trigger-custom {
+    margin: 4px;
+  }
+}
