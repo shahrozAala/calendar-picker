@@ -37,7 +37,7 @@ export default Component.extend({
     duration: 150
   },
 
-  monthRange: moment.range(null,null),
+  monthRange: null,
 
   init() {
     this._super(...arguments);
@@ -46,6 +46,7 @@ export default Component.extend({
       let start = this.get('start');
       let end = this.get('end');
       this.set('range', moment.range(start,end));
+      this.set('monthRange', moment.range(null,null));
 
       this._initMonthRange();
     });
