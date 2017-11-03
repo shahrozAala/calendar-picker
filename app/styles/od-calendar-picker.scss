@@ -44,7 +44,7 @@
   border-bottom: 1px solid rgba(0,0,0,.05);
 }
 
-.ember-power-calendar-day:hover:not(.ember-power-calendar-day--selected) {
+.ember-power-calendar-day:hover:not(.ember-power-calendar-day--selected, .special-day) {
   background-color: #D8E6D3;
 }
 
@@ -170,6 +170,12 @@
   border-width: 10px 6px 10px 0;
   border-color: transparent #44852b transparent transparent;
   left: -6px;
+}
+
+.ember-power-calendar-day.booked {
+  background-color: #ff7070;
+  color: #FFF;
+  opacity: 1 !important;
 }
 
 .ember-power-calendar-nav-title {

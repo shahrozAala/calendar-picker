@@ -71,21 +71,23 @@ export default Component.extend({
     },
 
     onSelect(date, calendar) {
+      let startDate = date.moment && date.moment.start ? date.moment.start : null;
+      let endDate = date.moment && date.moment.end ? date.moment.end : null;;
       let allowDisabledInRange = this.get('allowDisabledInRange');
       let disabledDates = this.get('disabledDates');
       let specialDays = this.get('specialDays');
       let applyAction = this.get('applyAction');
 
       // Check and prevent selecting date ranges when there are disabled days in between
-      if(!allowDisabledInRange &&
-        ( isArray(disabledDates) && !isEmpty(disabledDates) || isArray(specialDays) && !isEmpty(specialDays)) &&
-        (date.moment && date.moment.end)) {
+      if(!allowDisabledInRange && ((isArray(disabledDates) && !isEmpty(disabledDates)) || (isArray(specialDays) && !isEmpty(specialDays)) && endDate)) {
+        let inputFormat = this.get('inputFormat');
+
         let disabledSpecialDays = specialDays ? specialDays.filter((sd) =>
-          moment(sd.id, 'YYYY-MM-DD').isBetween(date.moment.start, date.moment.end)
+          moment(sd.id, inputFormat).isBetween(startDate, endDate)
         ) : null;
 
         let disabledDatesBetween = disabledDates ? disabledDates.filter((dd) =>
-          moment(dd, 'YYYY-MM-DD').isBetween(date.moment.start, date.moment.end)
+          moment(dd, inputFormat).isBetween(startDate, endDate)
         ) : null;
 
         if((disabledDatesBetween && disabledDatesBetween.length) || (disabledSpecialDays && disabledSpecialDays.length)){
@@ -99,24 +101,19 @@ export default Component.extend({
       this.set('range', date.moment);
 
       if(applyAction) {
-        if(this.get('applyAfterRange') && isEmpty(date.moment.end)) {
+        if(this.get('applyAfterRange') && isEmpty(endDate)) {
           return false;
         }
 
         assert('Must pass a "applyAction" action', typeof applyAction === "function");
 
-        let outputStart, outputEnd;
-
-        if(this.get('useMomentOutput')){
-          outputStart = date.moment.start;
-          outputEnd = date.moment.end;
-        } else {
+        if(!this.get('useMomentOutput')){
           let outputFormat = this.get('outputFormat');
-          outputStart = date.moment.start.format(outputFormat);
-          outputEnd = date.moment.end.format(outputFormat);
+          startDate = startDate.format(outputFormat);
+          endDate = endDate.format(outputFormat);
         }
 
-        applyAction(outputStart, outputEnd);
+        applyAction(startDate, endDate);
 
         if(this.get('closeAfterApply')) {
           //ToDo: Improve by getting a real referece to the publicAPI
