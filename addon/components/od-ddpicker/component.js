@@ -1,5 +1,8 @@
 import Component from '@ember/component';
-import { default as EmberObject, computed } from '@ember/object';
+import {
+  default as EmberObject,
+  computed
+} from '@ember/object';
 import { next } from '@ember/runloop';
 import { isEmpty } from '@ember/utils';
 import { isArray } from '@ember/array'
@@ -31,45 +34,34 @@ export default Component.extend({
   disabledDates: [],
   specialDays: [],
   animateOnApply: false,
+  useMomentInput: false,
+  useMomentOutput: false,
+  inputFormat: 'YYYY-MM-DD',
+  outputFormat: 'YYYY-MM-DD',
+  displayFormat: 'MMM D, YYYY',
   animOptions: {
     bgHex: '#44852B',
     colorHex: '#FFF',
     duration: 150
   },
 
-  monthRange: null,
+  monthRange: moment.range(null,null),
 
   init() {
     this._super(...arguments);
 
     next(this, () => {
-      let start = this.get('start');
-      let end = this.get('end');
-      this.set('range', moment.range(start,end));
-      this.set('monthRange', moment.range(null,null));
-
-      this._initMonthRange();
+      this._setMonthRange();
     });
   },
 
-  _initMonthRange() {
-    let start = moment(this.get('start'));
-    let minDate = moment(this.get('minDate'));
-    let monthRange = this.get('monthRange');
-    let startMonth = null;
+  didReceiveAttrs({ attrs }) {
+    this._super(...arguments);
 
-    if(start.isValid()){
-      startMonth = start;
-    } else if(minDate.isValid()){
-      startMonth = minDate;
-    } else {
-      startMonth = moment();
+    if(this.get('range') === null && (attrs.start || attrs.end)) {
+      this._setStartEnd();
+      this._setMonthRange();
     }
-
-    let startMonthDate = startMonth.startOf('month');
-    let endMonthDate = startMonthDate.clone().add(1, 'month');
-
-    this.set('monthRange', moment.range(startMonthDate, endMonthDate));
   },
 
   actions: {
@@ -112,7 +104,19 @@ export default Component.extend({
         }
 
         assert('Must pass a "applyAction" action', typeof applyAction === "function");
-        applyAction(...arguments);
+
+        let outputStart, outputEnd;
+
+        if(this.get('useMomentOutput')){
+          outputStart = date.moment.start;
+          outputEnd = date.moment.end;
+        } else {
+          let outputFormat = this.get('outputFormat');
+          outputStart = date.moment.start.format(outputFormat);
+          outputEnd = date.moment.end.format(outputFormat);
+        }
+
+        applyAction(outputStart, outputEnd);
 
         if(this.get('closeAfterApply')) {
           //ToDo: Improve by getting a real referece to the publicAPI
@@ -137,9 +141,52 @@ export default Component.extend({
 
     changeCenter(amount, type){
       let rangeStart = this.get('startCalendar.center').clone().add(type, amount);
-      let rangeEnd = this.get('endCalendar.center').clone().add(type, amount);
+      // TODO: Remove hardcoded double date alteration hack for single calendar:
+      let rangeEnd = this.get('doubleCalendar') ?
+        this.get('endCalendar.center').clone().add(type, amount) :
+        this.get('startCalendar.center').clone().add(type, amount).add(type, amount);
 
       this.set('monthRange', moment.range(rangeStart, rangeEnd));
     }
-  }
+  },
+
+  _setStartEnd() {
+    let start = this.get('start');
+    let end = this.get('end');
+    let inputFormat = this.get('inputFormat');
+
+    if(this.get('useMomentInput')){
+      start = start && start.isValid() ? start.format(inputFormat) : null;
+      end = end && end.isValid() ? end.format(inputFormat) : null;
+    } else {
+      start = start ? moment(start, inputFormat) : null;
+      end = end ? moment(end, inputFormat) : null;
+    }
+
+    if(start && end) {
+      this.set('range', moment.range(start,end));
+    }
+
+    this.setProperties({ start, end,  });
+  },
+
+  _setMonthRange() {
+    let start = moment(this.get('start'));
+    let minDate = moment(this.get('minDate'));
+    let monthRange = this.get('monthRange');
+    let startMonth = null;
+
+    if(start.isValid()){
+      startMonth = start;
+    } else if(minDate.isValid()){
+      startMonth = minDate;
+    } else {
+      startMonth = moment();
+    }
+
+    let startMonthDate = startMonth.startOf('month');
+    let endMonthDate = startMonthDate.clone().add(1, 'month');
+
+    this.set('monthRange', moment.range(startMonthDate, endMonthDate));
+  },
 });
