@@ -35,29 +35,21 @@
   margin: 14px;
 }
 .ember-power-calendar-day {
+  position: relative;
   color: #666;
-  width: 52px;
-  height: 52px;
+  width: 42px;
+  height: 42px;
   font-size: 14px;
   font-weight: bold;
   border-bottom: 1px solid rgba(0,0,0,.05);
-  border-left: 1px solid rgba(0,0,0,.05);
+}
+
+.ember-power-calendar-day:hover:not(.ember-power-calendar-day--selected) {
+  background-color: #D8E6D3;
 }
 
 .ember-power-calendar-day:disabled {
   opacity: 0.4;
-}
-
-.ember-power-calendar-day:not(.ember-power-calendar-day--other-month) {
-  border-right: 1px solid rgba(0,0,0,.05);
-}
-
-.ember-power-calendar-day + .ember-power-calendar-day {
-  border-left: none;
-}
-
-.ember-power-calendar-day--other-month + .ember-power-calendar-day {
-  border-left: 1px solid rgba(0,0,0,.05);
 }
 
 .ember-power-calendar-week:first-of-type .ember-power-calendar-day, {
@@ -74,14 +66,19 @@
   color: #464646;
 }
 
-.ember-power-calendar-day--selected.ember-power-calendar-day.same-day-start,
-.ember-power-calendar-day--selected.ember-power-calendar-day.same-day-end {
+.ember-power-calendar-day--selected.same-day-start,
+.ember-power-calendar-day--selected.same-day-end {
   background-color: #44852B;
   color: #FFF;
 }
 
-.ember-power-calendar-day.same-day-start,
-.ember-power-calendar-day.same-day-end {
+.ember-power-calendar-day:hover.ember-power-calendar-day--selected.same-day-start,
+.ember-power-calendar-day:hover.ember-power-calendar-day--selected.same-day-end {
+  background-color: #44852B;
+}
+
+.same-day-start,
+.same-day-end {
   background: transparent;
   position: relative;
   color: #666;
@@ -124,7 +121,7 @@
   color: #999;
 }
 
-.ember-power-calendar-day.same-day-start[disabled] {
+.same-day-start[disabled] {
   background-color: #FFF;
   &::before {
     border-width: 0 0 52px 52px;
@@ -132,7 +129,7 @@
   }
 }
 
-.ember-power-calendar-day.same-day-end[disabled] {
+.same-day-end[disabled] {
   background-color: #FFF;
   &::before {
     border-width: 52px 52px 0 0;
@@ -140,10 +137,39 @@
   }
 }
 
+.ember-power-calendar-day--selected.ember-power-calendar-day--range-start[disabled],
+.ember-power-calendar-day--selected.ember-power-calendar-day--range-end[disabled] {
+  background-color: #44852B;
+  opacity: 1;
+  color: #FFF;
+}
+
 .ember-power-calendar-day--range-start,
 .ember-power-calendar-day--range-end {
   background-color: #44852B;
   color: #FFF;
+
+  &::after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-style: solid;
+    position: absolute;
+    top: calc(50% - 10px);
+    z-index: 999;
+  }
+}
+
+.ember-power-calendar-day--range-start::after {
+  border-width: 10px 0 10px 6px;
+  border-color: transparent transparent transparent #44852b;
+  right: -6px;
+}
+
+.ember-power-calendar-day--range-end::after {
+  border-width: 10px 6px 10px 0;
+  border-color: transparent #44852b transparent transparent;
+  left: -6px;
 }
 
 .ember-power-calendar-nav-title {

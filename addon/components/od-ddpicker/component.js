@@ -126,7 +126,9 @@ export default Component.extend({
               animOptions && animOptions.bgHex && animOptions.colorHex && animOptions.duration
             );
             next(this, () => {
-              $('.ember-power-calendar-day--selected').velocity({
+              $('.ember-power-calendar-day--selected')
+                .not('.ember-power-calendar-day--range-start')
+                .not('.ember-power-calendar-day--range-end').velocity({
                 backgroundColor: animOptions.bgHex, color: animOptions.colorHex
               }, animOptions.duration, { mobileHA: false }, () => {
                 this.get('childViews')[0].get('publicAPI.actions').close();
