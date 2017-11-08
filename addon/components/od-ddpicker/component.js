@@ -124,7 +124,7 @@ export default Component.extend({
 
         if(this.get('closeAfterApply')) {
           //ToDo: Improve by getting a real referece to the publicAPI
-          if(this.get('animateOnApply')){
+          if(this.get('animateOnApply') && $.Velocity.mock !== true){
             let animOptions = this.get('animOptions');
             assert('You need to pass a valid animOptions object',
               animOptions && animOptions.bgHex && animOptions.colorHex && animOptions.duration
