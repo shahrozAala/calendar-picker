@@ -64,6 +64,13 @@ export default Component.extend({
     }
   },
 
+  selectedDates: computed('start', 'end', function() {
+    let fromDate = moment(this.get('start'));
+    let toDate = moment(this.get('end'));
+
+    return fromDate.isValid() && toDate.isValid() ? `${fromDate.format('MMM D, YYYY')} → ${toDate.format('MMM D, YYYY')}` : 'Trip Dates';
+  }),
+
   actions: {
 
     onClose() {
@@ -138,6 +145,14 @@ export default Component.extend({
       }
     },
 
+    reset() {
+      let clearRange = { start: null, end: null };
+      this.set('range', clearRange);
+      this.setProperties(clearRange);
+
+      return false;
+    },
+
     changeCenter(amount, type){
       let rangeStart = this.get('startCalendar.center').clone().add(type, amount);
       // TODO: Remove hardcoded double date alteration hack for single calendar:
@@ -149,7 +164,7 @@ export default Component.extend({
     }
   },
 
-  _setStartEnd() {
+  _setStartEnd(reset) {
     let start = this.get('start');
     let end = this.get('end');
     let inputFormat = this.get('inputFormat');
@@ -166,7 +181,7 @@ export default Component.extend({
       this.set('range', moment.range(start,end));
     }
 
-    this.setProperties({ start, end,  });
+    this.setProperties({ start, end });
   },
 
   _setMonthRange() {

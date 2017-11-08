@@ -1,12 +1,3 @@
-@media (max-width: 767px) {
-  .ember-basic-dropdown-wormhole + .od-ddpicker-content {
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
-}
-
 .od-ddpicker-content {
   border: 1px solid #F2F2F2;
   border-radius: 3px;
@@ -15,12 +6,24 @@
 
   .liquid-child {
     display: flex;
+  }
 
-    @media (max-width: 767px) {
+  @media (max-width: 767px) {
+    left: 0;
+    top: 0 !important;
+    width: 100%;
+    height: 100%;
+    border: none;
+    position: fixed;
+    z-index: 999999;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+
+    .liquid-child {
       flex-direction: column;
     }
   }
-
 }
 
 .od-ddpicker .ember-basic-dropdown-trigger {
@@ -34,6 +37,7 @@
 .ember-power-calendar {
   margin: 14px;
 }
+
 .ember-power-calendar-day {
   position: relative;
   color: #666;
@@ -148,28 +152,6 @@
 .ember-power-calendar-day--range-end {
   background-color: #44852B;
   color: #FFF;
-
-  &::after {
-    content: '';
-    width: 0;
-    height: 0;
-    border-style: solid;
-    position: absolute;
-    top: calc(50% - 10px);
-    z-index: 999;
-  }
-}
-
-.ember-power-calendar-day--range-start::after {
-  border-width: 10px 0 10px 6px;
-  border-color: transparent transparent transparent #44852b;
-  right: -6px;
-}
-
-.ember-power-calendar-day--range-end::after {
-  border-width: 10px 6px 10px 0;
-  border-color: transparent #44852b transparent transparent;
-  left: -6px;
 }
 
 .ember-power-calendar-day.booked {
@@ -207,6 +189,68 @@
   font-size: 24px;
   color: #464646;
   z-index: 999;
+}
+
+@media (max-width: 767px) {
+  .od-ddpicker-mobile-header {
+    display: flex;
+    width: 100%;
+    height: 52px;
+    border-bottom: 1px solid #CCC;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+    justify-content: space-between;
+
+    .od-ddpicker-nav-left {
+      width: 52px;
+      height: 52px;
+      padding-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .od-ddpicker-mobile-header-title {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .od-ddpicker-nav-right {
+      height: 52px;
+      padding-right: 20px;
+      font-size: 16px;
+      padding-bottom: 4px;
+      flex-shrink: 0;
+    }
+  }
+
+  .od-ddpicker-liquid-content {
+    flex: 1 0 auto;
+    flex-shrink: 0;
+    height: calc(100vh - 104px);
+    overflow: auto;
+  }
+
+  .od-ddpicker-mobile-nav {
+    display: flex;
+    height: 52px;
+    width: 100%;
+    background-color: #FFF;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-top: 1px solid #CCC;
+
+    button {
+      display: flex;
+      width: 100%;
+      justify-content: center;
+      align-items: center;
+
+      &:last-of-type {
+        border-left: 1px solid #CCC;
+      }
+    }
+  }
 }
 
 @keyframes drop-fade-below {
