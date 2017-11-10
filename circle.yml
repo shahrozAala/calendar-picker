@@ -7,21 +7,20 @@ dependencies:
   pre:
     - echo -e "$NPM_USER\n$NPM_PASSWORD\n$NPM_EMAIL" | npm login
     - curl -o- -L https://yarnpkg.com/install.sh | bash
-    - yarn global add bower
+    - npm install -g npm
     - sudo apt-get update; sudo apt-get install -y --only-upgrade google-chrome-stable
   cache_directories:
     - ~/.yarn-cache
   override:
-    - yarn install
-    - bower install
+    - npm install
 test:
   override:
-    - yarn test
+    - npm test
 deployment:
   production:
     branch: master
     commands:
       - git config user.email "$BOT_GH_EMAIL" > /dev/null 2>&1
       - git config user.name "$BOT_GH_NAME" > /dev/null 2>&1
-      - yarn deploy:ci
+      - npm deploy:ci
       - npm publish
