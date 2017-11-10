@@ -1,5 +1,3 @@
-import moment from 'moment';
-
 export default function(){
   this.transition(
     this.hasClass("od-ddpicker-liquid-content"),

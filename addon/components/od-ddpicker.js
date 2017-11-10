@@ -1,18 +1,16 @@
+
+import $ from 'jquery';
 import Component from '@ember/component';
-import {
-  default as EmberObject,
-  computed
-} from '@ember/object';
 import { next } from '@ember/runloop';
 import { isEmpty } from '@ember/utils';
 import { isArray } from '@ember/array'
 import { assert } from '@ember/debug';
-import layout from './template';
+import layout from 'calendar-picker/templates/components/od-ddpicker';
 import moment from 'moment';
 
 export default Component.extend({
   layout,
-  classNames: ["od-ddpicker"],
+  classNames: ['od-ddpicker'],
 
   range: null,
   start: null,
@@ -55,7 +53,8 @@ export default Component.extend({
     });
   },
 
-  didReceiveAttrs({ attrs }) {
+  didReceiveAttrs(attrs) {
+    if (!attrs) { return; }
     this._super(...arguments);
 
     if(this.get('range') === null && (attrs.start || attrs.end)) {
@@ -77,9 +76,9 @@ export default Component.extend({
       return true;
     },
 
-    onSelect(date, calendar) {
+    onSelect(date) {
       let startDate = date.moment && date.moment.start ? date.moment.start : null;
-      let endDate = date.moment && date.moment.end ? date.moment.end : null;;
+      let endDate = date.moment && date.moment.end ? date.moment.end : null;
       let allowDisabledInRange = this.get('allowDisabledInRange');
       let disabledDates = this.get('disabledDates');
       let specialDays = this.get('specialDays');
@@ -112,7 +111,7 @@ export default Component.extend({
           return false;
         }
 
-        assert('Must pass a "applyAction" action', typeof applyAction === "function");
+        assert('Must pass a "applyAction" action', typeof applyAction === 'function');
 
         if(!this.get('useMomentOutput')){
           let outputFormat = this.get('outputFormat');
@@ -187,7 +186,6 @@ export default Component.extend({
   _setMonthRange() {
     let start = moment(this.get('start'));
     let minDate = moment(this.get('minDate'));
-    let monthRange = this.get('monthRange');
     let startMonth = null;
 
     if(start.isValid()){

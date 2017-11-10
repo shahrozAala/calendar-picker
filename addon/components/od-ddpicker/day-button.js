@@ -1,6 +1,5 @@
 import Component from '@ember/component';
-import { computed } from '@ember/object';
-import layout from './template';
+import layout from 'calendar-picker/templates/components/od-ddpicker/day-button';
 
 export default Component.extend({
   layout,
