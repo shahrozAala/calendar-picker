@@ -16,8 +16,8 @@
     "build": "ember build",
     "start": "ember server",
     "test": "ember try:each",
-    "deploy": "yarn version:patch && yarn push:git",
-    "deploy:ci": "yarn version:patchCI && yarn push:git",
+    "deploy": "npm run version:patch && npm run push:git",
+    "deploy:ci": "npm run version:patchCI && npm run push:git",
     "version:patch": "npm version patch",
     "version:patchCI": "npm version patch -m 'CI deploy so [skip ci]'",
     "push:git": "git push --tags origin HEAD:master"

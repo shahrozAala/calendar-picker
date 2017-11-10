@@ -1,6 +1,7 @@
 
 import $ from 'jquery';
 import Component from '@ember/component';
+import { computed } from '@ember/object';
 import { next } from '@ember/runloop';
 import { isEmpty } from '@ember/utils';
 import { isArray } from '@ember/array'
@@ -163,7 +164,7 @@ export default Component.extend({
     }
   },
 
-  _setStartEnd(reset) {
+  _setStartEnd() {
     let start = this.get('start');
     let end = this.get('end');
     let inputFormat = this.get('inputFormat');
