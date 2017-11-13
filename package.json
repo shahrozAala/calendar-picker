@@ -15,7 +15,12 @@
   "scripts": {
     "build": "ember build",
     "start": "ember server",
-    "test": "ember try:each"
+    "test": "ember try:each",
+    "deploy": "npm run version:patch && npm run push:git",
+    "deploy:ci": "npm run version:patchCI && npm run push:git",
+    "version:patch": "npm version patch",
+    "version:patchCI": "npm version patch -m 'CI deploy so [skip ci]'",
+    "push:git": "git push --tags origin HEAD:master"
   },
   "dependencies": {
     "ember-basic-dropdown": "^0.33.6",
@@ -47,6 +52,7 @@
     "ember-load-initializers": "^1.0.0",
     "ember-resolver": "^4.0.0",
     "ember-source": "~2.16.0-beta.1",
+    "ember-svg-jar": "^0.11.1",
     "loader.js": "^4.2.3"
   },
   "engines": {

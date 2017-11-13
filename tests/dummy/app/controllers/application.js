@@ -1,6 +1,6 @@
-import Controller from '@ember/controller';
-import { computed} from '@ember/object';
 import moment from 'moment';
+import { computed } from '@ember/object';
+import Controller from '@ember/controller';
 
 export default Controller.extend({
 
@@ -9,7 +9,7 @@ export default Controller.extend({
 
   minDate: moment(),
 
-/*  disabledDates: computed(function() {
+  disabledDates: computed(function() {
     let fromDate = moment().add(5, 'days');
     let toDate = fromDate.clone().add(3, 'days');
     let disabledRange = moment().range(fromDate, toDate);
@@ -24,9 +24,9 @@ export default Controller.extend({
     );
 
     return disabledRange.concat(secondDisabledRange);
-  }),*/
+  }),
 
-/*  specialDays: computed(function() {
+  specialDays: computed(function() {
     let fromDate = moment().add(20, 'days');
     let toDate = fromDate.clone().add(4, 'days');
     let rentedRange = moment().range(fromDate, toDate);
@@ -39,12 +39,12 @@ export default Controller.extend({
         isDisabled: true
       }
     });
-  }),*/
+  }),
 
   actions: {
-    setDate(date) {
-      this.set('from', date.moment.start);
-      this.set('to', date.moment.end);
+    setDate(from, to) {
+      this.set('from', moment(from));
+      this.set('to', moment(to));
     }
   }
 });

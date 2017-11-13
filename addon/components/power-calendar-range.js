@@ -1,5 +1,5 @@
-import PowerCalendarRange from 'ember-power-calendar/components/power-calendar-range';
 import { next } from '@ember/runloop';
+import PowerCalendarRange from 'ember-power-calendar/components/power-calendar-range';
 
 export default PowerCalendarRange.extend({
 

@@ -10,14 +10,14 @@ module.exports = {
     return true;
   },
 
-  included(app) {
+  included() {
     this._super(...arguments);
 
     let momentRangePath = path.normalize(this.nodeModulesPath + '/../vendor/moment-range/dist/');
 
     this.import({
       development: path.join(momentRangePath, 'moment-range.js'),
-      production:  path.join(momentRangePath, 'moment-range.min.js')
+      production:  path.join(momentRangePath, 'moment-range.js')
     });
   }
 };

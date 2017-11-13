@@ -1,6 +1,7 @@
-import PowerCalendarRangeDays from 'ember-power-calendar/components/power-calendar-range/days';
-import layout from '../../templates/components/power-calendar-range/days';
+import moment from 'moment';
 import { computed } from '@ember/object';
+import layout from 'calendar-picker/templates/components/power-calendar-range/days';
+import PowerCalendarRangeDays from 'ember-power-calendar/components/power-calendar-range/days';
 
 export default PowerCalendarRangeDays.extend({
   layout,
@@ -61,7 +62,7 @@ export default PowerCalendarRangeDays.extend({
     return ranges;
   }),
 
-  buildDay(dayMoment) {
+  buildDay() {
     let day = this._super(...arguments);
     let specialDays = this.get('specialDays');
     let allowSameDayRange = this.get('sameDayRange');
@@ -78,7 +79,7 @@ export default PowerCalendarRangeDays.extend({
     }
 
     if(allowSameDayRange) {
-      this.get('specialRanges').concat(this.get('disabledRanges')).forEach((range, i, ranges) => {
+      this.get('specialRanges').concat(this.get('disabledRanges')).forEach(range => {
         let currentDay = moment(day.date);
         if(currentDay.isSame(range.start, 'day')){
           day.class = typeof day.class === 'string' ? day.class + ' same-day-start' : 'same-day-start';
