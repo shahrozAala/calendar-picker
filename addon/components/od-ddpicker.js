@@ -1,4 +1,3 @@
-
 import $ from 'jquery';
 import Component from '@ember/component';
 import { computed } from '@ember/object';
@@ -6,13 +5,20 @@ import { next } from '@ember/runloop';
 import { isEmpty } from '@ember/utils';
 import { isArray } from '@ember/array'
 import { assert } from '@ember/debug';
+import { guidFor } from '@ember/object/internals';
 import layout from 'calendar-picker/templates/components/od-ddpicker';
 import moment from 'moment';
 
 export default Component.extend({
   layout,
   classNames: ['od-ddpicker'],
+  attributeBindings: [
+    'data-odcp-guid'
+  ],
 
+  'data-odcp-guid': computed.oneWay('guid'),
+
+  guid: null,
   range: null,
   start: null,
   startPlaceholder: null,
@@ -49,8 +55,11 @@ export default Component.extend({
   init() {
     this._super(...arguments);
 
+
     next(this, () => {
+      this.set('guid', guidFor(this));
       this._setMonthRange();
+      this._registerCalendar();
     });
   },
 
@@ -62,6 +71,11 @@ export default Component.extend({
       this._setStartEnd();
       this._setMonthRange();
     }
+  },
+
+  willDestroy() {
+    this._super(...arguments);
+    this._unregisterCalendar();
   },
 
   selectedDates: computed('start', 'end', function() {
@@ -184,8 +198,8 @@ export default Component.extend({
     this.setProperties({ start, end });
   },
 
-  _setMonthRange() {
-    let start = moment(this.get('start'));
+  _setMonthRange(rangeStartDate) {
+    let start = rangeStartDate ? rangeStartDate : moment(this.get('start'));
     let minDate = moment(this.get('minDate'));
     let startMonth = null;
 
@@ -202,4 +216,18 @@ export default Component.extend({
 
     this.set('monthRange', moment.range(startMonthDate, endMonthDate));
   },
+
+  _registerCalendar() {
+    if (window) {
+      window.__calendarPickers = window.__calendarPickers || {};
+      window.__calendarPickers[this.get('guid')] = this;
+    }
+  },
+
+  _unregisterCalendar() {
+    if (window) {
+      delete window.__calendarPickers[this.get('guid')];
+    }
+  }
+
 });
