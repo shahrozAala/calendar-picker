@@ -1,6 +1,6 @@
 {
   "name": "@outdoorsyco/calendar-picker",
-  "version": "0.2.0",
+  "version": "0.2.3",
   "description": "Outdoorsy's advanced calendar-datepicker, based on ember-power-calendar and ember-simple-dropdown",
   "keywords": [
     "ember-addon"
@@ -23,12 +23,12 @@
     "push:git": "git push --tags origin HEAD:master"
   },
   "dependencies": {
-    "ember-basic-dropdown": "^0.33.6",
+    "ember-basic-dropdown": "^0.33.9",
     "ember-cli-babel": "^6.6.0",
     "ember-cli-htmlbars": "^2.0.3",
     "ember-moment": "^7.4.1",
     "ember-responsive": "^2.0.3",
-    "ember-power-calendar": "^0.5.0",
+    "ember-power-calendar": "^0.6.1",
     "liquid-fire": "^0.28.0"
   },
   "devDependencies": {
