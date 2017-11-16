@@ -11,12 +11,11 @@ import moment from 'moment';
 
 export default Component.extend({
   layout,
+
   classNames: ['od-ddpicker'],
   attributeBindings: [
     'data-odcp-guid'
   ],
-
-  'data-odcp-guid': computed.oneWay('guid'),
 
   guid: null,
   range: null,
@@ -70,20 +69,22 @@ export default Component.extend({
     if(this.get('range') === null && (attrs.start || attrs.end)) {
       this._setStartEnd();
       this._setMonthRange();
+      this._checkNavegability();
     }
   },
 
-  willDestroy() {
-    this._super(...arguments);
-    this._unregisterCalendar();
-  },
-
+  'data-odcp-guid': computed.oneWay('guid'),
   selectedDates: computed('start', 'end', function() {
     let fromDate = moment(this.get('start'));
     let toDate = moment(this.get('end'));
 
     return fromDate.isValid() && toDate.isValid() ? `${fromDate.format('MMM D, YYYY')} → ${toDate.format('MMM D, YYYY')}` : 'Trip Dates';
   }),
+
+  willDestroy() {
+    this._super(...arguments);
+    this._unregisterCalendar();
+  },
 
   actions: {
 
