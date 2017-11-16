@@ -38,7 +38,7 @@ export default Controller.extend({
         name: 'Rental',
         class: 'rented-day',
         isDisabled: true
-      }
+      };
     });
   }),
 

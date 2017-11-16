@@ -3,7 +3,7 @@ import Component from '@ember/component';
 import { computed } from '@ember/object';
 import { next } from '@ember/runloop';
 import { isEmpty } from '@ember/utils';
-import { isArray } from '@ember/array'
+import { isArray } from '@ember/array';
 import { assert } from '@ember/debug';
 import { guidFor } from '@ember/object/internals';
 import layout from 'calendar-picker/templates/components/od-ddpicker';

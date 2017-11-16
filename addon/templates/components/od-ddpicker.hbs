@@ -14,16 +14,16 @@
   {{else}}
     <form class="form-inline">
       <div class="form-group">
-      {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger"}}
-        <input class="form-control text-center" readonly value={{if range.from (moment-format range.from displayFormat)}} placeholder="Pick Up">
-      {{/dd.trigger}}
-      {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger"}}
-        <input class="form-control text-center" readonly value={{if range.to (moment-format range.to displayFormat)}} placeholder="Drop Off">
-      {{/dd.trigger}}
+        {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger"}}
+          <input class="form-control text-center" readonly value={{if range.from (moment-format range.from displayFormat)}} placeholder="Pick Up">
+        {{/dd.trigger}}
+        {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger"}}
+          <input class="form-control text-center" readonly value={{if range.to (moment-format range.to displayFormat)}} placeholder="Drop Off">
+        {{/dd.trigger}}
       </div>
     </form>
   {{/if}}
-  {{#dd.content dropdown=dd defaultClass="od-ddpicker-content slide-fade" as |ddContent|}}
+  {{#dd.content dropdown=dd defaultClass="od-ddpicker-content slide-fade"}}
     {{#if media.isMobile}}
       <div class="od-ddpicker-mobile-header">
         <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" disabled={{disableNavBack}} onclick={{action dd.actions.close}}>{{svg-jar "close" class='size-32'}}</button>
