@@ -26,6 +26,8 @@ export default Component.extend({
   minDate: null,
   applyAction: null,
   applyAfterRange: false,
+  disableNavBack: false,
+  disableNavForth: false,
   rangeApplied: false,
   startCalendar: null,
   endCalendar: null,
@@ -54,10 +56,10 @@ export default Component.extend({
   init() {
     this._super(...arguments);
 
-
     next(this, () => {
       this.set('guid', guidFor(this));
       this._setMonthRange();
+      this._checkNavegability();
       this._registerCalendar();
     });
   },
@@ -123,7 +125,9 @@ export default Component.extend({
       this.set('range', date.moment);
 
       if(applyAction) {
-        if(this.get('applyAfterRange') && isEmpty(endDate)) {
+        let applyAfterRange = this.get('applyAfterRange');
+
+        if(applyAfterRange && isEmpty(endDate)) {
           return false;
         }
 
@@ -132,7 +136,7 @@ export default Component.extend({
         if(!this.get('useMomentOutput')){
           let outputFormat = this.get('outputFormat');
           startDate = startDate.format(outputFormat);
-          endDate = endDate.format(outputFormat);
+          endDate = endDate === null && !applyAfterRange ? null : endDate.format(outputFormat);
         }
 
         applyAction(startDate, endDate);
@@ -169,13 +173,33 @@ export default Component.extend({
     },
 
     changeCenter(amount, type){
-      let rangeStart = this.get('startCalendar.center').clone().add(type, amount);
-      // TODO: Remove hardcoded double date alteration hack for single calendar:
-      let rangeEnd = this.get('doubleCalendar') ?
-        this.get('endCalendar.center').clone().add(type, amount) :
-        this.get('startCalendar.center').clone().add(type, amount).add(type, amount);
+      let startRangeCenter = this.get('startCalendar.center');
 
-      this.set('monthRange', moment.range(rangeStart, rangeEnd));
+      if(startRangeCenter && startRangeCenter.isValid()) {
+        let rangeStart = startRangeCenter.clone().add(type, amount);
+        // TODO: Remove hardcoded double date alteration hack for single calendar:
+        let rangeEnd = this.get('doubleCalendar') ?
+          this.get('endCalendar.center').clone().add(type, amount) :
+          this.get('startCalendar.center').clone().add(type, amount).add(type, amount);
+
+        this.set('monthRange', moment.range(rangeStart, rangeEnd));
+        this._checkNavegability();
+      }
+    }
+  },
+
+  _checkNavegability() {
+    let minDate = this.get('minDate');
+    let maxDate = this.get('maxDate');
+    let monthRange = this.get('monthRange').clone();
+
+    if(monthRange) {
+      if(minDate) {
+        this.set('disableNavBack', monthRange.start.isBefore(minDate));
+      }
+      if(maxDate) {
+        this.set('disableNavForth', monthRange.end.endOf('month').isAfter(maxDate));
+      }
     }
   },
 
@@ -216,6 +240,7 @@ export default Component.extend({
     let endMonthDate = startMonthDate.clone().add(1, 'month');
 
     this.set('monthRange', moment.range(startMonthDate, endMonthDate));
+    this._checkNavegability();
   },
 
   _registerCalendar() {

@@ -8,6 +8,7 @@ export default Controller.extend({
   to: moment().add(10, 'day'),
 
   minDate: moment(),
+  maxDate: moment().add(1, 'year'),
 
   disabledDates: computed(function() {
     let fromDate = moment().add(5, 'days');
@@ -43,8 +44,8 @@ export default Controller.extend({
 
   actions: {
     setDate(from, to) {
-      this.set('from', moment(from));
-      this.set('to', moment(to));
+      this.set('from', from ? moment(from) : null);
+      this.set('to', to ? moment(to) : null);
     }
   }
 });

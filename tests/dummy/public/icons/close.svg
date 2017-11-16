@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 43.2 (39069) - http://www.bohemiancoding.com/sketch -->
+    <title>Icons/close</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Components" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Icons/close" fill-rule="nonzero" fill="#4A4A4A">
+            <polygon id="Mask" points="19 5.55993664 18.4400634 5 12.000396 11.4404594 5.55993664 5 5 5.55993664 11.4404594 12.000396 5 18.4408553 5.55993664 19.000792 12.000396 12.5603326 18.4400634 19.000792 19 18.4408553 12.5603326 12.000396"></polygon>
+        </g>
+    </g>
+</svg>

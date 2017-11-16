@@ -26,14 +26,14 @@
   {{#dd.content dropdown=dd defaultClass="od-ddpicker-content slide-fade" as |ddContent|}}
     {{#if media.isMobile}}
       <div class="od-ddpicker-mobile-header">
-        <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" onclick={{action dd.actions.close}}>{{svg-jar "close" class='size-32'}}</button>
+        <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" disabled={{disableNavBack}} onclick={{action dd.actions.close}}>{{svg-jar "close" class='size-32'}}</button>
         <div class="od-ddpicker-mobile-header-title">{{selectedDates}}</div>
-        <button class="ember-power-calendar-nav-control od-ddpicker-nav-right" onclick={{action 'reset'}}>Reset</button>
+        <button class="ember-power-calendar-nav-control od-ddpicker-nav-right" disabled={{disableNavForth}} onclick={{action 'reset'}}>Reset</button>
       </div>
     {{else}}
       <nav class="od-ddpicker-nav">
-        <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" onclick={{action 'changeCenter' -1 'month'}}>{{svg-jar "arrow-left" class='size-32'}}</button>
-        <button class="ember-power-calendar-nav-control od-ddpicker-nav-right" onclick={{action 'changeCenter' 1 'month'}}>{{svg-jar "arrow-right" class='size-32'}}</button>
+        <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" disabled={{disableNavBack}} onclick={{action 'changeCenter' -1 'month'}}>{{svg-jar "arrow-left" class='size-32'}}</button>
+        <button class="ember-power-calendar-nav-control od-ddpicker-nav-right" disabled={{disableNavForth}} onclick={{action 'changeCenter' 1 'month'}}>{{svg-jar "arrow-right" class='size-32'}}</button>
       </nav>
     {{/if}}
     {{#liquid-bind monthRange class="od-ddpicker-liquid-content" as |calendars|}}
@@ -82,8 +82,8 @@
     {{/liquid-bind}}
     {{#if media.isMobile}}
       <nav class="od-ddpicker-mobile-nav">
-        <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" onclick={{action 'changeCenter' -1 'month'}}>{{svg-jar "arrow-up" class='size-48'}}</button>
-        <button class="ember-power-calendar-nav-control od-ddpicker-nav-right" onclick={{action 'changeCenter' 1 'month'}}>{{svg-jar "arrow-down" class='size-48'}}</button>
+        <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" disabled={{disableNavBack}} onclick={{action 'changeCenter' -1 'month'}}>{{svg-jar (if media.isMobileLandsScape "arrow-left" "arrow-up") class='size-48'}}</button>
+        <button class="ember-power-calendar-nav-control od-ddpicker-nav-right" disabled={{disableNavForth}} onclick={{action 'changeCenter' 1 'month'}}>{{svg-jar (if media.isMobileLandsScape "arrow-right" "arrow-down") class='size-48'}}</button>
       </nav>
     {{/if}}
   {{/dd.content}}

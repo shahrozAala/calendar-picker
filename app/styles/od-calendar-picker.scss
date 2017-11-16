@@ -24,6 +24,13 @@
       flex-direction: column;
     }
   }
+
+  @media (min-width: 667px) and (max-width: 767px) and (orientation: landscape) {
+    .liquid-child {
+      flex-direction: row;
+    }
+  }
+
 }
 
 .od-ddpicker .ember-basic-dropdown-trigger {
@@ -36,6 +43,11 @@
 
 .ember-power-calendar {
   margin: 14px;
+  width: 100%;
+
+  @media (max-width: 667px) and (orientation: portrait){
+    margin: 15px 0;
+  }
 }
 
 .ember-power-calendar-day {
@@ -212,7 +224,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 500;
     }
 
@@ -250,6 +262,21 @@
         border-left: 1px solid #CCC;
       }
     }
+  }
+}
+
+.ember-power-calendar-nav-control:focus {
+  transform: none;
+}
+
+@media (max-width: 568px) {
+  .od-ddpicker-mobile-header .od-ddpicker-mobile-header-title,
+  .od-ddpicker-mobile-header .od-ddpicker-nav-right {
+    font-size: 14px;
+  }
+
+  .od-ddpicker-mobile-header .od-ddpicker-nav-right {
+    font-weight: bold;
   }
 }
 
