@@ -1,16 +1,11 @@
 machine:
-  pre:
-    - mkdir ~/.yarn-cache
   node:
     version: 6
 dependencies:
   pre:
     - echo -e "$NPM_USER\n$NPM_PASSWORD\n$NPM_EMAIL" | npm login
-    - curl -o- -L https://yarnpkg.com/install.sh | bash
     - npm install -g npm
     - sudo apt-get update; sudo apt-get install -y --only-upgrade google-chrome-stable
-  cache_directories:
-    - ~/.yarn-cache
   override:
     - npm install
 test:
@@ -22,5 +17,3 @@ deployment:
     commands:
       - git config user.email "$BOT_GH_EMAIL" > /dev/null 2>&1
       - git config user.name "$BOT_GH_NAME" > /dev/null 2>&1
-      - npm deploy:ci
-      - npm publish
