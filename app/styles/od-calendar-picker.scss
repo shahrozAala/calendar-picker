@@ -41,6 +41,10 @@
   outline-color: transparent;
 }
 
+.od-ddpicker-trigger-custom > .form-control:focus {
+  box-shadow: none;
+}
+
 .ember-power-calendar {
   margin: 14px;
   width: 100%;
