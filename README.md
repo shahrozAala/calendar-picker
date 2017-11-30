@@ -10,10 +10,10 @@ This README outlines the details of collaborating on this Ember addon.
 
 ## Todo:
 
-- [ ] single date pick
-- [ ] picker independent
+- [x] single date pick
+- [x] picker independent
 - [x] single ranged calendar pick
-- [x] double ranged calendar pick
+- [x] multiple ranged calendar pick
   - [x] same day range pick
   - [x] minimum range
 - [x] computed min/max dates
@@ -24,7 +24,10 @@ This README outlines the details of collaborating on this Ember addon.
   - [x] array of {typeName, typeClass, evalFunction, isDisabled}
 - [x] modular design
   - [x] input box
-- [ ] mobile support
+- [x] mobile support
+  - [x] Portrait and Landscape support
+  - [x] Low res display support
+- [x] Reset Dates
 
 ## Running
 
