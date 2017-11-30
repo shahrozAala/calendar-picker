@@ -1,0 +1,28 @@
+<nav class="od-calendars-nav">
+  <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" disabled={{disableNavBack}} onclick={{action 'changeCenter' -1 'month'}}>{{svg-jar "arrow-left" class='size-32'}}</button>
+  <button class="ember-power-calendar-nav-control od-ddpicker-nav-right" disabled={{disableNavForth}} onclick={{action 'changeCenter' 1 'month'}}>{{svg-jar "arrow-right" class='size-32'}}</button>
+</nav>
+<div class="od-calendars-container">
+  {{#each calendars as |calendar|}}
+    {{#power-calendar-range
+      center=calendar.center
+      locale=locale
+      selected=range
+      exposeCalendar=calendar.ref
+      onCenterChange=(action (mut calendar.center))
+      minRange=minRange
+      onSelect=(action 'onSelect') as |cal|}}
+      <div class="ember-power-calendar-nav-title">
+        {{moment-format cal.center 'MMMM YYYY'}}
+      </div>
+      {{cal.days
+        minDate=minDate
+        maxDate=maxDate
+        showDaysAround=showDaysAround
+        disabledDates=disabledDates
+        specialDays=specialDays
+        sameDayRange=sameDayRange
+      }}
+    {{/power-calendar-range}}
+  {{/each}}
+</div>

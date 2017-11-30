@@ -82,11 +82,11 @@ export default PowerCalendarRangeDays.extend({
       this.get('specialRanges').concat(this.get('disabledRanges')).forEach(range => {
         let currentDay = moment(day.date);
         if(currentDay.isSame(range.start, 'day')){
-          day.class = typeof day.class === 'string' ? day.class + ' same-day-start' : 'same-day-start';
+          day.class = typeof day.class === 'string' ? `${day.class} same-day-start` : 'same-day-start';
           day.isSameDay = true;
           day.isDisabled = false;
         } else if (currentDay.isSame(range.end, 'day')) {
-          day.class = typeof day.class === 'string' ? day.class + ' same-day-end' : 'same-day-end';
+          day.class = typeof day.class === 'string' ? `${day.class} same-day-end` : 'same-day-end';
           day.isSameDay = true;
           day.isDisabled = false;
         }

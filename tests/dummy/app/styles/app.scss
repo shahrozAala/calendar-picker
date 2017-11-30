@@ -1,11 +1,28 @@
 @import 'bootstrap';
 @import "calendar-picker";
+@import "od-ddpicker";
+@import "od-calendars";
 
 .ember-application {
   display: flex;
   width: 100%;
   justify-content: center;
   margin-top: 80px;
+}
+
+.od-ddpicker {
+  display: flex;
+  justify-content: center;
+}
+
+.od-calendars {
+  max-width: 966px;
+}
+
+h3 {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 20px;
 }
 
 .rented-day {

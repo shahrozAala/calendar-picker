@@ -16,5 +16,6 @@ export default Component.extend({
     'day.isRangeEnd:ember-power-calendar-day--range-end',
     'day.class'
   ],
-  attributeBindings: ['day.isDisabled:disabled', 'day.id:data-date', 'day.name:label'],
+  attributeBindings: ['day.isDisabled:disabled', 'day.id:data-date', 'day.name:label']
+
 });

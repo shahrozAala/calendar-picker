@@ -1,3 +1,5 @@
+<h3> Outdoorsy's Dropdown Date Picker </h3>
+
 {{#od-ddpicker
   start=(readonly from)
   end=(readonly to)
@@ -5,7 +7,7 @@
   maxDate=(readonly maxDate)
   applyAction=(action "setDate")
   animateOnApply=true
-  doubleCalendar=true
+  numberOfMonths=2
   horizontalPosition="auto"
   specialDays=specialDays as |dd|}}
   <form class="form-inline">
@@ -19,3 +21,17 @@
     </div>
   </form>
 {{/od-ddpicker}}
+
+<br><br><br><br><br><br><br><br>
+<h3> Outdoorsy's Calendars </h3>
+
+{{od-calendars
+  start=(readonly from)
+  end=(readonly to)
+  minDate=(readonly minDate)
+  maxDate=(readonly maxDate)
+  applyAction=(action "setDate")
+  animateOnApply=true
+  numberOfMonths=6
+  specialDays=specialDays
+}}

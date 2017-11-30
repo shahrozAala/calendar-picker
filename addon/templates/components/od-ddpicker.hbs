@@ -36,35 +36,15 @@
         <button class="ember-power-calendar-nav-control od-ddpicker-nav-right" disabled={{disableNavForth}} onclick={{action 'changeCenter' 1 'month'}}>{{svg-jar "arrow-right" class='size-32'}}</button>
       </nav>
     {{/if}}
-    {{#liquid-bind monthRange class="od-ddpicker-liquid-content" as |calendars|}}
-      {{#power-calendar-range
-        center=calendars.start
-        locale=locale
-        selected=range
-        externalCal=startCalendar
-        onCenterChange=(action (mut calendars))
-        minRange=minRange
-        onSelect=(action 'onSelect') as |cal|}}
-        <div class="ember-power-calendar-nav-title">
-          {{moment-format cal.center 'MMMM YYYY'}}
-        </div>
-        {{cal.days
-          minDate=minDate
-          maxDate=maxDate
-          showDaysAround=showDaysAround
-          disabledDates=disabledDates
-          specialDays=specialDays
-          sameDayRange=sameDayRange
-        }}
-      {{/power-calendar-range}}
-      {{#if doubleCalendar}}
+    <div class="od-ddpicker-container">
+      {{#each calendars as |calendar|}}
         {{#power-calendar-range
-          center=calendars.end
+          center=calendar.center
           locale=locale
           selected=range
+          exposeCalendar=calendar.ref
+          onCenterChange=(action (mut calendar.center))
           minRange=minRange
-          externalCal=endCalendar
-          onCenterChange=(action (mut calendars))
           onSelect=(action 'onSelect') as |cal|}}
           <div class="ember-power-calendar-nav-title">
             {{moment-format cal.center 'MMMM YYYY'}}
@@ -78,8 +58,8 @@
             sameDayRange=sameDayRange
           }}
         {{/power-calendar-range}}
-      {{/if}}
-    {{/liquid-bind}}
+      {{/each}}
+    </div>
     {{#if media.isMobile}}
       <nav class="od-ddpicker-mobile-nav">
         <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" disabled={{disableNavBack}} onclick={{action 'changeCenter' -1 'month'}}>{{svg-jar (if media.isMobileLandsScape "arrow-left" "arrow-up") class='size-48'}}</button>

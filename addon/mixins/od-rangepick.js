@@ -1,0 +1,260 @@
+import $ from 'jquery';
+import Mixin from '@ember/object/mixin';
+import { guidFor } from '@ember/object/internals';
+import EmberObject from '@ember/object';
+import { next } from '@ember/runloop';
+import { isEmpty } from '@ember/utils';
+import { A, isArray } from '@ember/array';
+import { assert } from '@ember/debug';
+import moment from 'moment';
+
+export default Mixin.create({
+
+  guid: null,
+  range: null,
+  start: null,
+  end: null,
+  rangeApplied: false,
+  disabledDates: [],
+  specialDays: [],
+  animateOnApply: false,
+  useMomentInput: false,
+  useMomentOutput: false,
+  inputFormat: 'YYYY-MM-DD',
+  outputFormat: 'YYYY-MM-DD',
+  displayFormat: 'MMM D, YYYY',
+  animOptions: {
+    bgHex: '#44852B',
+    colorHex: '#FFF',
+    duration: 150
+  },
+  closeAfterApply: true,
+  animateAfterApply: true,
+  sameDayRange: false,
+  minDate: null,
+  applyAction: null,
+  applyAfterRange: true,
+  disableNavBack: false,
+  disableNavForth: false,
+  showDaysAround: true,
+  allowDisabledInRange: false,
+  numberOfMonths: 2,
+  monthRange: null,
+
+  init() {
+    this._super(...arguments);
+
+    this.calendars = [];
+    this.range = null;
+    this.monthRange = moment.range(null,null);
+
+    next(this, () => {
+      this.set('guid', guidFor(this));
+      this._setCalendars();
+      this._registerCalendar();
+    });
+  },
+
+  didReceiveAttrs(attrs) {
+    this._super(...arguments);
+
+    let _attrs = attrs || this.attrs;
+    if (!_attrs) { return; }
+
+    if(this.get('range') === null && (_attrs.start || _attrs.end)) {
+      this._initSelection();
+      this._checkNavegability();
+    }
+  },
+
+  willDestroy() {
+    this._super(...arguments);
+    this._unregisterCalendar();
+  },
+
+  actions: {
+
+    onClose() {
+      return true;
+    },
+
+    updateCenter(newCenter, calendar) {
+      calendar.set('center', newCenter.moment);
+      return false;
+    },
+
+    onSelect(date) {
+      let startDate = date.moment && date.moment.start ? date.moment.start : null;
+      let endDate = date.moment && date.moment.end ? date.moment.end : null;
+      let allowDisabledInRange = this.get('allowDisabledInRange');
+      let disabledDates = this.get('disabledDates');
+      let specialDays = this.get('specialDays');
+      let applyAction = this.get('applyAction');
+
+      // Check and prevent selecting date ranges when there are disabled days in between
+      if(!allowDisabledInRange && ((isArray(disabledDates) && !isEmpty(disabledDates)) || (isArray(specialDays) && !isEmpty(specialDays)) && endDate)) {
+        let inputFormat = this.get('inputFormat');
+
+        let disabledSpecialDays = specialDays ? specialDays.filter((sd) =>
+          moment(sd.id, inputFormat).isBetween(startDate, endDate)
+        ) : null;
+
+        let disabledDatesBetween = disabledDates ? disabledDates.filter((dd) =>
+          moment(dd, inputFormat).isBetween(startDate, endDate)
+        ) : null;
+
+        if((disabledDatesBetween && disabledDatesBetween.length) || (disabledSpecialDays && disabledSpecialDays.length)){
+          // ToDO: replace alert with optional/customizable message
+          alert('Sorry, selecting dates with unavailable days in between is not allowed');
+          this.set('range', null);
+          return false;
+        }
+      }
+
+      this.set('range', date.moment);
+
+      if(applyAction) {
+        let applyAfterRange = this.get('applyAfterRange');
+
+        if(applyAfterRange && isEmpty(endDate)) {
+          return false;
+        }
+
+        assert('Must pass a "applyAction" action', typeof applyAction === 'function');
+
+        if(!this.get('useMomentOutput')){
+          let outputFormat = this.get('outputFormat');
+          startDate = startDate.format(outputFormat);
+          endDate = endDate === null && !applyAfterRange ? null : endDate.format(outputFormat);
+        }
+
+        applyAction(startDate, endDate);
+
+        if(this.get('closeAfterApply') && this.get('isDropdown')) {
+          //ToDo: Improve by getting a real referece to the publicAPI
+          if(this.get('animateOnApply') && $.Velocity.mock !== true){
+            let animOptions = this.get('animOptions');
+            assert('You need to pass a valid animOptions object',
+              animOptions && animOptions.bgHex && animOptions.colorHex && animOptions.duration
+            );
+            next(this, () => {
+              $('.od-ddpicker-content .ember-power-calendar-day--selected')
+                .not('.ember-power-calendar-day--range-start')
+                .not('.ember-power-calendar-day--range-end').velocity({
+                backgroundColor: animOptions.bgHex, color: animOptions.colorHex
+              }, animOptions.duration, { mobileHA: false }, () => {
+                this.get('childViews')[0].get('publicAPI.actions').close();
+              });
+            });
+          } else {
+            this.get('childViews')[0].get('publicAPI.actions').close();
+          }
+        }
+      }
+    },
+
+    reset() {
+      let clearRange = { start: null, end: null };
+      this.set('range', clearRange);
+      this.setProperties(clearRange);
+
+      return false;
+    },
+
+    changeCenter(amount, type){
+      let calendars = this.get('calendars');
+      let startRangeCenter = calendars.get('firstObject.center');
+
+      if(startRangeCenter && startRangeCenter.isValid()) {
+        calendars.forEach((calendar) => {
+          calendar.set('center', calendar.get('center').clone().add(type, amount));
+        });
+
+        this.set('monthRange', moment.range(calendars.get('firstObject.center'), calendars.get('lastObject.center')));
+        this._checkNavegability();
+      }
+    }
+  },
+
+  _setCalendars() {
+    let calendars = A();
+    let numberOfMonths = this.get('numberOfMonths');
+
+    let start = moment(this.get('start'));
+    let minDate = moment(this.get('minDate'));
+    let startMonth = null;
+
+    if(start.isValid()){
+      startMonth = start;
+    } else if(minDate.isValid()){
+      startMonth = minDate;
+    } else {
+      startMonth = moment();
+    }
+
+    let startMonthDate = startMonth.startOf('month');
+    let endMonthDate = startMonth.clone().add(numberOfMonths -1, 'month');
+
+    let monthRange = moment().range(startMonthDate, endMonthDate);
+
+    this.set('monthRange', monthRange);
+
+    monthRange.toArray('months').forEach((month) => {
+      calendars.pushObject(EmberObject.create({
+        center: month,
+        ref: null
+      }));
+    });
+
+    this.set('calendars', calendars);
+  },
+
+  _checkNavegability() {
+    let minDate = this.get('minDate');
+    let maxDate = this.get('maxDate');
+    let monthRange = this.get('monthRange').clone();
+
+    if(monthRange) {
+      if(minDate) {
+        this.set('disableNavBack', monthRange.start.isBefore(minDate));
+      }
+      if(maxDate) {
+        this.set('disableNavForth', monthRange.end.endOf('month').isAfter(maxDate));
+      }
+    }
+  },
+
+  _initSelection() {
+    let start = this.get('start');
+    let end = this.get('end');
+    let inputFormat = this.get('inputFormat');
+
+    if(this.get('useMomentInput')){
+      start = start && start.isValid() ? start.format(inputFormat) : null;
+      end = end && end.isValid() ? end.format(inputFormat) : null;
+    } else {
+      start = start ? moment(start, inputFormat) : null;
+      end = end ? moment(end, inputFormat) : null;
+    }
+
+    if(start && end) {
+      this.set('range', moment.range(start,end));
+    }
+
+    this.setProperties({ start, end });
+  },
+
+   _registerCalendar() {
+    if (window) {
+      window.__calendarPickers = window.__calendarPickers || {};
+      window.__calendarPickers[this.get('guid')] = this;
+    }
+  },
+
+  _unregisterCalendar() {
+    if (window) {
+      delete window.__calendarPickers[this.get('guid')];
+    }
+  }
+
+});
