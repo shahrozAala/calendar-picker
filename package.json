@@ -1,6 +1,6 @@
 {
   "name": "@outdoorsyco/calendar-picker",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "description": "Outdoorsy's advanced calendar-datepicker, based on ember-power-calendar and ember-simple-dropdown",
   "keywords": [
     "ember-addon"
@@ -23,13 +23,13 @@
     "push:git": "git push --tags origin HEAD:master"
   },
   "dependencies": {
-    "ember-basic-dropdown": "^0.33.9",
-    "ember-cli-babel": "^6.9.0",
+    "ember-basic-dropdown": "^0.33.10",
+    "ember-cli-babel": "^6.10.0",
     "ember-cli-htmlbars": "^2.0.3",
     "ember-moment": "^7.4.1",
-    "ember-power-calendar": "^0.6.1",
-    "ember-responsive": "^2.0.5",
-    "liquid-fire": "^0.28.0"
+    "ember-power-calendar": "^0.6.2",
+    "ember-svg-jar": "github:kiwiupover/ember-svg-jar#6d19724c363b1dfd10eecf180779b55e59a9c28e",
+    "ember-responsive": "^2.0.5"
   },
   "devDependencies": {
     "broccoli-asset-rev": "^2.4.5",
@@ -43,7 +43,7 @@
     "ember-cli-moment-shim": "^3.5.0",
     "ember-cli-qunit": "^4.1.1",
     "ember-cli-sass": "^7.1.1",
-    "ember-cli-shims": "^1.1.0",
+    "ember-cli-shims": "^1.2.0",
     "ember-cli-sri": "^2.1.0",
     "ember-cli-template-lint": "^0.7.5",
     "ember-cli-uglify": "^1.2.0",
@@ -52,8 +52,7 @@
     "ember-export-application-global": "^2.0.0",
     "ember-load-initializers": "^1.0.0",
     "ember-resolver": "^4.0.0",
-    "ember-source": "^2.16.2",
-    "ember-svg-jar": "github:kiwiupover/ember-svg-jar#6d19724c363b1dfd10eecf180779b55e59a9c28e",
+    "ember-source": "^2.17.0",
     "eslint-plugin-ember-rules": "^0.1.0",
     "eslint-plugin-mocha": "^4.11.0",
     "eslint-plugin-qunit": "^3.2.0",

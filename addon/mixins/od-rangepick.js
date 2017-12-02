@@ -40,6 +40,8 @@ export default Mixin.create({
   allowDisabledInRange: false,
   numberOfMonths: 2,
   monthRange: null,
+  daysComponent: 'od-range-days',
+  calendarStyle: null,
 
   init() {
     this._super(...arguments);
@@ -64,6 +66,15 @@ export default Mixin.create({
     if(this.get('range') === null && (_attrs.start || _attrs.end)) {
       this._initSelection();
       this._checkNavegability();
+    }
+  },
+
+  didRender() {
+    this._super(...arguments);
+
+    let onDidRender = this.get('onDidRender');
+    if(typeof onDidRender === 'function') {
+      onDidRender(this);
     }
   },
 

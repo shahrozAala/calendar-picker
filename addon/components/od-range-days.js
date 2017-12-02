@@ -1,6 +1,6 @@
 import moment from 'moment';
 import { computed } from '@ember/object';
-import layout from 'calendar-picker/templates/components/power-calendar-range/days';
+import layout from 'calendar-picker/templates/components/od-range-days';
 import PowerCalendarRangeDays from 'ember-power-calendar/components/power-calendar-range/days';
 
 export default PowerCalendarRangeDays.extend({

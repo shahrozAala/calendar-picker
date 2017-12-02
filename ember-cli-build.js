@@ -7,7 +7,7 @@ module.exports = function(defaults) {
   let app = new EmberAddon(defaults, {
     svgJar: {
       strategy: ['inline'],
-      sourceDirs: ['tests/dummy/public/icons'],
+      sourceDirs: ['public/icons'],
       stripPath: false,
 
       optimizer : {

@@ -1,3 +1,4 @@
+import { oneWay } from '@ember/object/computed';
 import Component from '@ember/component';
 import { computed } from '@ember/object';
 import ODRangePick from '../mixins/od-rangepick';
@@ -17,7 +18,7 @@ export default Component.extend(ODRangePick, {
   matchTriggerWidth: false,
   isDropdown: true,
 
-  'data-odcp-guid': computed.oneWay('guid'),
+  'data-odcp-guid': oneWay('guid'),
 
   selectedDates: computed('start', 'end', function() {
     let fromDate = moment(this.get('start'));

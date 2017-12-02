@@ -11,6 +11,8 @@
       exposeCalendar=calendar.ref
       onCenterChange=(action (mut calendar.center))
       minRange=minRange
+      daysComponent=daysComponent
+      calendarStyle=calendarStyle
       onSelect=(action 'onSelect') as |cal|}}
       <div class="ember-power-calendar-nav-title">
         {{moment-format cal.center 'MMMM YYYY'}}
