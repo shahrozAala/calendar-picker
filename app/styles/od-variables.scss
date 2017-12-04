@@ -1,0 +1,14 @@
+$primary-color: #428627;
+$red-color: #D0011B;
+
+$white: #ffffff;
+$gray50: #F2F2F2;
+$gray600: #868581;
+$gray800: #4a4a4a;
+$black: #212121;
+
+$transparent: hsla(0, 0%, 0%, 0);
+
+$selected-day-color: rgba($primary-color, .25);
+$special-day-color: lighten($red-color, 35);
+$day-border-color:  rgba(0,0,0,.05);

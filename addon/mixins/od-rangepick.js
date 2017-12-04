@@ -24,8 +24,8 @@ export default Mixin.create({
   outputFormat: 'YYYY-MM-DD',
   displayFormat: 'MMM D, YYYY',
   animOptions: {
-    bgHex: '#44852B',
-    colorHex: '#FFF',
+    bgHex: '#428627',
+    colorHex: '#4a4a4a',
     duration: 150
   },
   closeAfterApply: true,
@@ -49,16 +49,14 @@ export default Mixin.create({
     this.calendars = [];
     this.range = null;
     this.monthRange = moment.range(null,null);
-
-    next(this, () => {
-      this.set('guid', guidFor(this));
-      this._setCalendars();
-      this._registerCalendar();
-    });
   },
 
   didReceiveAttrs(attrs) {
     this._super(...arguments);
+
+    this.set('guid', guidFor(this));
+    this._setCalendars();
+    this._registerCalendar();
 
     let _attrs = attrs || this.attrs;
     if (!_attrs) { return; }
@@ -66,15 +64,6 @@ export default Mixin.create({
     if(this.get('range') === null && (_attrs.start || _attrs.end)) {
       this._initSelection();
       this._checkNavegability();
-    }
-  },
-
-  didRender() {
-    this._super(...arguments);
-
-    let onDidRender = this.get('onDidRender');
-    if(typeof onDidRender === 'function') {
-      onDidRender(this);
     }
   },
 
@@ -143,7 +132,7 @@ export default Mixin.create({
 
         if(this.get('closeAfterApply') && this.get('isDropdown')) {
           //ToDo: Improve by getting a real referece to the publicAPI
-          if(this.get('animateOnApply') && $.Velocity.mock !== true){
+          if(this.get('animateOnApply') && $.Velocity && $.Velocity.mock !== true){
             let animOptions = this.get('animOptions');
             assert('You need to pass a valid animOptions object',
               animOptions && animOptions.bgHex && animOptions.colorHex && animOptions.duration
@@ -158,7 +147,9 @@ export default Mixin.create({
               });
             });
           } else {
-            this.get('childViews')[0].get('publicAPI.actions').close();
+            next(this, () => {
+              this.get('childViews')[0].get('publicAPI.actions').close();
+            });
           }
         }
       }

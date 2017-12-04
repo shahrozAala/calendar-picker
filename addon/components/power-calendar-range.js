@@ -19,6 +19,16 @@ export default PowerCalendarRange.extend({
   init() {
     this._super(...arguments);
     this.exposeCalendar = this;
+    this.calendarStyle = null;
+  },
+
+  didInsertElement() {
+    this._super(...arguments);
+
+    let onInsertElement = this.get('onInsertElement');
+    if(typeof onInsertElement === 'function') {
+      onInsertElement(this);
+    }
   }
 
 });

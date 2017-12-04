@@ -46,7 +46,7 @@
           onCenterChange=(action (mut calendar.center))
           minRange=minRange
           daysComponent=daysComponent
-          calendarStyle=calendarStyle
+          onInsertElement=onInsertElement
           onSelect=(action 'onSelect') as |cal|}}
           <div class="ember-power-calendar-nav-title">
             {{moment-format cal.center 'MMMM YYYY'}}
