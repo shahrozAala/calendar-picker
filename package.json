@@ -1,6 +1,6 @@
 {
   "name": "@outdoorsyco/calendar-picker",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Outdoorsy's advanced calendar-datepicker, based on ember-power-calendar and ember-simple-dropdown",
   "keywords": [
     "ember-addon"
