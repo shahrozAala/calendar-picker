@@ -1,11 +1,15 @@
-$day-size: 42px;
+$day-size: 41px;
 
 .ember-power-calendar {
-  margin: 14px;
+  margin: $day-size / 3;
   width: 100%;
+  min-width: $day-size * 7;
+  max-width: $day-size * 7;
 
   @media (max-width: 667px) and (orientation: portrait){
     margin: 15px 0;
+    max-width: none;
+    min-width: none;
   }
 }
 
@@ -14,9 +18,20 @@ $day-size: 42px;
   color: $gray800;
   width: $day-size;
   height: $day-size;
+  min-width: $day-size;
+  max-width: $day-size;
   font-size: 14px;
   font-weight: bold;
   border-bottom: 1px solid $day-border-color;
+
+  @media (max-width: 667px) and (orientation: portrait) {
+    width: calc(100% / 7);
+    max-width: calc(100% / 7);
+  }
+}
+
+.ember-power-calendar-row {
+  justify-content: flex-start;
 }
 
 .ember-power-calendar-day:hover:not(.ember-power-calendar-day--selected, .special-day),
@@ -95,6 +110,22 @@ $day-size: 42px;
   &::before {
     border-width: $day-size $day-size 0 0;
     border-color: $special-day-color $transparent $transparent $transparent;
+  }
+}
+
+@media (max-width: 667px) and (orientation: portrait) {
+  .ember-power-calendar-day.same-day-start {
+    &::before {
+      border-width: 0 0 $day-size calc(100vw / 7);
+      border-color: $transparent $transparent $special-day-color $transparent;
+    }
+  }
+
+  .ember-power-calendar-day.same-day-end {
+    &::before {
+      border-width: $day-size calc(100vw / 7) 0 0;
+      border-color: $special-day-color $transparent $transparent $transparent;
+    }
   }
 }
 

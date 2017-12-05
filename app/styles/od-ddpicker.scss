@@ -2,7 +2,14 @@
   border: 1px solid $gray50;
   border-radius: 3px;
   box-shadow: 0 0 8px rgba(0,0,0,0.1);
-  margin-top: 8px;
+
+  &.ember-basic-dropdown-content--below {
+    margin-top: 8px;
+  }
+
+  &.ember-basic-dropdown-content--above {
+    margin-top: -8px;
+  }
 
   .od-ddpicker-container {
     display: flex;
@@ -23,11 +30,17 @@
     .od-ddpicker-container {
       flex-direction: column;
     }
+
+    &.ember-basic-dropdown-content--below,
+    &.ember-basic-dropdown-content--above {
+      margin: 0;
+    }
   }
 
-  @media (min-width: 667px) and (max-width: 767px) and (orientation: landscape) {
+  @media (min-width: 568px) and (max-width: 767px) and (orientation: landscape) {
     .od-ddpicker-container {
       flex-direction: row;
+      justify-content: center;
     }
   }
 

@@ -16,7 +16,7 @@
 }
 
 .od-calendars {
-  max-width: 966px;
+  max-width: 944px;
 }
 
 h3 {
@@ -37,4 +37,8 @@ h3 {
   .od-ddpicker-trigger-custom {
     margin: 4px;
   }
+}
+
+.od-calendars-container {
+  justify-content: space-between;
 }

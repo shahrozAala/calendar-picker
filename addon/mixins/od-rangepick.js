@@ -1,7 +1,7 @@
 import $ from 'jquery';
 import Mixin from '@ember/object/mixin';
 import { guidFor } from '@ember/object/internals';
-import EmberObject from '@ember/object';
+import EmberObject, { computed } from '@ember/object';
 import { next } from '@ember/runloop';
 import { isEmpty } from '@ember/utils';
 import { A, isArray } from '@ember/array';
@@ -11,7 +11,6 @@ import moment from 'moment';
 export default Mixin.create({
 
   guid: null,
-  range: null,
   start: null,
   end: null,
   rangeApplied: false,
@@ -38,6 +37,7 @@ export default Mixin.create({
   disableNavForth: false,
   showDaysAround: true,
   allowDisabledInRange: false,
+  areMinRangeNights: false,
   numberOfMonths: 2,
   monthRange: null,
   daysComponent: 'od-range-days',
@@ -47,16 +47,16 @@ export default Mixin.create({
     this._super(...arguments);
 
     this.calendars = [];
-    this.range = null;
     this.monthRange = moment.range(null,null);
+
+    this.set('guid', guidFor(this));
+
+    this._setCalendars();
+    this._registerCalendar();
   },
 
   didReceiveAttrs(attrs) {
     this._super(...arguments);
-
-    this.set('guid', guidFor(this));
-    this._setCalendars();
-    this._registerCalendar();
 
     let _attrs = attrs || this.attrs;
     if (!_attrs) { return; }
@@ -71,6 +71,18 @@ export default Mixin.create({
     this._super(...arguments);
     this._unregisterCalendar();
   },
+
+  range: computed('star', 'end', {
+    get() {
+      return {
+        start: this.get('start'),
+        end: this.get('end')
+      };
+    },
+    set(key, value) {
+      return value;
+    }
+  }),
 
   actions: {
 
@@ -91,8 +103,21 @@ export default Mixin.create({
       let specialDays = this.get('specialDays');
       let applyAction = this.get('applyAction');
 
+      if(startDate && endDate){
+        let minRange = this.get('minRange');
+        let minRangeAndNights = moment.range(date.moment.start, date.moment.end).diff('day') + (this.get('areMinRangeNights') ? 1 : 0);
+
+        if(minRangeAndNights <= minRange) {
+          // ToDO: replace alert with optional/customizable message
+          alert(`Sorry, the minimum amount of days to select is ${minRange}`);
+          this.set('range', null);
+          return false;
+        }
+      }
+
       // Check and prevent selecting date ranges when there are disabled days in between
       if(!allowDisabledInRange && ((isArray(disabledDates) && !isEmpty(disabledDates)) || (isArray(specialDays) && !isEmpty(specialDays)) && endDate)) {
+
         let inputFormat = this.get('inputFormat');
 
         let disabledSpecialDays = specialDays ? specialDays.filter((sd) =>
@@ -103,6 +128,7 @@ export default Mixin.create({
           moment(dd, inputFormat).isBetween(startDate, endDate)
         ) : null;
 
+
         if((disabledDatesBetween && disabledDatesBetween.length) || (disabledSpecialDays && disabledSpecialDays.length)){
           // ToDO: replace alert with optional/customizable message
           alert('Sorry, selecting dates with unavailable days in between is not allowed');
@@ -112,6 +138,8 @@ export default Mixin.create({
       }
 
       this.set('range', date.moment);
+
+      this.set('isSelecting', false);
 
       if(applyAction) {
         let applyAfterRange = this.get('applyAfterRange');
