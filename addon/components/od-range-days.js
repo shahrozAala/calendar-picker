@@ -6,93 +6,60 @@ import PowerCalendarRangeDays from 'ember-power-calendar/components/power-calend
 export default PowerCalendarRangeDays.extend({
   layout,
 
-  disabledRanges: computed('disabledDates', function() {
-    let ranges = [];
-    let disabledDates = this.get('disabledDates');
+  disabledDates: computed('disabledRanges.[]', function() {
+    let disabledDates = [];
+    let disabledRanges = this.get('disabledRanges');
+    let inputFormat = this.get('inputFormat');
 
-    if(disabledDates){
-      let prevDay = null;
-      let startDate = null;
-
-      disabledDates.forEach((dd, i, dates) => {
-        let day = moment(dd);
-        let isLastDay = (i === dates.length -1);
-
-        if(day.isValid) {
-          if(startDate === null) {
-            startDate = day;
-          }
-          if((prevDay && !prevDay.clone().add(1, 'day').isSame(day, 'day')) || isLastDay) {
-            ranges.push(moment.range(startDate, isLastDay ? day : prevDay));
-            startDate = day;
-          }
-          prevDay = day;
-        }
+    if(disabledRanges){
+      // for each disabled range
+      disabledRanges.forEach((dr) => {
+        disabledDates.push(dr.toArray('days').map((day) => day.format(inputFormat)));
       });
     }
 
-    return ranges;
-  }),
-
-  specialRanges: computed('specialDays', function() {
-    let ranges = [];
-    let specialDays = this.get('specialDays');
-
-    if(specialDays) {
-      let prevDay = null;
-      let startDate = null;
-
-      specialDays.forEach(({ id }, i, dates) => {
-        let day = moment(id);
-        let isLastDay = (i === dates.length -1);
-
-        if(day.isValid) {
-          if(startDate === null) {
-            startDate = day;
-          }
-          if((prevDay && !prevDay.clone().add(1, 'day').isSame(day, 'day')) || isLastDay) {
-            ranges.push(moment.range(startDate, isLastDay ? day : prevDay));
-            startDate = day;
-          }
-          prevDay = day;
-        }
-      });
-    }
-
-    return ranges;
+    return [].concat(...disabledDates);
   }),
 
   buildDay() {
     let day = this._super(...arguments);
-    let specialDays = this.get('specialDays');
-    let allowSameDayRange = this.get('sameDayRange');
 
-    if(specialDays) {
-      specialDays.forEach((sd) => {
-        if(sd.id === day.id){
-          day.name = sd.name;
-          day.class = `${sd.class} special-day`;
-          day.isSpecial = true;
-          day.isDisabled = sd.isDisabled;
-        }
-      });
-    }
+    let inputFormat = this.get('inputFormat');
+    let momentDay = moment(day.id, inputFormat).utc().startOf('day');
 
-    if(allowSameDayRange) {
-      this.get('specialRanges').concat(this.get('disabledRanges')).forEach(range => {
-        let currentDay = moment(day.date);
-        if(currentDay.isSame(range.start, 'day')){
-          day.class = typeof day.class === 'string' ? `${day.class} same-day-start` : 'same-day-start';
-          day.isSameDay = true;
-          day.isDisabled = false;
-        } else if (currentDay.isSame(range.end, 'day')) {
-          day.class = typeof day.class === 'string' ? `${day.class} same-day-end` : 'same-day-end';
-          day.isSameDay = true;
-          day.isDisabled = false;
-        }
-      });
+    // Match a special range object
+    let sro = this.get('specialRanges').find((sp) => this._normalizeRange(sp.range).contains(momentDay));
+
+    if(sro) {
+      day.name = sro.name;
+      day.isSpecial = true;
+      day.isDisabled = sro.isDisabled;
+      day.class = `special-day ${sro.class}`;
+
+      if(sro.canSameDayPickStart && momentDay.isSame(sro.range.start, 'day')) {
+        day.class = `${day.class} same-day-start`;
+        day.canSameDayPickStart = sro.canSameDayPickStart;
+        day.isSameDay = true;
+        day.isDisabled = false;
+      }
+
+      if(sro.canSameDayPickEnd && momentDay.isSame(sro.range.end, 'day')) {
+        day.class = `${day.class} same-day-end`;
+        day.canSameDayPickEnd = sro.canSameDayPickEnd;
+        day.isSameDay = true;
+        day.isDisabled = false;
+      }
     }
 
     return day;
+  },
+
+  _normalizeRange(range) {
+    range.start = range.start.utc().startOf('day');
+    range.end = range.end.utc().startOf('day');
+
+    return range;
   }
+
+
 });

@@ -14,7 +14,7 @@ export default Mixin.create({
   start: null,
   end: null,
   rangeApplied: false,
-  disabledDates: [],
+  disabledRanges: [],
   specialDays: [],
   animateOnApply: false,
   useMomentInput: false,
@@ -29,7 +29,6 @@ export default Mixin.create({
   },
   closeAfterApply: true,
   animateAfterApply: true,
-  sameDayRange: false,
   minDate: null,
   applyAction: null,
   applyAfterRange: true,
@@ -99,7 +98,7 @@ export default Mixin.create({
       let startDate = date.moment && date.moment.start ? date.moment.start : null;
       let endDate = date.moment && date.moment.end ? date.moment.end : null;
       let allowDisabledInRange = this.get('allowDisabledInRange');
-      let disabledDates = this.get('disabledDates');
+      let disabledRanges = this.get('disabledRanges');
       let specialDays = this.get('specialDays');
       let applyAction = this.get('applyAction');
 
@@ -116,20 +115,20 @@ export default Mixin.create({
       }
 
       // Check and prevent selecting date ranges when there are disabled days in between
-      if(!allowDisabledInRange && ((isArray(disabledDates) && !isEmpty(disabledDates)) || (isArray(specialDays) && !isEmpty(specialDays)) && endDate)) {
+      if(!allowDisabledInRange && ((isArray(disabledRanges) && !isEmpty(disabledRanges)) || (isArray(specialDays) && !isEmpty(specialDays)) && endDate)) {
 
         let inputFormat = this.get('inputFormat');
+        let selectedRange = moment.range(date.moment.start, date.moment.end);
 
-        let disabledSpecialDays = specialDays ? specialDays.filter((sd) =>
-          moment(sd.id, inputFormat).isBetween(startDate, endDate)
+        let disabledSpecialDays = specialDays ? specialDays.filter((specialRange) =>
+          specialRange.intersect(selectedRange)
         ) : null;
 
-        let disabledDatesBetween = disabledDates ? disabledDates.filter((dd) =>
-          moment(dd, inputFormat).isBetween(startDate, endDate)
+        let disabledRangesBetween = disabledRanges ? disabledRanges.filter((disabledRange) =>
+          disabledRange.intersect(selectedRange)
         ) : null;
 
-
-        if((disabledDatesBetween && disabledDatesBetween.length) || (disabledSpecialDays && disabledSpecialDays.length)){
+        if((disabledRangesBetween && disabledRangesBetween.length) || (disabledSpecialDays && disabledSpecialDays.length)){
           // ToDO: replace alert with optional/customizable message
           alert('Sorry, selecting dates with unavailable days in between is not allowed');
           this.set('range', null);
