@@ -2,6 +2,7 @@ import moment from 'moment';
 import { computed } from '@ember/object';
 import layout from 'calendar-picker/templates/components/od-range-days';
 import PowerCalendarRangeDays from 'ember-power-calendar/components/power-calendar-range/days';
+import { normalizeRange } from 'calendar-picker/utils/cp-utils';
 
 export default PowerCalendarRangeDays.extend({
   layout,
@@ -28,7 +29,7 @@ export default PowerCalendarRangeDays.extend({
     let momentDay = moment(day.id, inputFormat).utc().startOf('day');
 
     // Match a special range object
-    let sro = this.get('specialRanges').find((sp) => this._normalizeRange(sp.range).contains(momentDay));
+    let sro = this.get('specialRanges').find((sp) => normalizeRange(sp.range).contains(momentDay));
 
     if(sro) {
       day.name = sro.name;
@@ -53,13 +54,5 @@ export default PowerCalendarRangeDays.extend({
 
     return day;
   },
-
-  _normalizeRange(range) {
-    range.start = range.start.utc().startOf('day');
-    range.end = range.end.utc().startOf('day');
-
-    return range;
-  }
-
 
 });
