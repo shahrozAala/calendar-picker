@@ -58,6 +58,14 @@
   box-shadow: none;
 }
 
+.od-ddpicker-trigger-custom > .form-control[readonly] {
+  background-color: $white;
+}
+
+.od-ddpicker-trigger-custom > .form-control[readonly]:hover {
+  cursor: pointer;
+}
+
 .od-ddpicker-nav {
   display: flex;
   font-weight: 100;

@@ -212,12 +212,16 @@ export default Mixin.create({
     let minDate = moment(this.get('minDate'));
     let startMonth = null;
 
-    if(start.isValid()){
+    if(start && start.isValid()){
       startMonth = start;
-    } else if(minDate.isValid()){
+    } else if(minDate && minDate.isValid()){
       startMonth = minDate;
     } else {
       startMonth = moment();
+    }
+
+    if(!startMonth) {
+      return;
     }
 
     let startMonthDate = startMonth.startOf('month');
