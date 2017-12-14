@@ -28,9 +28,11 @@ export default Mixin.create({
     colorHex: '#4a4a4a',
     duration: 150
   },
-  closeAfterApply: true,
+  closeAfterApply: false,
+  closeAfterRange: true,
   animateAfterApply: true,
   minDate: null,
+  maxDate: moment().add(1, 'year'),
   applyAction: null,
   applyAfterRange: true,
   disableNavBack: false,
@@ -42,6 +44,7 @@ export default Mixin.create({
   monthRange: null,
   daysComponent: 'od-range-days',
   calendarStyle: null,
+  readonly: false,
 
   init() {
     this._super(...arguments);
@@ -96,6 +99,7 @@ export default Mixin.create({
     },
 
     onSelect(date) {
+      if(this.get('readonly')) { return; }
       let startDate = date.moment && date.moment.start ? date.moment.start : null;
       let endDate = date.moment && date.moment.end ? date.moment.end : null;
       let allowDisabledInRange = this.get('allowDisabledInRange');
@@ -157,6 +161,9 @@ export default Mixin.create({
         applyAction(startDate, endDate);
 
         if(this.get('closeAfterApply') && this.get('isDropdown')) {
+          if(this.get('closeAfterRange') && isEmpty(endDate)) {
+            return;
+          }
           //ToDo: Improve by getting a real referece to the publicAPI
           if(this.get('animateOnApply') && $.Velocity && $.Velocity.mock !== true){
             let animOptions = this.get('animOptions');
