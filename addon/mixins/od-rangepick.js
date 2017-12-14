@@ -204,11 +204,11 @@ export default Mixin.create({
     }
   },
 
-  _setCalendars() {
+  _setCalendars(startDate) {
     let calendars = A();
     let numberOfMonths = this.get('numberOfMonths');
 
-    let start = moment(this.get('start'));
+    let start = startDate || moment(this.get('start'));
     let minDate = moment(this.get('minDate'));
     let startMonth = null;
 
