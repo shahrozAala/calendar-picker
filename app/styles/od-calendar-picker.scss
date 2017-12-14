@@ -1,4 +1,4 @@
-$day-size: 41px;
+$day-size: 40px;
 
 .ember-power-calendar {
   margin: $day-size / 3;
@@ -7,9 +7,7 @@ $day-size: 41px;
   max-width: $day-size * 7;
 
   @media (max-width: 667px) and (orientation: portrait){
-    margin: 15px 0;
-    max-width: none;
-    min-width: none;
+    margin: 15px auto;
   }
 }
 
@@ -115,14 +113,14 @@ $day-size: 41px;
 @media (max-width: 667px) and (orientation: portrait) {
   .ember-power-calendar-day.same-day-start {
     &::before {
-      border-width: 0 0 $day-size calc(100vw / 7);
+      border-width: 0 0 $day-size $day-size;
       border-color: $transparent $transparent $special-day-color $transparent;
     }
   }
 
   .ember-power-calendar-day.same-day-end {
     &::before {
-      border-width: $day-size calc(100vw / 7) 0 0;
+      border-width: $day-size $day-size 0 0;
       border-color: $special-day-color $transparent $transparent $transparent;
     }
   }
