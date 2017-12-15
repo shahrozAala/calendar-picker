@@ -238,12 +238,12 @@ export default Mixin.create({
 
     this.set('monthRange', monthRange);
 
-    monthRange.toArray('months').forEach((month) => {
+    for (let month of monthRange.by('months')) {
       calendars.pushObject(EmberObject.create({
         center: month,
         ref: null
       }));
-    });
+    }
 
     this.set('calendars', calendars);
   },

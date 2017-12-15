@@ -13,11 +13,7 @@ module.exports = {
   included() {
     this._super(...arguments);
 
-    let momentRangePath = path.normalize(this.nodeModulesPath + '/../vendor/moment-range/dist/');
-
-    this.import({
-      development: path.join(momentRangePath, 'moment-range.js'),
-      production:  path.join(momentRangePath, 'moment-range.js')
-    });
+    let momentRangePath = path.normalize(this.nodeModulesPath + '/moment-range/dist/');
+    this.import(path.join(momentRangePath, 'moment-range.js'));
   }
 };

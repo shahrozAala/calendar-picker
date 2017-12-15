@@ -15,7 +15,7 @@ export default PowerCalendarRangeDays.extend({
     if(disabledRanges){
       // for each disabled range
       disabledRanges.forEach((dr) => {
-        disabledDates.push(dr.toArray('days').map((day) => day.format(inputFormat)));
+        disabledDates.push(dr.by('days').map((day) => day.format(inputFormat)));
       });
     }
 
