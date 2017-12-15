@@ -2,6 +2,8 @@
 'use strict';
 
 const path = require('path');
+const fastbootTransform = require('fastboot-transform');
+const momentRange = 'moment-range.js';
 
 module.exports = {
   name: 'calendar-picker',
@@ -10,10 +12,20 @@ module.exports = {
     return true;
   },
 
-  included() {
-    this._super(...arguments);
+  options: {
+    nodeAssets: {
+      'moment-range': {
+        vendor: {
+          include: [`dist/${momentRange}`],
+          processTree: input => fastbootTransform(input)
+        }
+      }
+    }
+  },
 
-    let momentRangePath = path.normalize(this.nodeModulesPath + '/moment-range/dist/');
-    this.import(path.join(momentRangePath, 'moment-range.js'));
+  included() {
+    this._super.included.apply(this, arguments);
+    this.import(`vendor/moment-range/dist/${momentRange}`);
   }
+
 };
