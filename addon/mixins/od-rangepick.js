@@ -223,7 +223,7 @@ export default Mixin.create({
 
       if(startRangeCenter && startRangeCenter.isValid()) {
         calendars.forEach((calendar) => {
-          calendar.set('center', calendar.get('center').clone().add(type, amount));
+          calendar.set('center', calendar.get('center').clone().add(amount, type));
         });
 
         this.set('monthRange', moment.range(calendars.get('firstObject.center'), calendars.get('lastObject.center')));

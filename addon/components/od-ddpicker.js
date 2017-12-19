@@ -18,13 +18,24 @@ export default Component.extend(ODRangePick, {
   matchTriggerWidth: false,
   isDropdown: true,
 
+  selectDatesText: "Pick dates",
+  selectStartText: "Pick start",
+  selectEndText: "Pick end",
+
   'data-odcp-guid': oneWay('guid'),
 
   selectedDates: computed('start', 'end', function() {
-    let fromDate = moment(this.get('start'));
-    let toDate = moment(this.get('end'));
+    let fromDate = this.get('start');
+    let toDate = this.get('end');
 
-    return fromDate.isValid() && toDate.isValid() ? `${fromDate.format('MMM D, YYYY')} → ${toDate.format('MMM D, YYYY')}` : 'Trip Dates';
+    let { selectDatesText, selectStartText, selectEndText } = this.getProperties(
+      ['selectDatesText', 'selectStartText', 'selectEndText']
+    );
+
+    fromDate = fromDate && moment(fromDate).isValid() ? moment(fromDate).format('MMM D, YYYY') : null;
+    toDate = toDate && moment(toDate).isValid() ? moment(toDate).format('MMM D, YYYY') : null;
+
+    return !fromDate && !toDate ? selectDatesText : `${fromDate || selectStartText}  →  ${toDate || selectEndText}`;
   })
 
 });

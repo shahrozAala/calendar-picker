@@ -47,8 +47,12 @@ $day-size: 40px;
   opacity: 0.4;
 }
 
-.ember-power-calendar-week:first-of-type .ember-power-calendar-day, {
-  border-top: 1px solid $day-border-color;
+.ember-power-calendar-week:first-of-type .ember-power-calendar-day {
+  border-top: none;
+}
+
+.ember-power-calendar-week:last-of-type .ember-power-calendar-day {
+  border-bottom: none;
 }
 
 .ember-power-calendar-day--other-month {
@@ -170,7 +174,7 @@ $day-size: 40px;
 }
 
 .ember-power-calendar-weekdays {
-  border-bottom: 1px solid $gray800;
+  border-bottom: 1px solid $gray300;
   padding-bottom: 4px;
   margin-bottom: 16px;
   .ember-power-calendar-weekday {
@@ -178,6 +182,10 @@ $day-size: 40px;
     font-weight: bold;
     color: $gray800;
   }
+}
+
+.ember-power-calendar-nav-control {
+  background-color: $white;
 }
 
 .ember-power-calendar-nav-control:focus {
