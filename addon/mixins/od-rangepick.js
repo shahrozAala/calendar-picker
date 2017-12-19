@@ -2,7 +2,7 @@ import $ from 'jquery';
 import Mixin from '@ember/object/mixin';
 import { guidFor } from '@ember/object/internals';
 import EmberObject, { computed } from '@ember/object';
-import { next } from '@ember/runloop';
+import { run, next } from '@ember/runloop';
 import { isEmpty } from '@ember/utils';
 import { A, isArray } from '@ember/array';
 import { assert } from '@ember/debug';
@@ -48,7 +48,11 @@ export default Mixin.create({
 
   init() {
     this._super(...arguments);
-
+    
+    if(typeof FastBoot !== 'undefined') {
+      return;
+    }
+  
     this.calendars = [];
     this.monthRange = moment.range(null,null);
 
@@ -61,6 +65,10 @@ export default Mixin.create({
   didReceiveAttrs(attrs) {
     this._super(...arguments);
 
+    if(typeof FastBoot !== 'undefined') {
+      return;
+    }
+
     let _attrs = attrs || this.attrs;
     if (!_attrs) { return; }
 
@@ -72,7 +80,20 @@ export default Mixin.create({
 
   willDestroy() {
     this._super(...arguments);
+    
+    if(typeof FastBoot !== 'undefined') {
+      return;
+    }
+
     this._unregisterCalendar();
+  },
+
+  willRender() {
+    this._super(...arguments);
+
+    if(typeof FastBoot !== 'undefined') {
+      run(this, 'destroy');
+    }
   },
 
   range: computed('star', 'end', {

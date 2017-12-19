@@ -2,7 +2,6 @@
 'use strict';
 
 const path = require('path');
-const fastbootTransform = require('fastboot-transform');
 const momentRange = 'moment-range.js';
 
 module.exports = {
@@ -16,8 +15,7 @@ module.exports = {
     nodeAssets: {
       'moment-range': {
         vendor: {
-          include: [`dist/${momentRange}`],
-          processTree: input => fastbootTransform(input)
+          include: [`dist/${momentRange}`]
         }
       }
     }
