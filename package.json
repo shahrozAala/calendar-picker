@@ -1,6 +1,6 @@
 {
   "name": "@outdoorsyco/calendar-picker",
-  "version": "0.9.9",
+  "version": "1.0.0",
   "description": "Outdoorsy's advanced calendar-datepicker, based on ember-power-calendar and ember-simple-dropdown",
   "keywords": [
     "ember-addon"
@@ -30,7 +30,6 @@
     "ember-moment": "^7.4.1",
     "ember-power-calendar": "^0.6.2",
     "ember-responsive": "^2.0.5",
-    "ember-svg-jar": "github:kiwiupover/ember-svg-jar#6d19724c363b1dfd10eecf180779b55e59a9c28e",
     "fastboot-transform": "^0.1.1",
     "moment-range": "^3.1.0"
   },

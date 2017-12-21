@@ -59,6 +59,7 @@
 
 .od-ddpicker-trigger-custom > .form-control:focus {
   box-shadow: none;
+  outline: 0;
 }
 
 .od-ddpicker-trigger-custom > .form-control[readonly] {
@@ -122,7 +123,7 @@
     .od-ddpicker-nav-left {
       width: 52px;
       height: 51px;
-      padding: 0 0 0 5px;
+      padding: 0 0 1px 8px;
       flex-shrink: 0;
     }
 
@@ -138,7 +139,7 @@
     .od-ddpicker-nav-right {
       height: 51px;
       font-size: 16px;
-      padding: 0 20px 1px 0;
+      padding: 0 16px 0px 0;
       flex-shrink: 0;
     }
   }

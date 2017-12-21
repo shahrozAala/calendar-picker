@@ -185,7 +185,7 @@ $day-size: 40px;
 }
 
 .ember-power-calendar-nav-control {
-  background-color: $white;
+  background-color: transparent;
 }
 
 .ember-power-calendar-nav-control:focus {
@@ -241,5 +241,42 @@ $day-size: 40px;
   }
   &.ember-basic-dropdown-content--above.ember-basic-dropdown--transitioning-out {
     animation: drop-fade-above .15s reverse;
+  }
+}
+
+// icons
+.od-ddpicker-content,
+.od-calendars {
+  .svg-close {
+    display: flex;
+    width: 32px;
+    height: 32px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-image: url(../calendar-picker/icons/close.svg);
+  }
+  .svg-arrow {
+    display: flex;
+    width: 32px;
+    height: 32px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-image: url(../calendar-picker/icons/arrow-up.svg);
+
+    &.svg-arrow-48 {
+      background-size: cover;
+      width: 48px;
+      height: 48px;
+    }
+
+    &.svg-arrow-right {
+      transform: rotate(90deg);
+    }
+    &.svg-arrow-left {
+      transform: rotate(-90deg);
+    }
+    &.svg-arrow-down {
+      transform: rotate(180deg);
+    }
   }
 }

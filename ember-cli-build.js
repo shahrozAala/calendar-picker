@@ -4,26 +4,7 @@
 const EmberAddon = require('ember-cli/lib/broccoli/ember-addon');
 
 module.exports = function(defaults) {
-  let app = new EmberAddon(defaults, {
-    svgJar: {
-      strategy: ['inline'],
-      sourceDirs: ['public/icons'],
-      stripPath: false,
-
-      optimizer : {
-        plugins: [
-          { addClassesToSVGElement: true },
-          { removeUselessStrokeAndFill: true },
-          { removeTitle: true }
-        ]
-      },
-
-      viewer: {
-        enabled: true,
-        embed: true
-      }
-    }
-  });
+  let app = new EmberAddon(defaults, {});
 
   /*
     This build file specifies the options for the dummy test app of this
