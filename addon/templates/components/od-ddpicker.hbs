@@ -26,9 +26,9 @@
   {{#dd.content dropdown=dd defaultClass="od-ddpicker-content slide-fade"}}
     {{#if media.isMobile}}
       <div class="od-ddpicker-mobile-header">
-        <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" disabled={{disableNavBack}} onclick={{action dd.actions.close}}>{{svg-jar "close" class='size-32'}}</button>
+        <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" onclick={{action dd.actions.close}}>{{svg-jar "close" class='size-32'}}</button>
         <div class="od-ddpicker-mobile-header-title">{{selectedDates}}</div>
-        <button class="ember-power-calendar-nav-control od-ddpicker-nav-right" disabled={{disableNavForth}} onclick={{action 'reset'}}>Reset</button>
+        <button class="ember-power-calendar-nav-control od-ddpicker-nav-right" onclick={{action 'reset'}}>Reset</button>
       </div>
     {{else}}
       <nav class="od-ddpicker-nav">

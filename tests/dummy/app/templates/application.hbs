@@ -8,7 +8,7 @@
   applyAction=(action "setDate")
   animateOnApply=true
   applyAfterRange=false
-  closeAfterApply=false
+  closeAfterApply=true
   closeAfterRange=true
   numberOfMonths=2
   minRange=3
@@ -18,10 +18,10 @@
   <form class="form-inline">
     <div class="form-group">
       {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger-custom"}}
-        <input class="form-control text-center" value={{if from (moment-format from 'DD-MM-YYYY')}} placeholder="Pick Up">
+        <input readonly=true class="form-control text-center" value={{if from (moment-format from 'DD-MM-YYYY')}} placeholder="Pick Up">
       {{/dd.trigger}}
       {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger-custom"}}
-        <input class="form-control text-center" value={{if to (moment-format to 'DD-MM-YYYY')}} placeholder="Drop Off">
+        <input readonly=true class="form-control text-center" value={{if to (moment-format to 'DD-MM-YYYY')}} placeholder="Drop Off">
       {{/dd.trigger}}
     </div>
   </form>

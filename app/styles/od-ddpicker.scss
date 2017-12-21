@@ -78,23 +78,51 @@
   padding: 8px 8px;
   position: absolute;
   font-size: 24px;
-  color: #464646;
+  color: $gray800;
   z-index: 999;
 }
 
 @media (max-width: 767px) {
+
+  $day-size: 48px;
+
+  .ember-power-calendar {
+    margin: $day-size / 3 auto;
+    min-width: $day-size * 7;
+    max-width: $day-size * 7;
+  }
+
+  .ember-power-calendar-day {
+    width: $day-size;
+    height: $day-size;
+    min-width: $day-size;
+    max-width: $day-size;
+  }
+
+  .ember-power-calendar-day.same-day-start {
+    &::before {
+      border-width: 0 0 $day-size $day-size;
+    }
+  }
+  
+  .ember-power-calendar-day.same-day-end {
+    &::before {
+      border-width: $day-size $day-size 0 0;
+    }
+  }
+    
   .od-ddpicker-mobile-header {
     display: flex;
     width: 100%;
     height: 52px;
-    border-bottom: 1px solid #CCC;
+    border-bottom: 1px solid $gray300;
     box-shadow: 0 1px 5px rgba(0,0,0,0.1);
     justify-content: space-between;
 
     .od-ddpicker-nav-left {
       width: 52px;
-      height: 52px;
-      padding-top: 4px;
+      height: 51px;
+      padding: 0 0 0 5px;
       flex-shrink: 0;
     }
 
@@ -108,10 +136,9 @@
     }
 
     .od-ddpicker-nav-right {
-      height: 52px;
-      padding-right: 20px;
+      height: 51px;
       font-size: 16px;
-      padding-bottom: 4px;
+      padding: 0 20px 1px 0;
       flex-shrink: 0;
     }
   }
@@ -121,6 +148,15 @@
     flex-shrink: 0;
     height: calc(100vh - 104px);
     overflow: auto;
+  }
+
+  .ember-power-calendar-nav-title {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .ember-power-calendar-weekdays .ember-power-calendar-weekday {
+    font-size: 12px;
   }
 
   .od-ddpicker-mobile-nav {
@@ -138,8 +174,39 @@
       align-items: center;
 
       &:last-of-type {
-        border-left: 1px solid #CCC;
+        border-left: 1px solid $gray300;
       }
+    }
+  }
+}
+
+
+@media (max-width: 767px) and (orientation: landscape) {
+
+  $day-size: 42px;
+
+  .ember-power-calendar {
+    margin: $day-size / 3 auto;
+    min-width: $day-size * 7;
+    max-width: $day-size * 7;
+  }
+
+  .ember-power-calendar-day {
+    width: $day-size;
+    height: $day-size;
+    min-width: $day-size;
+    max-width: $day-size;
+  }
+
+  .ember-power-calendar-day.same-day-start {
+    &::before {
+      border-width: 0 0 $day-size $day-size;
+    }
+  }
+  
+  .ember-power-calendar-day.same-day-end {
+    &::before {
+      border-width: $day-size $day-size 0 0;
     }
   }
 }
