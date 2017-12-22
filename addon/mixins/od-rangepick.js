@@ -110,10 +110,6 @@ export default Mixin.create({
 
   actions: {
 
-    onClose() {
-      return true;
-    },
-
     updateCenter(newCenter, calendar) {
       calendar.set('center', newCenter.moment);
       return false;
