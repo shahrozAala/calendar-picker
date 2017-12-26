@@ -1,7 +1,6 @@
 /* eslint-env node */
 'use strict';
 
-const path = require('path');
 const momentRange = 'moment-range.js';
 
 module.exports = {

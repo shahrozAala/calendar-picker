@@ -53,6 +53,6 @@ export default PowerCalendarRangeDays.extend({
     }
 
     return day;
-  },
+  }
 
 });
