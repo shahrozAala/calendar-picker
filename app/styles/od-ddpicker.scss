@@ -57,17 +57,21 @@
   outline: none;
 }
 
-.od-ddpicker-trigger-custom > .form-control:focus {
-  box-shadow: none;
-  outline: 0;
-}
+.od-ddpicker-trigger-custom > .form-control {
+  width: 100%;
 
-.od-ddpicker-trigger-custom > .form-control[readonly] {
-  background-color: $white;
-}
-
-.od-ddpicker-trigger-custom > .form-control[readonly]:hover {
-  cursor: pointer;
+  &:focus {
+    box-shadow: none;
+    outline: 0;
+  }
+  
+  &[readonly] {
+    background-color: $white;
+  }
+  
+  &[readonly]:hover {
+    cursor: pointer;
+  }
 }
 
 .od-ddpicker-nav {
