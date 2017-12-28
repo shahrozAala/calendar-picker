@@ -1,4 +1,3 @@
-import $ from 'jquery';
 import Mixin from '@ember/object/mixin';
 import { guidFor } from '@ember/object/internals';
 import EmberObject, { computed } from '@ember/object';
@@ -6,8 +5,8 @@ import { run, next } from '@ember/runloop';
 import { isEmpty } from '@ember/utils';
 import { A, isArray } from '@ember/array';
 import { assert } from '@ember/debug';
-import moment from 'moment';
 import { normalizeSRPSameDay } from 'calendar-picker/utils/cp-utils';
+import moment from 'moment';
 
 export default Mixin.create({
 
@@ -17,20 +16,13 @@ export default Mixin.create({
   rangeApplied: false,
   disabledRanges: [],
   specialRanges: [],
-  animateOnApply: false,
   useMomentInput: false,
   useMomentOutput: false,
   inputFormat: 'YYYY-MM-DD',
   outputFormat: 'YYYY-MM-DD',
   displayFormat: 'MMM D, YYYY',
-  animOptions: {
-    bgHex: '#428627',
-    colorHex: '#4a4a4a',
-    duration: 150
-  },
   closeAfterApply: false,
   closeAfterRange: true,
-  animateAfterApply: true,
   minDate: null,
   maxDate: moment().add(1, 'year'),
   applyAction: null,
@@ -48,11 +40,11 @@ export default Mixin.create({
 
   init() {
     this._super(...arguments);
-    
+
     if(typeof FastBoot !== 'undefined') {
       return;
     }
-  
+
     this.calendars = [];
     this.monthRange = moment.range(null,null);
 
@@ -80,7 +72,7 @@ export default Mixin.create({
 
   willDestroy() {
     this._super(...arguments);
-    
+
     if(typeof FastBoot !== 'undefined') {
       return;
     }
@@ -181,26 +173,9 @@ export default Mixin.create({
           if(this.get('closeAfterRange') && isEmpty(endDate)) {
             return;
           }
-          //ToDo: Improve by getting a real referece to the publicAPI
-          if(this.get('animateOnApply') && $.Velocity && $.Velocity.mock !== true){
-            let animOptions = this.get('animOptions');
-            assert('You need to pass a valid animOptions object',
-              animOptions && animOptions.bgHex && animOptions.colorHex && animOptions.duration
-            );
-            next(this, () => {
-              $('.od-ddpicker-content .ember-power-calendar-day--selected')
-                .not('.ember-power-calendar-day--range-start')
-                .not('.ember-power-calendar-day--range-end').velocity({
-                backgroundColor: animOptions.bgHex, color: animOptions.colorHex
-              }, animOptions.duration, { mobileHA: false }, () => {
-                this.get('childViews')[0].get('publicAPI.actions').close();
-              });
-            });
-          } else {
-            next(this, () => {
-              this.get('childViews')[0].get('publicAPI.actions').close();
-            });
-          }
+          next(this, () => {
+            this.get('childViews')[0].get('publicAPI.actions').close();
+          });
         }
       }
     },

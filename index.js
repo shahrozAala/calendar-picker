@@ -1,8 +1,6 @@
 /* eslint-env node */
 'use strict';
 
-const momentRange = 'moment-range.js';
-
 module.exports = {
   name: 'calendar-picker',
 
@@ -14,7 +12,10 @@ module.exports = {
     nodeAssets: {
       'moment-range': {
         vendor: {
-          include: [`dist/${momentRange}`]
+          include: [
+            'dist/moment-range.js',
+            'dist/moment-range.js.map'
+          ]
         }
       }
     }
@@ -22,7 +23,8 @@ module.exports = {
 
   included() {
     this._super.included.apply(this, arguments);
-    this.import(`vendor/moment-range/dist/${momentRange}`);
+    this.import('vendor/moment-range/dist/moment-range.js');
+    this.import('vendor/moment-range/dist/moment-range.js.map');
   }
 
 };

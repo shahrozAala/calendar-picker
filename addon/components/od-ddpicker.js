@@ -43,7 +43,7 @@ export default Component.extend(ODRangePick, {
   }),
 
   actions: {
-    
+
     onOpen() {
       if(typeof FastBoot === 'undefined' && this.get('mobileDevice')) {
         document.body.classList.add('od-dropdown-no-overflow');
@@ -51,7 +51,7 @@ export default Component.extend(ODRangePick, {
 
       return true;
     },
-    
+
     onClose() {
       if(typeof FastBoot === 'undefined' && this.get('mobileDevice')) {
         document.body.classList.remove('od-dropdown-no-overflow');
