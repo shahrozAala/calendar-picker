@@ -48,6 +48,7 @@ export default Component.extend(ODRangePick, {
     onOpen(publicApi, e) {
       if(typeof FastBoot === 'undefined' && this.get('mobileDevice')) {
         document.body.classList.add('od-dropdown-no-overflow');
+        // iOS fix for blinking cursor on top of modal
         this.set('triggerElement', e.target);
         e.target.disabled = true;
       }
@@ -55,7 +56,7 @@ export default Component.extend(ODRangePick, {
       return true;
     },
 
-    onClose(publicApi, e) {
+    onClose() {
       if(typeof FastBoot === 'undefined' && this.get('mobileDevice')) {
         document.body.classList.remove('od-dropdown-no-overflow');
         let triggerElement = this.get('triggerElement');
