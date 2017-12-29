@@ -27,6 +27,7 @@ export default Component.extend(ODRangePick, {
 
   'data-odcp-guid': oneWay('guid'),
   mobileDevice: or('media.isMobile', 'media.isTablet'),
+  triggerElement: null,
 
   selectedDates: computed('start', 'end', function() {
     let fromDate = this.get('start');
@@ -44,22 +45,28 @@ export default Component.extend(ODRangePick, {
 
   actions: {
 
-    onOpen() {
+    onOpen(publicApi, e) {
       if(typeof FastBoot === 'undefined' && this.get('mobileDevice')) {
         document.body.classList.add('od-dropdown-no-overflow');
+        this.set('triggerElement', e.target);
+        e.target.disabled = true;
       }
 
       return true;
     },
 
-    onClose() {
+    onClose(publicApi, e) {
       if(typeof FastBoot === 'undefined' && this.get('mobileDevice')) {
         document.body.classList.remove('od-dropdown-no-overflow');
+        let triggerElement = this.get('triggerElement');
+        if(triggerElement) {
+          triggerElement.disabled = false;
+        }
       }
 
       return true;
     }
 
-  }
+  },
 
 });
