@@ -19,7 +19,7 @@ $maxHeight: (280px + $day-size * 12);
     display: flex;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 812px) {
     left: 0 !important;
     top: 0 !important;
     width: 100%;
@@ -42,14 +42,14 @@ $maxHeight: (280px + $day-size * 12);
     }
   }
 
-  @media (min-width: 568px) and (max-width: 767px) and (orientation: landscape) {
+  @media (min-width: 568px) and (max-width: 812px) and (orientation: landscape) {
     .od-ddpicker-container {
       flex-direction: row;
       justify-content: center;
     }
   }
 
-  @media (max-width: 767px) and (min-height: #{$maxHeight}) {
+  @media (max-width: 812px) and (min-height: #{$maxHeight}) {
     .od-ddpicker-container {
       max-height: $maxHeight;
     }
@@ -97,7 +97,7 @@ $maxHeight: (280px + $day-size * 12);
   z-index: 999;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 813px) {
 
   $day-size: 48px;
 
@@ -162,8 +162,10 @@ $maxHeight: (280px + $day-size * 12);
   .od-ddpicker-container {
     flex: 1 0 auto;
     flex-shrink: 0;
-    height: calc(100vh - 104px);
-    overflow: auto;
+    height: calc(100vh - 52px);
+    overflow-y: scroll;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 100px;
   }
 
   .ember-power-calendar-nav-title {
@@ -177,6 +179,9 @@ $maxHeight: (280px + $day-size * 12);
 
   .od-ddpicker-mobile-nav {
     display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
     height: 52px;
     width: 100%;
     background-color: $white;
@@ -197,7 +202,7 @@ $maxHeight: (280px + $day-size * 12);
 }
 
 
-@media (max-width: 767px) and (orientation: landscape) {
+@media (max-width: 812px) and (orientation: landscape) {
 
   $day-size: 42px;
 
@@ -205,6 +210,9 @@ $maxHeight: (280px + $day-size * 12);
     margin: $day-size / 3 auto;
     min-width: $day-size * 7;
     max-width: $day-size * 7;
+    height: 100%;
+    margin-bottom: 52px;
+    box-sizing: content-box;
   }
 
   .ember-power-calendar-day {

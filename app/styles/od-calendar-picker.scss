@@ -6,7 +6,7 @@ $day-size: 40px;
   min-width: $day-size * 7;
   max-width: $day-size * 7;
 
-  @media (max-width: 667px) and (orientation: portrait){
+  @media (max-width: 812px) and (orientation: portrait){
     margin: 15px auto;
   }
 }
@@ -22,7 +22,7 @@ $day-size: 40px;
   font-weight: bold;
   border-bottom: 1px solid $day-border-color;
 
-  @media (max-width: 667px) and (orientation: portrait) {
+  @media (max-width: 812px) and (orientation: portrait) {
     width: calc(100% / 7);
     max-width: calc(100% / 7);
   }
