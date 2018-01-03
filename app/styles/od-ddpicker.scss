@@ -237,4 +237,5 @@ $maxHeight: (280px + $day-size * 12);
 
 .od-dropdown-no-overflow {
   overflow: hidden;
+  position: fixed;
 }
