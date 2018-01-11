@@ -42,28 +42,6 @@ export default Component.extend(ODRangePick, {
 
     return !fromDate && !toDate ? selectDatesText : `${fromDate || selectStartText}  →  ${toDate || selectEndText}`;
   }),
-/* 
-  didInsertElement() {
-    this._super(...arguments);
-    let inputElements = this.element.querySelectorAll('input');
-    for(let i=0; i<inputElements.length; i++) {
-      inputElements[i].addEventListener('focus', () => {
-        this.childViews[0].publicAPI.actions.open();
-      });
-    }
-  },
-
-  willDestroyElement() {
-    this._super(...arguments);
-    let inputElements = this.element.querySelectorAll('input');
-    for(let i=0; i<inputElements.length; i++) {
-      inputElements[0].removeEventListener('focus');
-    }
-  }, */
-
-  focusIn() {
-    this.childViews[0].publicAPI.actions.open();
-  },
 
   actions: {
 
@@ -91,6 +69,6 @@ export default Component.extend(ODRangePick, {
       return true;
     }
 
-  },
+  }
 
 });
