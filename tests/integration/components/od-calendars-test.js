@@ -13,3 +13,8 @@ test('it renders', function(assert) {
   this.render(hbs`{{od-calendars}}`);
   assert.notEqual(this.$().text().trim(), '');
 });
+
+test('it can handle null date range', function(assert) {
+  this.render(hbs`{{od-calendars specialRanges=null}}`);
+  assert.notEqual(this.$().text().trim(), '');
+});

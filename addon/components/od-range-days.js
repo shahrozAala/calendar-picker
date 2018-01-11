@@ -27,9 +27,9 @@ export default PowerCalendarRangeDays.extend({
 
     let inputFormat = this.get('inputFormat');
     let momentDay = moment(day.id, inputFormat).utc().startOf('day');
-
+    let specialRanges = this.get('specialRanges') || [];
     // Match a special range object
-    let sro = this.get('specialRanges').find((sp) => normalizeRange(sp.range).contains(momentDay));
+    let sro = specialRanges.find((sp) => normalizeRange(sp.range).contains(momentDay));
 
     if(sro) {
       day.name = sro.name;
