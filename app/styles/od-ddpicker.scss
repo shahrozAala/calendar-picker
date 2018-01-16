@@ -97,6 +97,12 @@ $maxHeight: (280px + $day-size * 12);
   z-index: 999;
 }
 
+@media (min-height: 869px) {
+  nav.od-ddpicker-mobile-nav {
+      position: relative;
+  }
+}
+
 @media (max-width: 813px) {
 
   $day-size: 48px;
