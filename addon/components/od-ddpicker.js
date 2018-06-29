@@ -5,6 +5,7 @@ import { inject as service } from '@ember/service';
 import ODRangePick from '../mixins/od-rangepick';
 import layout from '../templates/components/od-ddpicker';
 import moment from 'moment';
+import { assert } from '@ember/debug';
 
 export default Component.extend(ODRangePick, {
   layout,
@@ -47,10 +48,12 @@ export default Component.extend(ODRangePick, {
 
     onOpen(publicApi, e) {
       if(typeof FastBoot === 'undefined' && this.get('mobileDevice')) {
-        document.body.classList.add('od-dropdown-no-overflow');
         // iOS fix for blinking cursor on top of modal
-        this.set('triggerElement', e.target);
-        e.target.disabled = true;
+        document.body.classList.add('od-dropdown-no-overflow');
+        assert('Expects an event or element for mobile open to work', e);
+        let element = e.target ? e.target : e;
+        this.set('triggerElement', element);
+        element.disabled = true;
       }
 
       return true;
