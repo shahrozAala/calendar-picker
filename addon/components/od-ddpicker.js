@@ -47,7 +47,7 @@ export default Component.extend(ODRangePick, {
   actions: {
 
     onOpen(publicApi, e) {
-      if(typeof FastBoot === 'undefined' && this.get('mobileDevice')) {
+      if(typeof FastBoot === 'undefined' && this.get('mobileDevice') && e) {
         // iOS fix for blinking cursor on top of modal
         document.body.classList.add('od-dropdown-no-overflow');
         assert('Expects an event or element for mobile open to work', e);
@@ -60,7 +60,7 @@ export default Component.extend(ODRangePick, {
     },
 
     onClose() {
-      if(typeof FastBoot === 'undefined' && this.get('mobileDevice')) {
+      if(typeof FastBoot === 'undefined' && this.get('mobileDevice') && this.get('triggerElement')) {
         document.body.classList.remove('od-dropdown-no-overflow');
         // iOS fix for blinking cursor on top of modal
         let triggerElement = this.get('triggerElement');
