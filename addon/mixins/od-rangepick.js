@@ -174,7 +174,9 @@ export default Mixin.create({
             return;
           }
           next(this, () => {
-            this.get('childViews')[0].get('publicAPI.actions').close();
+            if (!(this.isDestroying || this.isDestroyed)) {
+              this.get('childViews')[0].get('publicAPI.actions').close();
+            }
           });
         }
       }
