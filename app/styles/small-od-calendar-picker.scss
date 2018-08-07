@@ -1,62 +1,64 @@
-$day-size: 28px;
+// $small-day-size: 28px;
 
 .od-ddpicker-small {
-  .od-ddpicker-content {
-    margin-left: 0;
-    margin-top: 0;
-  }
-  .ember-power-calendar {
-    margin: $day-size / 4;
-    min-width: $day-size * 7;
-    max-width: $day-size * 7;
-  }
-
-  .ember-power-calendar-day {
-    width: $day-size;
-    height: $day-size;
-    min-width: $day-size;
-    max-width: $day-size;
-    font-size: 12px;
-  }
-
-  .ember-power-calendar-weekdays {
-    margin-bottom: 8px;
-  }
-
-  .ember-power-calendar-day.same-day-start {
-    &::before {
-      border-width: 0 0 $day-size $day-size;
-    }
-  }
-  .ember-power-calendar-day.same-day-end {
-    &::before {
-      border-width: $day-size $day-size 0 0;
-    }
-  }
-
-  @media (max-width: 667px) and (orientation: portrait) {
-    .ember-power-calendar-day.same-day-start {
-      &::before {
-        border-width: 0 0 $day-size $day-size;
-      }
-    }
-
-    .ember-power-calendar-day.same-day-end {
-      &::before {
-        border-width: $day-size $day-size 0 0;
-      }
-    }
-  }
-
-  .same-day-start[disabled] {
-    &::before {
-      border-width: 0 0 $day-size $day-size;
-    }
-  }
-
-  .same-day-end[disabled] {
-    &::before {
-      border-width: $day-size $day-size 0 0;
-    }
-  }
+  // @media (min-width: 813px) {
+  //   .od-ddpicker-content {
+  //     margin-left: 0;
+  //     margin-top: 0;
+  //   }
+  //   .ember-power-calendar {
+  //     margin: $small-day-size / 4;
+  //     min-width: $small-day-size * 7;
+  //     max-width: $small-day-size * 7;
+  //   }
+  //
+  //   .ember-power-calendar-day {
+  //     width: $small-day-size;
+  //     height: $small-day-size;
+  //     min-width: $small-day-size;
+  //     max-width: $small-day-size;
+  //     font-size: 12px;
+  //   }
+  //
+  //   .ember-power-calendar-weekdays {
+  //     margin-bottom: 8px;
+  //   }
+  //
+  //   .ember-power-calendar-day.same-day-start {
+  //     &::before {
+  //       border-width: 0 0 $small-day-size $small-day-size;
+  //     }
+  //   }
+  //   .ember-power-calendar-day.same-day-end {
+  //     &::before {
+  //       border-width: $small-day-size $small-day-size 0 0;
+  //     }
+  //   }
+  //
+  //   @media (max-width: 667px) and (orientation: portrait) {
+  //     .ember-power-calendar-day.same-day-start {
+  //       &::before {
+  //         border-width: 0 0 $small-day-size $small-day-size;
+  //       }
+  //     }
+  //
+  //     .ember-power-calendar-day.same-day-end {
+  //       &::before {
+  //         border-width: $small-day-size $small-day-size 0 0;
+  //       }
+  //     }
+  //   }
+  //
+  //   .same-day-start[disabled] {
+  //     &::before {
+  //       border-width: 0 0 $small-day-size $small-day-size;
+  //     }
+  //   }
+  //
+  //   .same-day-end[disabled] {
+  //     &::before {
+  //       border-width: $small-day-size $small-day-size 0 0;
+  //     }
+  //   }
+  // }
 }

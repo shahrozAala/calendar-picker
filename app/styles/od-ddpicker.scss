@@ -1,4 +1,5 @@
-$maxHeight: 100vh;
+$maxHeight: (280px + $day-size * 12);
+// $maxHeight: 100vh;
 
 .od-ddpicker-content {
   border: 1px solid $gray50;
@@ -21,9 +22,11 @@ $maxHeight: 100vh;
 
   @media (max-width: 812px) {
     left: 0 !important;
-    top: -10px !important;
+    top: 0 !important;
+    // top: -10px !important;
     width: 100%;
-    height: 100vh;
+    height: 100%;
+    // height: 100vh;
     border: none;
     position: fixed;
     border-radius: 0;
@@ -168,7 +171,8 @@ $maxHeight: 100vh;
   .od-ddpicker-container {
     flex: 1 0 auto;
     flex-shrink: 0;
-    height: 100vh;
+    height: calc(100vh - 52px);
+    // height: 100vh;
     overflow-y: scroll;
     -webkit-overflow-scrolling: touch;
     padding-bottom: 100px;
