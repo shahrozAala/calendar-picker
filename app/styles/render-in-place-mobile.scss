@@ -1,0 +1,9 @@
+@media (max-width: 813px) {
+  .ember-basic-dropdown-content--in-place.od-ddpicker-content {
+    top: -10px !important;
+    height: 100vh;
+    .od-ddpicker-mobile-nav {
+      bottom: 0;
+    }
+  }
+}
