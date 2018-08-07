@@ -88,7 +88,7 @@ export default Mixin.create({
     }
   },
 
-  range: computed('star', 'end', {
+  range: computed('start', 'end', {
     get() {
       return {
         start: this.get('start'),
@@ -152,6 +152,10 @@ export default Mixin.create({
 
       this.set('isSelecting', false);
 
+      if (this.get('didSelect')) {
+        this.get('didSelect')(startDate, endDate);
+      }
+
       if(applyAction) {
         let applyAfterRange = this.get('applyAfterRange');
 
@@ -186,7 +190,6 @@ export default Mixin.create({
       let clearRange = { start: null, end: null };
       this.set('range', clearRange);
       this.setProperties(clearRange);
-
       return false;
     },
 

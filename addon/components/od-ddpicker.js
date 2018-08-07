@@ -56,6 +56,10 @@ export default Component.extend(ODRangePick, {
         element.disabled = true;
       }
 
+      if (this.get('willOpen')) {
+        this.get('willOpen')();
+      }
+
       return true;
     },
 
@@ -67,6 +71,10 @@ export default Component.extend(ODRangePick, {
         if(triggerElement) {
           triggerElement.disabled = false;
         }
+      }
+
+      if (this.get('didClose')) {
+        this.get('didClose')();
       }
 
       return true;
