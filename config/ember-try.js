@@ -52,14 +52,6 @@ module.exports = function() {
           }
         },
         {
-          name: 'ember-canary',
-          npm: {
-            devDependencies: {
-              'ember-source': urls[2]
-            }
-          }
-        },
-        {
           name: 'ember-default',
           npm: {
             devDependencies: {}

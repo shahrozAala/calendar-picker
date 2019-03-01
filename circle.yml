@@ -75,13 +75,6 @@ jobs:
       - *restore_node_modules
       - run: node_modules/.bin/ember try:one ember-beta --skip-cleanup
 
-  test-canary:
-    <<: *container_config
-    steps:
-      - *restore_repo
-      - *restore_node_modules
-      - run: node_modules/.bin/ember try:one ember-canary --skip-cleanup
-
   test-default:
     <<: *container_config
     steps:
@@ -138,10 +131,6 @@ workflows:
             - checkout_code
 
       - test-beta:
-          requires:
-            - checkout_code
-
-      - test-canary:
           requires:
             - checkout_code
 
