@@ -35,10 +35,9 @@ jobs:
       - run: ssh-keyscan github.com >> ~/.ssh/known_hosts
       - run: git config user.email "$BOT_GH_EMAIL" > /dev/null 2>&1
       - run: git config user.name "$BOT_GH_NAME" > /dev/null 2>&1
-      - run: npm --version
-      - run: npm ci
+      - run: yarn install
       - save_cache:
-          key: v1-dependencies-{{ checksum "package.json" }}
+          key: v1-dependencies-{{ checksum "yarn.lock" }}
           paths:
             - node_modules
 
@@ -74,13 +73,6 @@ jobs:
       - *restore_repo
       - *restore_node_modules
       - run: node_modules/.bin/ember try:one ember-beta --skip-cleanup
-
-  test-canary:
-    <<: *container_config
-    steps:
-      - *restore_repo
-      - *restore_node_modules
-      - run: node_modules/.bin/ember try:one ember-canary --skip-cleanup
 
   test-default:
     <<: *container_config
@@ -138,10 +130,6 @@ workflows:
             - checkout_code
 
       - test-beta:
-          requires:
-            - checkout_code
-
-      - test-canary:
           requires:
             - checkout_code
 
