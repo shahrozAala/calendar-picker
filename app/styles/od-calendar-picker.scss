@@ -253,7 +253,7 @@ $day-size: 40px;
     height: 32px;
     background-repeat: no-repeat;
     background-position: center center;
-    background-image: url(../calendar-picker/icons/close.svg);
+    background-image: url(/calendar-picker/icons/close.svg);
   }
   .svg-arrow {
     display: flex;
@@ -261,7 +261,7 @@ $day-size: 40px;
     height: 32px;
     background-repeat: no-repeat;
     background-position: center center;
-    background-image: url(../calendar-picker/icons/arrow-up.svg);
+    background-image: url(/calendar-picker/icons/arrow-up.svg);
 
     &.svg-arrow-48 {
       background-size: cover;
