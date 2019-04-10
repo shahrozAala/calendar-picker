@@ -140,7 +140,6 @@ workflows:
             - test-lts-2.12
             - test-lts-2.16
             - test-lts-2.18
-            - test-beta
           filters:
             branches:
               only: master
