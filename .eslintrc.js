@@ -4,6 +4,7 @@ module.exports = {
     ecmaVersion: 2017,
     sourceType: 'module'
   },
+  plugins: ['ember-rules'],
   extends: 'eslint:recommended',
   env: {
     browser: true

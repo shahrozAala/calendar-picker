@@ -13,14 +13,13 @@ $day-size: 40px;
 
 .ember-power-calendar-day {
   position: relative;
-  color: $gray800;
+  color: $gray900;
   width: $day-size;
   height: $day-size;
   min-width: $day-size;
   max-width: $day-size;
   font-size: 14px;
-  font-weight: bold;
-  border-bottom: 1px solid $day-border-color;
+  font-weight: 500;
 
   @media (max-width: 812px) and (orientation: portrait) {
     width: calc(100% / 7);
@@ -35,16 +34,12 @@ $day-size: 40px;
 .ember-power-calendar-day:hover:not(.ember-power-calendar-day--selected, .special-day),
 .ember-power-calendar-day.same-day-start:hover,
 .ember-power-calendar-day.same-day-end:hover {
-  background-color: $gray50;
+  background-color: $gray100;
 }
 
 .ember-power-calendar-day:hover.ember-power-calendar-day--selected.same-day-start,
 .ember-power-calendar-day:hover.ember-power-calendar-day--selected.same-day-end {
   background-color: $primary-color;
-}
-
-.ember-power-calendar-day:disabled {
-  opacity: 0.4;
 }
 
 .ember-power-calendar-week:first-of-type .ember-power-calendar-day {
@@ -62,7 +57,7 @@ $day-size: 40px;
 
 .ember-power-calendar-day--selected {
   background-color: $selected-day-color;
-  color: $gray800;
+  color: $gray900;
 }
 
 .ember-power-calendar-day--selected.same-day-start,
@@ -81,7 +76,7 @@ $day-size: 40px;
 .same-day-end {
   background: $transparent;
   position: relative;
-  color: $gray800;
+  color: $gray900;
 
   &::before {
     content: '';
@@ -133,7 +128,7 @@ $day-size: 40px;
 .ember-power-calendar-day[disabled]:not(.special-day),
 .ember-power-calendar-day[disabled]:not(.same-day-start)
 .ember-power-calendar-day[disabled]:not(.same-day-end) {
-  background-color: $gray50;
+  background-color: $gray100;
   color: $gray600;
 }
 
@@ -141,7 +136,7 @@ $day-size: 40px;
   background-color: $white;
   &::before {
     border-width: 0 0 $day-size $day-size;
-    border-color: $transparent $transparent $gray50 $transparent;
+    border-color: $transparent $transparent $gray100 $transparent;
   }
 }
 
@@ -149,7 +144,7 @@ $day-size: 40px;
   background-color: $white;
   &::before {
     border-width: $day-size $day-size 0 0;
-    border-color: $gray50 $transparent $transparent $transparent;
+    border-color: $gray100 $transparent $transparent $transparent;
   }
 }
 
@@ -180,7 +175,7 @@ $day-size: 40px;
   .ember-power-calendar-weekday {
     font-size: 14px;
     font-weight: bold;
-    color: $gray800;
+    color: $gray900;
   }
 }
 

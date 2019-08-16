@@ -37,6 +37,7 @@ export default Mixin.create({
   daysComponent: 'od-range-days',
   calendarStyle: null,
   readonly: false,
+  updateCenter: true,  // opens the calendar to the first day of the selected range, regardless of current date
 
   init() {
     this._super(...arguments);
@@ -228,18 +229,34 @@ export default Mixin.create({
       return;
     }
 
-    let startMonthDate = startMonth.startOf('month');
-    let endMonthDate = startMonth.clone().add(numberOfMonths -1, 'month');
+    if (!this.get('updateCenter')) {
+      let staticCenterStartDate = minDate.startOf('month');
+      let staticCenterEndDate = minDate.clone().add(numberOfMonths - 1, 'month');
+      let staticCenterRange = moment().range(staticCenterStartDate, staticCenterEndDate);
 
-    let monthRange = moment().range(startMonthDate, endMonthDate);
+      this.set('monthRange', staticCenterRange);
 
-    this.set('monthRange', monthRange);
+      // use month range of minDate and # of months
+      for (let month of staticCenterRange.by('months')) {
+        calendars.pushObject(EmberObject.create({
+          center: month,
+          ref: null
+        }));
+      }
+    } else {
+      let startMonthDate = startMonth.startOf('month');
+      let endMonthDate = startMonth.clone().add(numberOfMonths -1, 'month');
 
-    for (let month of monthRange.by('months')) {
-      calendars.pushObject(EmberObject.create({
-        center: month,
-        ref: null
-      }));
+      let monthRange = moment().range(startMonthDate, endMonthDate);
+
+      this.set('monthRange', monthRange);
+
+      for (let month of monthRange.by('months')) {
+        calendars.pushObject(EmberObject.create({
+          center: month,
+          ref: null
+        }));
+      }
     }
 
     this.set('calendars', calendars);

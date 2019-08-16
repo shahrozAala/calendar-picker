@@ -1,15 +1,13 @@
 $primary-color: #428627;
-$red-color: #D0011B;
 
 $white: #ffffff;
-$gray50: #F2F2F2;
-$gray300: #D8D8D8;
-$gray600: #868581;
-$gray800: #4a4a4a;
 $black: #212121;
+$gray100: #f6f7f9;
+$gray300: #d0d6dc;
+$gray600: #89949f;
+$gray900: #373b3f;
 
 $transparent: hsla(0, 0%, 0%, 0);
 
-$selected-day-color: rgba($primary-color, .25);
-$special-day-color: lighten($red-color, 35);
-$day-border-color:  rgba(0,0,0,.05);
+$selected-day-color: #d1f2c4;
+$special-day-color: #ea3e44;

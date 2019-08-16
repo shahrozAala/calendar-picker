@@ -27,4 +27,7 @@
       }}
     {{/power-calendar-range}}
   {{/each}}
+
+  {{yield (hash addMoreMonths=(action "addMoreMonths"))}}
+
 </div>
