@@ -136,7 +136,6 @@ workflows:
       - deploy_master:
           requires:
             - test-default
-            - test-release
             - test-lts-2.12
             - test-lts-2.16
             - test-lts-2.18
