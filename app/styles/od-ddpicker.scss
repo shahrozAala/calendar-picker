@@ -6,6 +6,7 @@ $maxHeight: (280px + $day-size * 12);
   box-shadow: 0 0 8px rgba(0,0,0,0.1);
   background-color: rgba(0,0,0,.8);
 
+
   &.ember-basic-dropdown-content--below {
     margin-top: 8px;
   }
@@ -34,6 +35,7 @@ $maxHeight: (280px + $day-size * 12);
 
     .od-ddpicker-container {
       flex-direction: column;
+      width: 100vw;
     }
 
     &.ember-basic-dropdown-content--below,
