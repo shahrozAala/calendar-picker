@@ -134,7 +134,7 @@ export default Mixin.create({
         let selectedRange = moment.range(date.moment.start, date.moment.end);
 
         let disabledSpecialRanges = specialRanges ? specialRanges.filter((sro) =>
-          normalizeSRPSameDay(sro).intersect(selectedRange)
+          sro.isDisabled && normalizeSRPSameDay(sro).intersect(selectedRange)
         ) : null;
 
         let disabledRangesBetween = disabledRanges ? disabledRanges.filter((disabledRange) =>

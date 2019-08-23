@@ -24,7 +24,9 @@
       </div>
     </form>
   {{/if}}
-  {{#dd.content dropdown=dd defaultClass="od-ddpicker-content slide-fade"}}
+  {{#dd.content
+    dropdown=dd
+    defaultClass=(concat "od-ddpicker-content slide-fade " @classNames)}}
     {{#if media.isMobile}}
       <div class="od-ddpicker-mobile-header">
         <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" onclick={{action dd.actions.close}}><div class="svg-close"></div></button>
