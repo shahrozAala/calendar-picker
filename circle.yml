@@ -81,27 +81,6 @@ jobs:
       - *restore_node_modules
       - run: node_modules/.bin/ember try:one ember-default --skip-cleanup
 
-  test-lts-2.12:
-    <<: *container_config
-    steps:
-      - *restore_repo
-      - *restore_node_modules
-      - run: node_modules/.bin/ember try:one ember-lts-2.12 --skip-cleanup
-
-  test-lts-2.16:
-    <<: *container_config
-    steps:
-      - *restore_repo
-      - *restore_node_modules
-      - run: node_modules/.bin/ember try:one ember-lts-2.16 --skip-cleanup
-
-  test-lts-2.18:
-    <<: *container_config
-    steps:
-      - *restore_repo
-      - *restore_node_modules
-      - run: node_modules/.bin/ember try:one ember-lts-2.18 --skip-cleanup
-
 workflows:
   version: 2
 
