@@ -2,7 +2,7 @@ version: 2.0
 references:
   container_config: &container_config
     docker:
-      - image: jheth/circleci-node10-browsers-npm61
+      - image: circleci/node:10.15-browsers
         environment:
           JOBS: 2
     working_directory: ~/calendar-picker
