@@ -1,24 +1,25 @@
-import { moduleForComponent, test } from 'ember-qunit';
+import { module, test } from 'qunit';
+import { render } from '@ember/test-helpers';
 import hbs from 'htmlbars-inline-precompile';
+import { setupRenderingTest } from 'ember-qunit';
 
-moduleForComponent('od-day-button', 'Integration | Component | od-day-button', {
-  integration: true
-});
+module('Integration | Component | od-day-button', function(hooks) {
+  setupRenderingTest(hooks);
 
-test('it renders', function(assert) {
-  // Set any properties with this.set('myProperty', 'value');
-  // Handle any actions with this.on('myAction', function(val) { ... });
+  test('it renders', async function(assert) {
+    await render(hbs`
+      {{od-day-button}}
+    `);
 
-  this.render(hbs`{{od-day-button}}`);
+    assert.dom(this.element).doesNotContainText();
 
-  assert.equal(this.$().text().trim(), '');
+    await render(hbs`
+      {{#od-day-button}}
+        template block text
+      {{/od-day-button}}
+    `);
 
-  // Template block usage:
-  this.render(hbs`
-    {{#od-day-button}}
-      template block text
-    {{/od-day-button}}
-  `);
+    assert.dom(this.element).includesText('template block text');
+  });
 
-  assert.equal(this.$().text().trim(), 'template block text');
 });

@@ -17,8 +17,8 @@ references:
   restore_node_modules: &restore_node_modules
     restore_cache:
       keys:
-        - v1-dependencies-{{ checksum "package.json" }}
-        - v1-dependencies
+        - v2-dependencies-{{ checksum "package.json" }}
+        - v2-dependencies
 
 jobs:
   checkout_code:
@@ -37,7 +37,7 @@ jobs:
       - run: git config user.name "$BOT_GH_NAME" > /dev/null 2>&1
       - run: yarn install
       - save_cache:
-          key: v1-dependencies-{{ checksum "yarn.lock" }}
+          key: v2-dependencies-{{ checksum "yarn.lock" }}
           paths:
             - node_modules
 
@@ -96,18 +96,6 @@ workflows:
           requires:
             - checkout_code
 
-      - test-lts-2.12:
-          requires:
-            - checkout_code
-
-      - test-lts-2.16:
-          requires:
-            - checkout_code
-
-      - test-lts-2.18:
-          requires:
-            - checkout_code
-
       - test-beta:
           requires:
             - checkout_code
@@ -115,9 +103,7 @@ workflows:
       - deploy_master:
           requires:
             - test-default
-            - test-lts-2.12
-            - test-lts-2.16
-            - test-lts-2.18
+
           filters:
             branches:
               only: master

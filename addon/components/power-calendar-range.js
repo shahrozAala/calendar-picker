@@ -4,7 +4,7 @@ import { computed } from '@ember/object';
 import { htmlSafe } from '@ember/string';
 
 export default PowerCalendarRange.extend({
-
+  tagName: 'div',
   attributeBindings: ['style'],
 
   style: computed('calendarStyle', function() {

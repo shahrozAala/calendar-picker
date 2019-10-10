@@ -5,6 +5,7 @@ import PowerCalendarRangeDays from 'ember-power-calendar/components/power-calend
 import { normalizeRange } from 'calendar-picker/utils/cp-utils';
 
 export default PowerCalendarRangeDays.extend({
+  tagName: 'div',
   layout,
 
   disabledDates: computed('disabledRanges.[]', function() {

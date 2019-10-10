@@ -1,20 +1,29 @@
-import { moduleForComponent, test } from 'ember-qunit';
-import hbs from 'htmlbars-inline-precompile';
 import moment from 'moment';
+import { module, test } from 'qunit';
+import { render } from '@ember/test-helpers';
+import hbs from 'htmlbars-inline-precompile';
+import { setupRenderingTest } from 'ember-qunit';
 
-moduleForComponent('od-calendars', 'Integration | Component | od calendars', {
-  integration: true,
-  before() {
+module('Integration | Component | od calendars', function(hooks) {
+  setupRenderingTest(hooks);
+
+  hooks.beforeEach(function() {
     window['moment-range'].extendMoment(moment);
-  }
-});
+  });
 
-test('it renders', function(assert) {
-  this.render(hbs`{{od-calendars}}`);
-  assert.notEqual(this.$().text().trim(), '');
-});
+  test('it renders', async function(assert) {
+    await render(hbs`
+      {{od-calendars}}
+    `);
 
-test('it can handle null date range', function(assert) {
-  this.render(hbs`{{od-calendars specialRanges=null}}`);
-  assert.notEqual(this.$().text().trim(), '');
+    assert.dom(this.element).hasAnyText();
+  });
+
+  test('it can handle null date range', async function(assert) {
+    await render(hbs`
+      {{od-calendars specialRanges=null}}
+    `);
+
+    assert.dom(this.element).hasAnyText();
+  });
 });

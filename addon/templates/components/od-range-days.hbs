@@ -4,16 +4,13 @@
   {{/each}}
 </div>
 
-<div class="ember-power-calendar-day-grid" role="button" onkeydown={{action "onKeyDown" calendar}}>
+<div class="ember-power-calendar-day-grid" role="button">
   {{#each weeks key='id' as |week|}}
     <div class="ember-power-calendar-row ember-power-calendar-week" data-missing-days={{week.missingDays}}>
       {{#each week.days key='id' as |day|}}
-        {{od-day-button
-          day=day
-          click=(action calendar.actions.select day calendar)
-          focus=(action 'onFocusDay' day)
-          blur=(action 'onBlurDay')
-        }}
+        <OdDayButton
+          @day={{day}}
+          {{on "click" (fn calendar.actions.select day calendar)}} />
       {{/each}}
     </div>
   {{/each}}

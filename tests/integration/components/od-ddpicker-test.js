@@ -1,15 +1,21 @@
-import { moduleForComponent, test } from 'ember-qunit';
-import hbs from 'htmlbars-inline-precompile';
 import moment from 'moment';
+import { module, test } from 'qunit';
+import { render } from '@ember/test-helpers';
+import hbs from 'htmlbars-inline-precompile';
+import { setupRenderingTest } from 'ember-qunit';
 
-moduleForComponent('od-ddpicker', 'Integration | Component | od ddpicker', {
-  integration: true,
-  before() {
+module('od-ddpicker', 'Integration | Component | od ddpicker', function(hooks) {
+  setupRenderingTest(hooks);
+
+  hooks.beforeEach(function() {
     window['moment-range'].extendMoment(moment);
-  }
-});
+  });
 
-test('it renders', function(assert) {
-  this.render(hbs`{{od-ddpicker}}`);
-  assert.equal(this.$().text().trim(), '');
+  test('it renders', async function(assert) {
+    await render(hbs`
+      {{od-ddpicker}}
+    `);
+
+    assert.dom(this.element).hasAnyText();
+  });
 });

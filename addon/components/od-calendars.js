@@ -6,6 +6,7 @@ import layout from '../templates/components/od-calendars';
 import moment from 'moment';
 
 export default Component.extend(ODRangePick, {
+  tagName: 'div',
   layout,
 
   classNames: ['od-calendars'],

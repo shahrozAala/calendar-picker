@@ -4,28 +4,27 @@
 </nav>
 <div class="od-calendars-container">
   {{#each calendars as |calendar|}}
-    {{#power-calendar-range
-      center=calendar.center
-      locale=locale
-      selected=range
-      exposeCalendar=calendar.ref
-      onCenterChange=(action (mut calendar.center))
-      minRange=minRange
-      daysComponent=daysComponent
-      onInsertElement=onInsertElement
-      onSelect=(action 'onSelect') as |cal|}}
+    <PowerCalendarRange
+      @center={{calendar.center}}
+      @locale={{locale}}
+      @selected={{this.range}}
+      @exposeCalendar={{calendar.ref}}
+      @onCenterChange={{action (mut calendar.center)}}
+      @minRange={{minRange}}
+      @daysComponent={{daysComponent}}
+      @onInsertElement={{onInsertElement}}
+      @onSelect={{action 'onSelect'}} as |cal|>
       <div class="ember-power-calendar-nav-title">
         {{moment-format cal.center 'MMMM YYYY'}}
       </div>
-      {{cal.days
-        minDate=minDate
-        maxDate=maxDate
-        inputFormat=inputFormat
-        showDaysAround=showDaysAround
-        disabledRanges=disabledRanges
-        specialRanges=specialRanges
-      }}
-    {{/power-calendar-range}}
+      <cal.Days
+        @minDate={{minDate}}
+        @maxDate={{maxDate}}
+        @inputFormat={{inputFormat}}
+        @showDaysAround={{showDaysAround}}
+        @disabledRanges={{disabledRanges}}
+        @specialRanges={{specialRanges}} />
+    </PowerCalendarRange>
   {{/each}}
 
   {{yield (hash addMoreMonths=(action "addMoreMonths"))}}
