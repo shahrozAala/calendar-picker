@@ -10,6 +10,7 @@ import { assert } from '@ember/debug';
 export default Component.extend(ODRangePick, {
   tagName: 'div',
   layout,
+  format: 'MMMM YYYY',
 
   media: service(),
 

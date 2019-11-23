@@ -8,6 +8,7 @@ import moment from 'moment';
 export default Component.extend(ODRangePick, {
   tagName: 'div',
   layout,
+  format: 'MMMM YYYY',
 
   classNames: ['od-calendars'],
   attributeBindings: [
