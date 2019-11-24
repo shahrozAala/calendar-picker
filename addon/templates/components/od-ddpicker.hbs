@@ -52,7 +52,7 @@
           @onInsertElement={{onInsertElement}}
           @onSelect={{action 'onSelect'}} as |cal|>
           <div class="ember-power-calendar-nav-title">
-            {{moment-format cal.center 'MMMM YYYY'}}
+            {{power-calendar-format-date cal.center this.format locale=cal.locale}}
           </div>
           <cal.Days
             @minDate={{minDate}}
