@@ -35,8 +35,8 @@
       </div>
     {{else}}
       <nav class="od-ddpicker-nav">
-        <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" disabled={{disableNavBack}} onclick={{action 'changeCenter' -1 'month'}}><div class="svg-arrow svg-arrow-left"></div></button>
-        <button class="ember-power-calendar-nav-control od-ddpicker-nav-right" disabled={{disableNavForth}} onclick={{action 'changeCenter' 1 'month'}}><div class="svg-arrow svg-arrow-right"></div></button>
+        <button type="button" class="ember-power-calendar-nav-control od-ddpicker-nav-left" disabled={{disableNavBack}} onclick={{action 'changeCenter' -1 'month'}}><div class="svg-arrow svg-arrow-left"></div></button>
+        <button type="button" class="ember-power-calendar-nav-control od-ddpicker-nav-right" disabled={{disableNavForth}} onclick={{action 'changeCenter' 1 'month'}}><div class="svg-arrow svg-arrow-right"></div></button>
       </nav>
     {{/if}}
     <div class="od-ddpicker-container">

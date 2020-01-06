@@ -1,6 +1,6 @@
 {
   "name": "@outdoorsyco/calendar-picker",
-  "version": "3.0.2",
+  "version": "3.0.3-beta.1",
   "description": "Outdoorsy's advanced calendar-datepicker, based on ember-power-calendar and ember-simple-dropdown",
   "keywords": [
     "ember-addon"
@@ -22,7 +22,7 @@
     "deploy": "npm run version:patch && npm run push:git",
     "deploy:ci": "npm run version:patchCI && npm run push:git",
     "version:patch": "npm version patch",
-    "version:patchCI": "npm version patch -m 'CI deploy so [skip ci]'",
+    "version:patchCI": "npm version patch -m 'CI deploy %s so [skip ci]'",
     "push:git": "git push --tags origin HEAD:master"
   },
   "dependencies": {
