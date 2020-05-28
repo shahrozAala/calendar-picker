@@ -20,11 +20,16 @@ $day-size: 40px;
   max-width: $day-size;
   font-size: 14px;
   font-weight: 500;
+  margin-bottom: 2px;
 
   @media (max-width: 812px) and (orientation: portrait) {
     width: calc(100% / 7);
     max-width: calc(100% / 7);
   }
+}
+
+.ember-power-calendar-day-grid {
+  min-height: calc(42px * 6);
 }
 
 .ember-power-calendar-row {
@@ -57,18 +62,21 @@ $day-size: 40px;
 
 .ember-power-calendar-day--selected {
   background-color: $selected-day-color;
-  color: $gray900;
+  color: $primary-color900;
+}
+
+.ember-power-calendar-day--selected:hover {
+  font-weight: inherit;
 }
 
 .ember-power-calendar-day--selected.same-day-start,
 .ember-power-calendar-day--selected.same-day-end {
   background-color: $primary-color;
-  color: $white;
 }
 
 .special-day {
   background-color: $special-day-color;
-  color: $white;
+  color: $gray500;
   opacity: 1 !important;
 }
 
@@ -129,11 +137,10 @@ $day-size: 40px;
 .ember-power-calendar-day[disabled]:not(.same-day-start)
 .ember-power-calendar-day[disabled]:not(.same-day-end) {
   background-color: $gray100;
-  color: $gray600;
+  color: $gray500;
 }
 
 .same-day-start[disabled] {
-  background-color: $white;
   &::before {
     border-width: 0 0 $day-size $day-size;
     border-color: $transparent $transparent $gray100 $transparent;
@@ -141,7 +148,6 @@ $day-size: 40px;
 }
 
 .same-day-end[disabled] {
-  background-color: $white;
   &::before {
     border-width: $day-size $day-size 0 0;
     border-color: $gray100 $transparent $transparent $transparent;
@@ -152,20 +158,29 @@ $day-size: 40px;
 .ember-power-calendar-day--selected.ember-power-calendar-day--range-end[disabled] {
   background-color: $primary-color;
   opacity: 1;
-  color: $white;
+  color: $primary-color900;
 }
 
 .ember-power-calendar-day--range-start,
 .ember-power-calendar-day--range-end {
   background-color: $primary-color;
-  color: $white;
+}
+
+.ember-power-calendar-day--range-start {
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+.ember-power-calendar-day--range-end {
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
 }
 
 .ember-power-calendar-nav-title {
-  font-weight: bold;
+  font-weight: 500;
   font-size: 16px;
   padding: 15px 0;
-  margin-top: -10px;
+  margin-top: -16px;
 }
 
 .ember-power-calendar-weekdays {
@@ -173,9 +188,10 @@ $day-size: 40px;
   padding-bottom: 4px;
   margin-bottom: 16px;
   .ember-power-calendar-weekday {
-    font-size: 14px;
-    font-weight: bold;
-    color: $gray900;
+    font-size: 12px;
+    font-weight: 500;
+    color: $gray800;
+    text-transform: uppercase;
   }
 }
 

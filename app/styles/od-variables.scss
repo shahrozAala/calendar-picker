@@ -1,13 +1,16 @@
-$primary-color: #428627;
+$primary-color: #ade8c4;
+$primary-color900: #1b544c;
 
 $white: #ffffff;
-$black: #212121;
-$gray100: #f6f7f9;
-$gray300: #d0d6dc;
-$gray600: #89949f;
-$gray900: #373b3f;
+$black: hsl(207, 6%, 23%);
+$gray100: hsl(220, 20%, 98%);
+$gray300: hsl(210, 14%, 84%);
+$gray500: hsl(208, 12%, 72%);
+$gray600: hsl(210, 10%, 58%);
+$gray800: hsl(210, 10%, 42%);
+$gray900: hsl(207, 6%, 23%);
 
 $transparent: hsla(0, 0%, 0%, 0);
 
-$selected-day-color: #d1f2c4;
-$special-day-color: #ea3e44;
+$selected-day-color: #ade8c4;
+$special-day-color: hsl(220, 20%, 98%);
