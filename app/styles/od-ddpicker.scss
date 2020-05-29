@@ -1,11 +1,11 @@
 $maxHeight: (280px + $day-size * 12);
 
 .od-ddpicker-content {
-  border: 1px solid $gray100;
-  border-radius: 3px;
-  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  border: 1px solid $gray200;
+  border-radius: 4px;
+  box-shadow: 0 10px 15px -3px hsla(207, 6%, 23%, 0.1), 0 4px 6px -2px hsla(207, 6%, 23%, 0.05);
   background-color: rgba(0,0,0,.8);
-
+  overflow: hidden;
 
   &.ember-basic-dropdown-content--below {
     margin-top: 8px;

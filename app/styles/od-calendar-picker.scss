@@ -76,8 +76,12 @@ $day-size: 40px;
 
 .special-day {
   background-color: $special-day-color;
-  color: $gray500;
+  color: $gray600;
   opacity: 1 !important;
+}
+
+.special-day[disabled] {
+  text-decoration: line-through;
 }
 
 .same-day-start,
@@ -137,7 +141,8 @@ $day-size: 40px;
 .ember-power-calendar-day[disabled]:not(.same-day-start)
 .ember-power-calendar-day[disabled]:not(.same-day-end) {
   background-color: $gray100;
-  color: $gray500;
+  color: $gray600;
+  text-decoration: line-through;
 }
 
 .same-day-start[disabled] {
