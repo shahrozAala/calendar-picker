@@ -6,18 +6,11 @@ import layout from '../templates/components/od-calendars';
 import moment from 'moment';
 
 export default Component.extend(ODRangePick, {
-  tagName: 'div',
+  tagName: '',
   layout,
   format: 'MMMM YYYY',
 
-  classNames: ['od-calendars'],
-  attributeBindings: [
-    'data-odcals-guid'
-  ],
-
   guid: null,
-
-  'data-odcals-guid': oneWay('guid'),
 
   actions: {
     addMoreMonths(monthsToAdd) {

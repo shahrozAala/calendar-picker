@@ -1,32 +1,47 @@
-<nav class="od-calendars-nav">
-  <button class="ember-power-calendar-nav-control od-calendars-nav-left" disabled={{disableNavBack}} onclick={{action 'changeCenter' -1 'month'}}><div class="svg-arrow svg-arrow-left"></div></button>
-  <button class="ember-power-calendar-nav-control od-calendars-nav-right" disabled={{disableNavForth}} onclick={{action 'changeCenter' 1 'month'}}><div class="svg-arrow svg-arrow-right"></div></button>
-</nav>
-<div class="od-calendars-container">
-  {{#each calendars as |calendar|}}
-    <PowerCalendarRange
-      @center={{calendar.center}}
-      @locale={{locale}}
-      @selected={{this.range}}
-      @exposeCalendar={{calendar.ref}}
-      @onCenterChange={{action (mut calendar.center)}}
-      @minRange={{minRange}}
-      @daysComponent={{daysComponent}}
-      @onInsertElement={{onInsertElement}}
-      @onSelect={{action 'onSelect'}} as |cal|>
-      <div class="ember-power-calendar-nav-title">
-        {{power-calendar-format-date cal.center this.format locale=cal.locale}}
-      </div>
-      <cal.Days
-        @minDate={{minDate}}
-        @maxDate={{maxDate}}
-        @inputFormat={{inputFormat}}
-        @showDaysAround={{showDaysAround}}
-        @disabledRanges={{disabledRanges}}
-        @specialRanges={{specialRanges}} />
-    </PowerCalendarRange>
-  {{/each}}
+<div class="od-calendars" data-odcals-guid={{this.guid}}>
+  <nav class="od-calendars-nav">
+    <button
+      class="ember-power-calendar-nav-control od-calendars-nav-left"
+      disabled={{disableNavBack}}
+      aria-label="previous month"
+      onclick={{action 'changeCenter' -1 'month'}}>
+      <div class="svg-arrow svg-arrow-left"></div>
+    </button>
+    <button
+      class="ember-power-calendar-nav-control od-calendars-nav-right"
+      disabled={{disableNavForth}}
+      aria-label="next month"
+      onclick={{action 'changeCenter' 1 'month'}}>
+      <div class="svg-arrow svg-arrow-right"></div>
+    </button>
+  </nav>
+  <div class="od-calendars-container">
+    {{#each calendars as |calendar index|}}
+      <PowerCalendarRange
+        @id={{concat this.guid '-' index}}
+        @center={{calendar.center}}
+        @locale={{locale}}
+        @selected={{this.range}}
+        @exposeCalendar={{calendar.ref}}
+        @onCenterChange={{action (mut calendar.center)}}
+        @minRange={{minRange}}
+        @daysComponent={{daysComponent}}
+        @onInsertElement={{onInsertElement}}
+        @onSelect={{action 'onSelect'}} as |cal|>
+        <div class="ember-power-calendar-nav-title">
+          {{power-calendar-format-date cal.center this.format locale=cal.locale}}
+        </div>
+        <cal.Days
+          @minDate={{minDate}}
+          @maxDate={{maxDate}}
+          @inputFormat={{inputFormat}}
+          @showDaysAround={{showDaysAround}}
+          @disabledRanges={{disabledRanges}}
+          @specialRanges={{specialRanges}} />
+      </PowerCalendarRange>
+    {{/each}}
 
-  {{yield (hash addMoreMonths=(action "addMoreMonths"))}}
+    {{yield (hash addMoreMonths=(action "addMoreMonths"))}}
 
+  </div>
 </div>

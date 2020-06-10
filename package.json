@@ -33,7 +33,7 @@
     "ember-cli-moment-shim": "^3.5.0",
     "ember-cli-node-assets": "^0.2.2",
     "ember-moment": "^7.4.1",
-    "ember-power-calendar": "^0.14.5",
+    "ember-power-calendar": "^0.16.0",
     "ember-power-calendar-moment": "^0.1.7",
     "ember-responsive": "^3.0.5",
     "moment": "^2.24.0",
