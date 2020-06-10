@@ -1,9 +1,8 @@
-import { oneWay } from '@ember/object/computed';
+import moment from 'moment';
 import EmberObject from '@ember/object';
 import Component from '@ember/component';
 import ODRangePick from '../mixins/od-rangepick';
 import layout from '../templates/components/od-calendars';
-import moment from 'moment';
 
 export default Component.extend(ODRangePick, {
   tagName: '',
