@@ -10,15 +10,15 @@ references:
   restore_repo: &restore_repo
     restore_cache:
       keys:
-        - v3-repo-{{ .Branch }}-{{ .Revision }}
-        - v3-repo-{{ .Branch }}
-        - v3-repo
+        - v1-repo-{{ .Branch }}-{{ .Revision }}
+        - v1-repo-{{ .Branch }}
+        - v1-repo
 
   restore_node_modules: &restore_node_modules
     restore_cache:
       keys:
-        - v3-dependencies-{{ checksum "package.json" }}
-        - v3-dependencies
+        - v1-dependencies-{{ checksum "package.json" }}
+        - v1-dependencies
 
 jobs:
   checkout_code:
@@ -27,7 +27,7 @@ jobs:
       - *restore_repo
       - checkout
       - save_cache:
-          key: v3-repo-{{ .Branch }}-{{ .Revision }}
+          key: v1-repo-{{ .Branch }}-{{ .Revision }}
           paths:
             - .
 
@@ -37,7 +37,7 @@ jobs:
       - run: git config user.name "$BOT_GH_NAME" > /dev/null 2>&1
       - run: yarn install
       - save_cache:
-          key: v3-dependencies-{{ checksum "yarn.lock" }}
+          key: v1-dependencies-{{ checksum "yarn.lock" }}
           paths:
             - node_modules
 
