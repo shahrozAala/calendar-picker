@@ -75,8 +75,7 @@ $day-size: 40px;
 }
 
 .special-day {
-  background-color: $special-day-color;
-  color: $gray600;
+  color: $gray500;
   opacity: 1 !important;
 }
 
@@ -107,56 +106,11 @@ $day-size: 40px;
   }
 }
 
-.ember-power-calendar-day.same-day-start {
-  &::before {
-    border-width: 0 0 $day-size $day-size;
-    border-color: $transparent $transparent $special-day-color $transparent;
-  }
-}
-
-.ember-power-calendar-day.same-day-end {
-  &::before {
-    border-width: $day-size $day-size 0 0;
-    border-color: $special-day-color $transparent $transparent $transparent;
-  }
-}
-
-@media (max-width: 667px) and (orientation: portrait) {
-  .ember-power-calendar-day.same-day-start {
-    &::before {
-      border-width: 0 0 $day-size $day-size;
-      border-color: $transparent $transparent $special-day-color $transparent;
-    }
-  }
-
-  .ember-power-calendar-day.same-day-end {
-    &::before {
-      border-width: $day-size $day-size 0 0;
-      border-color: $special-day-color $transparent $transparent $transparent;
-    }
-  }
-}
-
 .ember-power-calendar-day[disabled]:not(.special-day),
 .ember-power-calendar-day[disabled]:not(.same-day-start)
 .ember-power-calendar-day[disabled]:not(.same-day-end) {
-  background-color: $gray100;
-  color: $gray600;
+  color: $gray500;
   text-decoration: line-through;
-}
-
-.same-day-start[disabled] {
-  &::before {
-    border-width: 0 0 $day-size $day-size;
-    border-color: $transparent $transparent $gray100 $transparent;
-  }
-}
-
-.same-day-end[disabled] {
-  &::before {
-    border-width: $day-size $day-size 0 0;
-    border-color: $gray100 $transparent $transparent $transparent;
-  }
 }
 
 .ember-power-calendar-day--selected.ember-power-calendar-day--range-start[disabled],
