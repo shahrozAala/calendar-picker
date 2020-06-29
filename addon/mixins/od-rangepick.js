@@ -108,7 +108,7 @@ export default Mixin.create({
       return false;
     },
 
-    onSelect(date) {
+    onSelect(dropdown, date) {
       if(this.get('readonly')) { return; }
       let startDate = date.moment && date.moment.start ? date.moment.start : null;
       let endDate = date.moment && date.moment.end ? date.moment.end : null;
@@ -180,7 +180,7 @@ export default Mixin.create({
           }
           next(this, () => {
             if (!(this.isDestroying || this.isDestroyed)) {
-              this.get('childViews')[0].get('publicAPI.actions').close();
+              dropdown.actions.close();
             }
           });
         }
