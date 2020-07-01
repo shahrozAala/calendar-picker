@@ -108,7 +108,16 @@ export default Mixin.create({
       return false;
     },
 
-    onSelect(dropdown, date) {
+    onSelect() {
+      let dropdown, date;
+
+      if (arguments.length === 1) {
+        dropdown = arguments[0];
+        date = arguments[1];
+      } else {
+        date = arguments[0];
+      }
+
       if(this.get('readonly')) { return; }
       let startDate = date.moment && date.moment.start ? date.moment.start : null;
       let endDate = date.moment && date.moment.end ? date.moment.end : null;
