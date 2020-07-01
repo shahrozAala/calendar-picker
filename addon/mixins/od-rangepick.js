@@ -111,7 +111,7 @@ export default Mixin.create({
     onSelect() {
       let dropdown, date;
 
-      if (arguments.length === 1) {
+      if (arguments.length === 2) {
         dropdown = arguments[0];
         date = arguments[1];
       } else {
