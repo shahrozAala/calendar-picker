@@ -27,7 +27,7 @@
         @minRange={{minRange}}
         @daysComponent={{daysComponent}}
         @onInsertElement={{onInsertElement}}
-        @onSelect={{action 'onSelect'}} as |cal|>
+        @onSelect={{action 'onSelect' ''}} as |cal|>
         <div class="ember-power-calendar-nav-title">
           {{power-calendar-format-date cal.center this.format locale=cal.locale}}
         </div>
