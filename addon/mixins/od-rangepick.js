@@ -92,8 +92,8 @@ export default Mixin.create({
   range: computed('start', 'end', {
     get() {
       return {
-        start: this.start ? moment(this.start) : null,
-        end: this.end ? moment(this.end) : null
+        start: this.start ? moment(this.start.format()) : null,
+        end: this.end ? moment(this.end.format()) : null
       };
     },
     set(key, value) {
