@@ -308,7 +308,7 @@ export default Mixin.create({
     if (window) {
       delete window.__calendarPickers[this.get('guid')];
     }
-  }
+  },
 
   _formatDate(date) {
     if (typeof date.format === 'function') {
