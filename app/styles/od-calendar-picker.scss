@@ -88,6 +88,7 @@ $day-size: 40px;
   background: $transparent;
   position: relative;
   color: $gray900;
+  text-decoration: none;
 
   &::before {
     content: '';
@@ -123,6 +124,7 @@ $day-size: 40px;
 .ember-power-calendar-day--range-start,
 .ember-power-calendar-day--range-end {
   background-color: $primary-color;
+  text-decoration: none !important;
 }
 
 .ember-power-calendar-day--range-start {

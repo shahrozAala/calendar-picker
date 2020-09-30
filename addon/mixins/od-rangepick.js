@@ -92,8 +92,8 @@ export default Mixin.create({
   range: computed('start', 'end', {
     get() {
       return {
-        start: this.start ? moment(this.start) : null,
-        end: this.end ? moment(this.end) : null
+        start: this.start ? this._formatDate(this.start) : null,
+        end: this.end ? this._formatDate(this.end) : null
       };
     },
     set(key, value) {
@@ -308,6 +308,14 @@ export default Mixin.create({
     if (window) {
       delete window.__calendarPickers[this.get('guid')];
     }
+  },
+
+  _formatDate(date) {
+    if (typeof date.format === 'function') {
+      return moment(date.format());
+    }
+
+    return moment(date);
   }
 
 });
