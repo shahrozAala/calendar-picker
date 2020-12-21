@@ -172,7 +172,7 @@ export default Mixin.create({
           endDate = endDate === null && !applyAfterRange ? null : endDate.format(outputFormat);
         }
 
-        applyAction(startDate, endDate);
+        applyAction(startDate, endDate, dropdown);
 
         if(this.get('closeAfterApply') && this.get('isDropdown')) {
           if(this.get('closeAfterRange') && isEmpty(endDate)) {
