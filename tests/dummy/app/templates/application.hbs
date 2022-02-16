@@ -16,12 +16,12 @@
   specialRanges=specialRanges as |dd|}}
   <form class="form-inline">
     <div class="form-group">
-      {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger-custom"}}
+      <dd.Trigger @dropdown={{dd}} class="od-ddpicker-trigger-custom">
         <input readonly=true class="form-control text-center" value={{if from (moment-format from 'DD-MM-YYYY')}} placeholder="Pick Up">
-      {{/dd.trigger}}
-      {{#dd.trigger dropdown=dd classNames="od-ddpicker-trigger-custom"}}
+      </dd.Trigger>
+      <dd.Trigger @dropdown={{dd}} class="od-ddpicker-trigger-custom">
         <input readonly=true class="form-control text-center" value={{if to (moment-format to 'DD-MM-YYYY')}} placeholder="Drop Off">
-      {{/dd.trigger}}
+      </dd.Trigger>
     </div>
   </form>
 {{/od-ddpicker}}

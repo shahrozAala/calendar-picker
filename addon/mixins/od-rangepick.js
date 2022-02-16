@@ -101,6 +101,19 @@ export default Mixin.create({
     }
   }),
 
+  goToDate(date) {
+    const newDate = moment(date);
+    const minDate = this.get('minDate');
+    const maxDate = this.get('maxDate');
+    
+    if ((minDate && newDate.isBefore(minDate)) || (maxDate && newDate.isAfter(maxDate))) {
+      return false;
+    }
+
+    const monthsDiff = newDate.startOf('month').diff(this.monthRange.start.startOf('month'), 'months');
+    this.actions.changeCenter.apply(this, [monthsDiff, 'months']);
+  },
+
   actions: {
 
     updateCenter(newCenter, calendar) {
@@ -302,11 +315,19 @@ export default Mixin.create({
       window.__calendarPickers = window.__calendarPickers || {};
       window.__calendarPickers[this.get('guid')] = this;
     }
+
+    if (this.attrs.registerCalendar) {
+      this.attrs.registerCalendar(this);
+    }
   },
 
   _unregisterCalendar() {
     if (window) {
       delete window.__calendarPickers[this.get('guid')];
+    }
+
+    if (this.attrs.unregisterCalendar) {
+      this.attrs.unregisterCalendar(this);
     }
   },
 
