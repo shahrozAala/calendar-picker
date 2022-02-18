@@ -60,26 +60,12 @@ jobs:
           name: NPM PUBLISH
           command: npm publish
 
-  test-release:
+  test:
     <<: *container_config
     steps:
       - *restore_repo
       - *restore_node_modules
-      - run: node_modules/.bin/ember try:one ember-release --skip-cleanup
-
-  test-beta:
-    <<: *container_config
-    steps:
-      - *restore_repo
-      - *restore_node_modules
-      - run: node_modules/.bin/ember try:one ember-beta --skip-cleanup
-
-  test-default:
-    <<: *container_config
-    steps:
-      - *restore_repo
-      - *restore_node_modules
-      - run: node_modules/.bin/ember try:one ember-default --skip-cleanup
+      - run: node_modules/.bin/ember test
 
 workflows:
   version: 2
@@ -88,21 +74,13 @@ workflows:
     jobs:
       - checkout_code
 
-      - test-default:
-          requires:
-            - checkout_code
-
-      - test-release:
-          requires:
-            - checkout_code
-
-      - test-beta:
+      - test:
           requires:
             - checkout_code
 
       - deploy_master:
           requires:
-            - test-default
+            - test
 
           filters:
             branches:
