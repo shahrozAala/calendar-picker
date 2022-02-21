@@ -316,8 +316,9 @@ export default Mixin.create({
       window.__calendarPickers[this.get('guid')] = this;
     }
 
-    if (this.attrs && this.attrs.registerCalendar) {
-      this.attrs.registerCalendar(this);
+    const registerCalendar = this.get('registerCalendar');
+    if (registerCalendar) {
+      registerCalendar(this);
     }
   },
 
@@ -326,8 +327,9 @@ export default Mixin.create({
       delete window.__calendarPickers[this.get('guid')];
     }
 
-    if (this.attrs && this.attrs.unregisterCalendar) {
-      this.attrs.unregisterCalendar(this);
+    const unregisterCalendar = this.get('unregisterCalendar');
+    if (unregisterCalendar) {
+      unregisterCalendar(this);
     }
   },
 
