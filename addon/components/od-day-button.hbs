@@ -3,7 +3,7 @@
   class="
     ember-power-calendar-day
     {{@day.class}}
-    {{if onSelect "ember-power-calendar-day--interactive"}}
+    {{if @onSelect "ember-power-calendar-day--interactive"}}
     {{if @day.isCurrentMonth "ember-power-calendar-day--current-month" "ember-power-calendar-day--other-month"}}
     {{if @day.isSelected "ember-power-calendar-day--selected"}}
     {{if @day.isToday "ember-power-calendar-day--today"}}
@@ -16,7 +16,7 @@
   label={{@day.name}}
   ...attributes>
   {{#if (has-block)}}
-    {{yield @day publicAPI}}
+    {{yield @day @publicAPI}}
   {{else}}
     {{#if @day.isSameDay}}
       <span>{{@day.number}}</span>

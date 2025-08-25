@@ -1,8 +1,10 @@
+@use "sass:math";
+
 $day-size: 40px;
 
 .ember-power-calendar {
   width: 100%;
-  margin: $day-size / 3;
+  margin: math.div($day-size, 3);
   min-width: $day-size * 7;
   max-width: $day-size * 7;
 
@@ -148,6 +150,7 @@ $day-size: 40px;
   border-bottom: 1px solid $gray300;
   padding-bottom: 4px;
   margin-bottom: 16px;
+
   .ember-power-calendar-weekday {
     font-size: 12px;
     font-weight: 500;
@@ -202,6 +205,7 @@ $day-size: 40px;
 
 .slide-fade {
   will-change: transform, opacity;
+
   &.ember-basic-dropdown-content--below.ember-basic-dropdown--transitioning-in {
     animation: drop-fade-below .15s;
   }

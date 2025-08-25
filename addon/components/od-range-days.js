@@ -1,59 +1,56 @@
-import moment from 'moment';
-import { computed } from '@ember/object';
-import layout from 'calendar-picker/templates/components/od-range-days';
 import PowerCalendarRangeDays from 'ember-power-calendar/components/power-calendar-range/days';
 import { normalizeRange } from 'calendar-picker/utils/cp-utils';
+import { tracked } from '@glimmer/tracking';
+import { isEmpty } from '@ember/utils';
+import moment from 'moment';
 
-export default PowerCalendarRangeDays.extend({
-  tagName: 'div',
-  layout,
+export default class OdCalendarRangeComponent extends PowerCalendarRangeDays {
+  @tracked disabledRanges = [];
+  @tracked inputFormat = 'YYYY-MM-DD';
+  @tracked specialRanges = [];
 
-  disabledDates: computed('disabledRanges.[]', function() {
-    let disabledDates = [];
-    let disabledRanges = this.get('disabledRanges');
-    let inputFormat = this.get('inputFormat');
-
-    if(disabledRanges){
-      // for each disabled range
-      disabledRanges.forEach((dr) => {
-        disabledDates.push(dr.by('days').map((day) => day.format(inputFormat)));
-      });
+  get disabledDates() {
+    if (isEmpty(this.disabledRanges)) {
+      return [];
     }
 
-    return [].concat(...disabledDates);
-  }),
+    let inputFormat = this.inputFormat;
 
-  buildDay() {
-    let day = this._super(...arguments);
-
-    let inputFormat = this.get('inputFormat');
-    let momentDay = moment(day.id, inputFormat).utc().startOf('day');
-    let specialRanges = this.get('specialRanges') || [];
-    // Match a special range object
-    let sro = specialRanges.find((sp) => normalizeRange(sp.range).contains(momentDay));
-
-    if(sro) {
-      day.name = sro.name;
-      day.isSpecial = true;
-      day.isDisabled = sro.isDisabled;
-      day.class = `special-day ${sro.class}`;
-
-      if(sro.canSameDayPickStart && momentDay.isSame(sro.range.start, 'day')) {
-        day.class = `${day.class} same-day-start`;
-        day.canSameDayPickStart = sro.canSameDayPickStart;
-        day.isSameDay = true;
-        day.isDisabled = false;
-      }
-
-      if(sro.canSameDayPickEnd && momentDay.isSame(sro.range.end, 'day')) {
-        day.class = `${day.class} same-day-end`;
-        day.canSameDayPickEnd = sro.canSameDayPickEnd;
-        day.isSameDay = true;
-        day.isDisabled = false;
-      }
-    }
-
-    return day;
+    return this.disabledRanges
+      .map((dr) => dr.by('days').map((day) => day.format(inputFormat)))
+      .flat();
   }
 
-});
+  buildDay(day, ...args) {
+    let builtDay = super.buildDay(day, ...args);
+
+    let inputFormat = this.inputFormat;
+    let momentDay = moment(builtDay.id, inputFormat).utc().startOf('day');
+
+    let sro = (this.specialRanges || []).find((sp) =>
+      normalizeRange(sp.range).contains(momentDay)
+    );
+
+    if (sro) {
+      builtDay.name = sro.name;
+      builtDay.isSpecial = true;
+      builtDay.isDisabled = sro.isDisabled;
+      builtDay.class = `special-day ${sro.class}`;
+
+      if (sro.canSameDayPickStart && momentDay.isSame(sro.range.start, 'day')) {
+        builtDay.class = `${builtDay.class} same-day-start`;
+        builtDay.canSameDayPickStart = true;
+        builtDay.isSameDay = true;
+        builtDay.isDisabled = false;
+      }
+
+      if (sro.canSameDayPickEnd && momentDay.isSame(sro.range.end, 'day')) {
+        builtDay.class = `${builtDay.class} same-day-end`;
+        builtDay.canSameDayPickEnd = true;
+        builtDay.isSameDay = true;
+        builtDay.isDisabled = false;
+      }
+    }
+    return builtDay;
+  }
+}

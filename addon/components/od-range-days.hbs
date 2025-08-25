@@ -1,16 +1,16 @@
 <div class="ember-power-calendar-row ember-power-calendar-weekdays">
-  {{#each weekdaysNames as |wdn|}}
+  {{#each this.weekdaysNames as |wdn|}}
     <div class="ember-power-calendar-weekday">{{wdn}}</div>
   {{/each}}
 </div>
 
 <div class="ember-power-calendar-day-grid" role="button">
-  {{#each weeks key='id' as |week|}}
+  {{#each this.weeks key='id' as |week|}}
     <div class="ember-power-calendar-row ember-power-calendar-week" data-missing-days={{week.missingDays}}>
       {{#each week.days key='id' as |day|}}
         <OdDayButton
           @day={{day}}
-          {{on "click" (fn calendar.actions.select day calendar)}} />
+          {{on "click" (fn this.calendar.actions.select day this.calendar)}} />
       {{/each}}
     </div>
   {{/each}}

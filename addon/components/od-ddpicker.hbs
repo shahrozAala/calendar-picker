@@ -1,0 +1,76 @@
+<div ...attributes {{did-update this.updateStartDate @start}} {{did-update this.updateEndDate @end}}>
+  <BasicDropdown
+    @disabled={{@disabled}}
+    @onClose={{@onClose}}
+    @onOpen={{@onOpen}}
+    @onFocus={{@onFocus}}
+    @destination={{@destination}}
+    @horizontalPosition={{@horizontalPosition}}
+    @verticalPosition={{@verticalPosition}}
+    @renderInPlace={{@renderInPlace}}
+    @matchTriggerWidth={{this.matchTriggerWidth}}
+    @registerAPI={{@registerAPI}}
+    as |dd|>
+    {{#if (has-block)}}
+      {{yield dd}}
+    {{else}}
+      <form class="form-inline">
+        <div class="form-group">
+          <dd.Trigger @dropdown={{dd}} class="od-ddpicker-trigger">
+            <input class="form-control text-center" readonly value={{if this.range.from (moment-format this.range.from this.displayFormat)}} placeholder="Pick Up">
+          </dd.Trigger>
+          <dd.Trigger @dropdown={{dd}} class="od-ddpicker-trigger">
+            <input class="form-control text-center" readonly value={{if this.range.to (moment-format this.range.to this.displayFormat)}} placeholder="Drop Off">
+          </dd.Trigger>
+        </div>
+      </form>
+    {{/if}}
+    <dd.Content
+      @dropdown={{dd}}
+      class={{concat "od-ddpicker-content slide-fade " this.classNames}}>
+      {{#if this.media.isMobile}}
+        <div class="od-ddpicker-mobile-header">
+          <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" {{on "click" dd.actions.close}}><div class="svg-close"></div></button>
+          <div class="od-ddpicker-mobile-header-title">{{this.selectedDates}}</div>
+          <button class="ember-power-calendar-nav-control od-ddpicker-nav-right" {{on "click" this.reset}}>Reset</button>
+        </div>
+      {{else}}
+        <nav class="od-ddpicker-nav">
+          <button type="button" class="ember-power-calendar-nav-control od-ddpicker-nav-left" disabled={{this.disableNavBack}} {{on "click" (fn this.changeCenter -1 'month')}}><div class="svg-arrow svg-arrow-left"></div></button>
+          <button type="button" class="ember-power-calendar-nav-control od-ddpicker-nav-right" disabled={{this.disableNavForth}} {{on "click" (fn this.changeCenter 1 'month')}}><div class="svg-arrow svg-arrow-right"></div></button>
+        </nav>
+      {{/if}}
+      <div class="od-ddpicker-container">
+        {{#each this.calendars as |calendar|}}
+          <PowerCalendarRange
+            @center={{calendar.center}}
+            @locale={{this.locale}}
+            @selected={{this.range}}
+            @exposeCalendar={{calendar.ref}}
+            @onCenterChange={{fn (mut calendar.center)}}
+            @minRange={{this.minRange}}
+            @daysComponent={{this.daysComponent}}
+            @onInsertElement={{@onInsertElement}}
+            @onSelect={{fn this.onSelect dd}} as |cal|>
+            <div class="ember-power-calendar-nav-title">
+              {{power-calendar-format-date cal.center this.format locale=cal.locale}}
+            </div>
+            <cal.Days
+              @minDate={{this.minDate}}
+              @maxDate={{this.maxDate}}
+              @inputFormat={{this.inputFormat}}
+              @showDaysAround={{this.showDaysAround}}
+              @disabledRanges={{this.disabledRanges}}
+              @specialRanges={{this.specialRanges}} />
+          </PowerCalendarRange>
+        {{/each}}
+      </div>
+      {{#if this.media.isMobile}}
+        <nav class="od-ddpicker-mobile-nav">
+          <button class="ember-power-calendar-nav-control od-ddpicker-nav-left" disabled={{this.disableNavBack}} {{on "click" (fn this.changeCenter -1 'month')}}><div class="{{if this.media.isMobileLandsScape "svg-arrow svg-arrow-left" "svg-arrow svg-arrow-up"}} svg-arrow-48"></div></button>
+          <button class="ember-power-calendar-nav-control od-ddpicker-nav-right" disabled={{this.disableNavForth}} {{on "click" (fn this.changeCenter 1 'month')}}><div class="{{if this.media.isMobileLandsScape "svg-arrow svg-arrow-right" "svg-arrow svg-arrow-down"}} svg-arrow-48"></div></button>
+        </nav>
+      {{/if}}
+    </dd.Content>
+  </BasicDropdown>
+</div>

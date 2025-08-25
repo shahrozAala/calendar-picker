@@ -1,42 +1,53 @@
 <h3> Outdoorsy's Dropdown Date Picker </h3>
 
-{{#od-ddpicker
-  start=(readonly from)
-  end=(readonly to)
-  minDate=(readonly minDate)
-  maxDate=(readonly maxDate)
-  applyAction=(action "setDate")
-  applyAfterRange=false
-  closeAfterApply=true
-  closeAfterRange=true
-  numberOfMonths=2
-  minRange=3
-  areMinRangeNights=true
-  horizontalPosition="auto"
-  specialRanges=specialRanges as |dd|}}
+<OdDdpicker
+  @start={{this.from}}
+  @end={{this.to}}
+  @minDate={{this.minDate}}
+  @maxDate={{this.maxDate}}
+  @applyAction={{this.setDate}}
+  @applyAfterRange={{false}}
+  @closeAfterApply={{true}}
+  @closeAfterRange={{true}}
+  @numberOfMonths={{2}}
+  @minRange={{3}}
+  @areMinRangeNights={{true}}
+  @horizontalPosition="auto"
+  @specialRanges={{this.specialRanges}} as |dd|
+>
   <form class="form-inline">
     <div class="form-group">
       <dd.Trigger @dropdown={{dd}} class="od-ddpicker-trigger-custom">
-        <input readonly=true class="form-control text-center" value={{if from (moment-format from 'DD-MM-YYYY')}} placeholder="Pick Up">
+        <input
+          readonly
+          class="form-control text-center"
+          value={{if this.from (moment-format this.from "DD-MM-YYYY")}}
+          placeholder="Pick Up"
+        >
       </dd.Trigger>
       <dd.Trigger @dropdown={{dd}} class="od-ddpicker-trigger-custom">
-        <input readonly=true class="form-control text-center" value={{if to (moment-format to 'DD-MM-YYYY')}} placeholder="Drop Off">
+        <input
+          readonly
+          class="form-control text-center"
+          value={{if this.to (moment-format this.to "DD-MM-YYYY")}}
+          placeholder="Drop Off"
+        >
       </dd.Trigger>
     </div>
   </form>
-{{/od-ddpicker}}
+</OdDdpicker>
 
 <br><br><br><br><br><br><br><br>
 <h3> Outdoorsy's Calendars </h3>
 
-{{od-calendars
-  start=(readonly from)
-  end=(readonly to)
-  minDate=(readonly minDate)
-  maxDate=(readonly maxDate)
-  applyAction=(action "setDate")
-  numberOfMonths=6
-  minRange=3
-  areMinRangeNights=true
-  specialRanges=specialRanges
-}}
+<OdCalendars
+  @start={{this.from}}
+  @end={{this.to}}
+  @minDate={{this.minDate}}
+  @maxDate={{this.maxDate}}
+  @applyAction={{this.setDate}}
+  @numberOfMonths={{6}}
+  @minRange={{3}}
+  @areMinRangeNights={{true}}
+  @specialRanges={{this.specialRanges}}
+/>

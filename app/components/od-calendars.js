@@ -1,1 +1,1 @@
-export { default } from 'calendar-picker/components/od-calendars';
+export { default } from "calendar-picker/components/od-calendars";

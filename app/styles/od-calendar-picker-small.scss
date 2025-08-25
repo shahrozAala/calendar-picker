@@ -1,3 +1,5 @@
+@use "sass:math";
+
 $small-day-size: 28px;
 
 .od-ddpicker-small {
@@ -8,7 +10,7 @@ $small-day-size: 28px;
     }
 
     .ember-power-calendar {
-      margin: $small-day-size / 4;
+      margin: math.div($small-day-size, 4);
       min-width: $small-day-size * 7;
       max-width: $small-day-size * 7;
     }

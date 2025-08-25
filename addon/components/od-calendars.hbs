@@ -1,0 +1,47 @@
+<div class="od-calendars" data-odcals-guid={{this.guid}} ...attributes {{did-update this.updateStartDate @start}} {{did-update this.updateEndDate @end}}>
+  <nav class="od-calendars-nav">
+    <button
+      class="ember-power-calendar-nav-control od-calendars-nav-left"
+      disabled={{this.disableNavBack}}
+      aria-label="previous month"
+      {{on "click" (fn this.changeCenter -1 'month')}}>
+      <div class="svg-arrow svg-arrow-left"></div>
+    </button>
+    <button
+      class="ember-power-calendar-nav-control od-calendars-nav-right"
+      disabled={{this.disableNavForth}}
+      aria-label="next month"
+      {{on "click" (fn this.changeCenter 1 'month')}}>
+      <div class="svg-arrow svg-arrow-right"></div>
+    </button>
+  </nav>
+  <div class="od-calendars-container">
+    {{#each this.calendars as |calendar index|}}
+      <PowerCalendarRange
+        @id={{concat this.guid '-' index}}
+        @center={{calendar.center}}
+        @locale={{this.locale}}
+        @selected={{this.range}}
+        @exposeCalendar={{calendar.ref}}
+        @onCenterChange={{fn (mut calendar.center)}}
+        @minRange={{this.minRange}}
+        @daysComponent={{this.daysComponent}}
+        @onInsertElement={{this.onInsertElement}}
+        @onSelect={{fn this.onSelect ""}} as |cal|>
+        <div class="ember-power-calendar-nav-title">
+          {{power-calendar-format-date cal.center this.format locale=cal.locale}}
+        </div>
+        <cal.Days
+          @minDate={{this.minDate}}
+          @maxDate={{this.maxDate}}
+          @inputFormat={{this.inputFormat}}
+          @showDaysAround={{this.showDaysAround}}
+          @disabledRanges={{this.disabledRanges}}
+          @specialRanges={{this.specialRanges}} />
+      </PowerCalendarRange>
+    {{/each}}
+
+    {{yield (hash addMoreMonths=(action this.addMoreMonths))}}
+
+  </div>
+</div>

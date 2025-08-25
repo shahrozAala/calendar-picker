@@ -1,10 +1,14 @@
-$maxHeight: (280px + $day-size * 12);
+@use "sass:math";
+$maxHeight: (
+  280px + $day-size * 12
+);
 
 .od-ddpicker-content {
   border: 1px solid $gray200;
   border-radius: 4px;
-  box-shadow: 0 10px 15px -3px hsla(207, 6%, 23%, 0.1), 0 4px 6px -2px hsla(207, 6%, 23%, 0.05);
-  background-color: rgba(0,0,0,.8);
+  box-shadow: 0 10px 15px -3px hsla(207, 6%, 23%, 0.1),
+    0 4px 6px -2px hsla(207, 6%, 23%, 0.05);
+  background-color: rgba(0, 0, 0, 0.8);
   overflow: hidden;
 
   &.ember-basic-dropdown-content--below {
@@ -30,7 +34,6 @@ $maxHeight: (280px + $day-size * 12);
     border-radius: 0;
     z-index: 9999999999;
     margin: 0 !important;
-    border: 0;
     box-shadow: none;
 
     .od-ddpicker-container {
@@ -56,7 +59,6 @@ $maxHeight: (280px + $day-size * 12);
       max-height: $maxHeight;
     }
   }
-
 }
 
 .od-ddpicker .ember-basic-dropdown-trigger {
@@ -64,35 +66,35 @@ $maxHeight: (280px + $day-size * 12);
 }
 
 .od-ddpicker-trigger-custom {
-  outline-color: transparent;
-  box-shadow: none;
   outline: none;
+  box-shadow: none;
+
+  >.form-control {
+    width: 100%;
+
+    &:focus {
+      box-shadow: none;
+      outline: 0;
+    }
+
+    &[readonly] {
+      background-color: $white;
+
+      &:hover {
+        cursor: pointer;
+      }
+    }
+  }
 }
 
-.od-ddpicker-trigger-custom > .form-control {
-  width: 100%;
-
-  &:focus {
-    box-shadow: none;
-    outline: 0;
-  }
-
-  &[readonly] {
-    background-color: $white;
-  }
-
-  &[readonly]:hover {
-    cursor: pointer;
-  }
-}
-
+/* Navigation */
 .od-ddpicker-nav {
   display: flex;
+  justify-content: space-between;
   font-weight: 100;
   font-family: serif;
   width: 100%;
-  justify-content: space-between;
-  padding: 8px 8px;
+  padding: 8px;
   position: absolute;
   font-size: 24px;
   color: $gray900;
@@ -101,16 +103,15 @@ $maxHeight: (280px + $day-size * 12);
 
 @media (min-height: 869px) {
   nav.od-ddpicker-mobile-nav {
-      position: relative;
+    position: relative;
   }
 }
 
 @media (max-width: 813px) {
-
   $day-size: 48px;
 
   .ember-power-calendar {
-    margin: $day-size / 3 auto;
+    margin: math.div($day-size, 3) auto;
     min-width: $day-size * 7;
     max-width: $day-size * 7;
   }
@@ -118,40 +119,35 @@ $maxHeight: (280px + $day-size * 12);
   .ember-power-calendar-day {
     width: $day-size;
     height: $day-size;
-    min-width: $day-size;
-    max-width: $day-size;
   }
 
-  .ember-power-calendar-day.same-day-start {
-    &::before {
-      border-width: 0 0 $day-size $day-size;
-    }
+  .ember-power-calendar-day.same-day-start::before {
+    border-width: 0 0 $day-size $day-size;
   }
 
-  .ember-power-calendar-day.same-day-end {
-    &::before {
-      border-width: $day-size $day-size 0 0;
-    }
+  .ember-power-calendar-day.same-day-end::before {
+    border-width: $day-size $day-size 0 0;
   }
 
   .od-ddpicker-mobile-header {
     display: flex;
+    justify-content: space-between;
+    align-items: center;
     width: 100%;
     height: 52px;
     border-bottom: 1px solid $gray300;
-    box-shadow: 0 1px 5px rgba(0,0,0,0.1);
-    justify-content: space-between;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
     background-color: $white;
 
     .od-ddpicker-nav-left {
       width: 52px;
-      height: 51px;
-      padding: 0 0 1px 8px;
+      height: 52px;
+      padding-left: 8px;
       flex-shrink: 0;
     }
 
     .od-ddpicker-mobile-header-title {
-      width: 100%;
+      flex: 1;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -160,9 +156,9 @@ $maxHeight: (280px + $day-size * 12);
     }
 
     .od-ddpicker-nav-right {
-      height: 51px;
+      height: 52px;
       font-size: 16px;
-      padding: 0 16px 0px 0;
+      padding-right: 16px;
       flex-shrink: 0;
     }
   }
@@ -171,7 +167,7 @@ $maxHeight: (280px + $day-size * 12);
     flex: 1 0 auto;
     flex-shrink: 0;
     height: calc(100vh - 52px);
-    overflow-y: scroll;
+    overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     padding-bottom: 200px;
   }
@@ -190,17 +186,15 @@ $maxHeight: (280px + $day-size * 12);
     position: fixed;
     bottom: 0;
     left: 0;
-    height: 52px;
     height: calc(52px + env(safe-area-inset-bottom, 0));
     width: 100%;
     background-color: $white;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     border-top: 1px solid $gray600;
-    align-items: flex-start;
 
     button {
+      flex: 1;
       display: flex;
-      width: 100%;
       justify-content: center;
       align-items: center;
 
@@ -212,11 +206,10 @@ $maxHeight: (280px + $day-size * 12);
 }
 
 @media (max-width: 335px) {
-
   $day-size: 33px;
 
   .ember-power-calendar {
-    margin: $day-size / 3 auto;
+    margin: math.div($day-size, 3) auto;
     min-width: $day-size * 7;
     max-width: $day-size * 7;
   }
@@ -224,58 +217,43 @@ $maxHeight: (280px + $day-size * 12);
   .ember-power-calendar-day {
     width: $day-size;
     height: $day-size;
-    min-width: $day-size;
-    max-width: $day-size;
   }
 
-  .ember-power-calendar-day.same-day-start {
-    &::before {
-      border-width: 0 0 $day-size $day-size;
-    }
+  .ember-power-calendar-day.same-day-start::before {
+    border-width: 0 0 $day-size $day-size;
   }
 
-  .ember-power-calendar-day.same-day-end {
-    &::before {
-      border-width: $day-size $day-size 0 0;
-    }
+  .ember-power-calendar-day.same-day-end::before {
+    border-width: $day-size $day-size 0 0;
   }
 }
 
-
 @media (max-width: 812px) and (orientation: landscape) {
-
   $day-size: 42px;
 
   .ember-power-calendar {
-    margin: $day-size / 3 auto;
+    margin: math.div($day-size, 3) auto 52px;
     min-width: $day-size * 7;
     max-width: $day-size * 7;
     height: 100%;
-    margin-bottom: 52px;
     box-sizing: content-box;
   }
 
   .ember-power-calendar-day {
     width: $day-size;
     height: $day-size;
-    min-width: $day-size;
-    max-width: $day-size;
   }
 
-  .ember-power-calendar-day.same-day-start {
-    &::before {
-      border-width: 0 0 $day-size $day-size;
-    }
+  .ember-power-calendar-day.same-day-start::before {
+    border-width: 0 0 $day-size $day-size;
   }
 
-  .ember-power-calendar-day.same-day-end {
-    &::before {
-      border-width: $day-size $day-size 0 0;
-    }
+  .ember-power-calendar-day.same-day-end::before {
+    border-width: $day-size $day-size 0 0;
   }
 }
 
 .od-dropdown-no-overflow {
-  overflow: hidden;
   position: fixed;
+  overflow: hidden;
 }

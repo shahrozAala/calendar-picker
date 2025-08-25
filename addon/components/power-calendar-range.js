@@ -1,34 +1,28 @@
 import PowerCalendarRange from 'ember-power-calendar/components/power-calendar-range';
+import { tracked } from '@glimmer/tracking';
+import { action } from '@ember/object';
 import { isBlank } from '@ember/utils';
-import { computed } from '@ember/object';
-import { htmlSafe } from '@ember/string';
+import { htmlSafe } from '@ember/template';
 
-export default PowerCalendarRange.extend({
-  tagName: 'div',
-  attributeBindings: ['style'],
+export default class OdCalendarRangeComponent extends PowerCalendarRange {
+  @tracked calendarStyle = null;
 
-  style: computed('calendarStyle', function() {
-    let style = this.get('calendarStyle');
-    if(!isBlank(style) && style) {
-      return htmlSafe(style);
+  get style() {
+    if (!isBlank(this.calendarStyle) && this.calendarStyle) {
+      return htmlSafe(this.calendarStyle);
     }
-
     return null;
-  }),
-
-  init() {
-    this._super(...arguments);
-    this.exposeCalendar = this;
-    this.calendarStyle = null;
-  },
-
-  didInsertElement() {
-    this._super(...arguments);
-
-    let onInsertElement = this.get('onInsertElement');
-    if(typeof onInsertElement === 'function') {
-      onInsertElement(this);
-    }
   }
 
-});
+  constructor() {
+    super(...arguments);
+    this.exposeCalendar = this;
+  }
+
+  @action
+  setupElement(element) {
+    if (typeof this.args.onInsertElement === 'function') {
+      this.args.onInsertElement(this, element);
+    }
+  }
+}

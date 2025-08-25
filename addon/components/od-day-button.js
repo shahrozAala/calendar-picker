@@ -1,7 +1,2 @@
-import Component from '@ember/component';
-import layout from 'calendar-picker/templates/components/od-day-button';
-
-export default Component.extend({
-  layout,
-  tagName: ''
-});
+import Component from "@glimmer/component";
+export default class OdDayButtonComponent extends Component {}
