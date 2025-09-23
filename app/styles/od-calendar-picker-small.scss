@@ -10,7 +10,7 @@ $small-day-size: 28px;
     }
 
     .ember-power-calendar {
-      margin: math.div($small-day-size, 4);
+      margin: $small-day-size/4;
       min-width: $small-day-size * 7;
       max-width: $small-day-size * 7;
     }
